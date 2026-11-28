@@ -56,6 +56,8 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
    <a class="btn primary" href="https://github.com/Aghil-Echresh?tab=repositories" target="_blank" rel="noreferrer">⌘ همهٔ مخازن GitHub</a>
    <a class="btn" href="https://github.com/Aghil-Echresh" target="_blank" rel="noreferrer">◉ پروفایل GitHub</a>
    <button class="btn primary" id="installButton" type="button" hidden>⬇ نصب روی اندروید</button>
+   <button class="btn" id="wakeLockButton" type="button" aria-pressed="false">☀️ روشن نگه‌داشتن صفحه</button>
+   <span class="install-hint" id="wakeLockHint">با فعال‌کردن این گزینه، نمایشگر هنگام بازبودن و قابل‌مشاهده‌بودن صفحه روشن می‌ماند.</span>
    <span class="install-hint" id="installHint">در Chrome اندروید: منوی ⋮ ← «نصب برنامه» یا «افزودن به صفحهٔ اصلی»</span>
   </div>
  </div>
@@ -271,6 +273,52 @@ window.addEventListener("appinstalled",()=>{
  installButton.hidden=true;
  installHint.textContent="مرکز فرماندهی روی دستگاه نصب شد.";
 });
+const wakeLockButton=document.getElementById("wakeLockButton");
+const wakeLockHint=document.getElementById("wakeLockHint");
+let screenWakeLock=null;
+let keepScreenAwake=false;
+try{keepScreenAwake=localStorage.getItem("aghil_keep_screen_awake")==="1"}catch{}
+function renderWakeLockState(){
+ wakeLockButton.setAttribute("aria-pressed",String(keepScreenAwake));
+ wakeLockButton.textContent=keepScreenAwake?"☀️ روشن‌ماندن صفحه: فعال":"☀️ روشن نگه‌داشتن صفحه";
+}
+async function requestScreenWakeLock(){
+ if(!keepScreenAwake||document.visibilityState!=="visible")return;
+ if(!("wakeLock"in navigator)){
+  keepScreenAwake=false;
+  try{localStorage.removeItem("aghil_keep_screen_awake")}catch{}
+  renderWakeLockState();
+  wakeLockHint.textContent="این مرورگر از قابلیت بیدارنگه‌داشتن نمایشگر پشتیبانی نمی‌کند.";
+  return;
+ }
+ try{
+  screenWakeLock=await navigator.wakeLock.request("screen");
+  renderWakeLockState();
+  wakeLockHint.textContent="نمایشگر تا زمان مشاهدهٔ این صفحه روشن می‌ماند؛ با رفتن به پس‌زمینه، قفل موقتاً آزاد می‌شود.";
+  screenWakeLock.addEventListener("release",()=>{screenWakeLock=null;},{once:true});
+ }catch(error){
+  keepScreenAwake=false;
+  try{localStorage.removeItem("aghil_keep_screen_awake")}catch{}
+  renderWakeLockState();
+  wakeLockHint.textContent="مرورگر اجازهٔ بیدارنگه‌داشتن صفحه را نداد؛ دوباره دکمه را بزن و صفحه را باز نگه دار.";
+ }
+}
+wakeLockButton.addEventListener("click",async()=>{
+ keepScreenAwake=!keepScreenAwake;
+ try{localStorage.setItem("aghil_keep_screen_awake",keepScreenAwake?"1":"0")}catch{}
+ if(!keepScreenAwake){
+  if(screenWakeLock){try{await screenWakeLock.release()}catch{}screenWakeLock=null}
+  renderWakeLockState();
+  wakeLockHint.textContent="بیدارنگه‌داشتن نمایشگر خاموش شد.";
+ }else{
+  await requestScreenWakeLock();
+ }
+});
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="visible"&&keepScreenAwake&&!screenWakeLock)requestScreenWakeLock();
+});
+renderWakeLockState();
+if(keepScreenAwake)window.addEventListener("load",()=>requestScreenWakeLock(),{once:true});
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
