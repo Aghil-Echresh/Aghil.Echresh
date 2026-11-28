@@ -174,7 +174,7 @@ jobs:
                   f'{x["name"]} | {x["server"]} | {x["port"]} | {x.get("latency_ms", 0)}'
               )
           Path("public-share/tcp-reachable-servers.txt").write_text(
-              "\\n".join(export_lines) + "\\n", encoding="utf-8"
+              "\n".join(export_lines) + "\n", encoding="utf-8"
           )
 
           summary = [
