@@ -1,15 +1,19 @@
-# Public share copy: 1Configuration.yaml
+# پنل اشتراک و سرورهای MihomoSaz
 
-This directory contains a public, redacted copy of the uploaded Clash/Mihomo configuration.
+این پوشه شامل نسخهٔ قابل‌اشتراک کانفیگ و گزارش وضعیت سرورهاست.
 
-**The full server and proxy-group structure is preserved.** All 108 Shadowsocks password values have been replaced with `REDACTED_FOR_PUBLIC_SHARING`. The external controller is bound to `127.0.0.1:9090` rather than a network-wide address.
+## فایل‌ها
 
-## Files
+- [دانلود کانفیگ کاملِ عمومی](./1Configuration-public-redacted.yaml)
+- [گزارش آخرین آزمون سرورها](./server-status.md)
+- [دادهٔ خام آخرین آزمون](./server-status.json)
 
-- [Full redacted YAML configuration](./1Configuration-public-redacted.yaml)
+## امنیت کانفیگ
 
-## Before use
+در نسخهٔ عمومی، ۱۰۸ مقدار رمز عبور Shadowsocks با عبارت `REDACTED_FOR_PUBLIC_SHARING` جایگزین شده‌اند. نشانی کنترل‌گر نیز روی `127.0.0.1:9090` محدود شده است. رمزهای واقعی را فقط در نسخهٔ خصوصی و محلی وارد کنید.
 
-This is a shareable configuration reference, not a ready-to-connect profile. Restore valid credentials only in a private local copy. Do not commit working passwords or other access tokens to a public repository.
+## روش آزمون
 
-The file has been checked for redacted password entries and the controller binding. Server connectivity and runtime compatibility have not been tested.
+آزمون خودکار با GitHub Actions انجام می‌شود و فقط بررسی می‌کند که اتصال TCP به نشانی و درگاه هر سرور برقرار می‌شود یا نه. نتیجهٔ «قابل دسترس» به معنی تأیید رمز عبور، handshake پروتکل Shadowsocks یا عبور موفق ترافیک اینترنت نیست. برای تأیید کامل هر سرور باید آزمون تونل با اعتبارنامهٔ معتبر و درخواست HTTPS از داخل تونل انجام شود.
+
+آخرین گزارش در فایل وضعیت و در صفحهٔ اصلی پنل نمایش داده می‌شود.
