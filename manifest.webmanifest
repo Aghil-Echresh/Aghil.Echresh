@@ -1,12 +1,12 @@
 {
-  "id": "/MihomoSaz/control-center.html",
+  "id": "/Aghil.Echresh/control-center.html",
   "name": "مرکز فرماندهی عقیل عچرش",
   "short_name": "فرماندهی",
   "description": "دسترسی یکپارچه به مخازن GitHub، پروژه‌ها، وب‌سایت‌ها و وضعیت تست‌ها",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "/MihomoSaz/control-center.html?source=pwa",
-  "scope": "/MihomoSaz/",
+  "start_url": "/Aghil.Echresh/control-center.html?source=pwa",
+  "scope": "/Aghil.Echresh/",
   "display": "standalone",
   "display_override": [
     "standalone",
