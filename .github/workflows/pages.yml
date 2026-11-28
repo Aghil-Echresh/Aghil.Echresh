@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "control-center.html"
       - "status.json"
       - "server-status.json"
       - "server-status.md"
