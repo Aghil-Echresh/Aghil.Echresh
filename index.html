@@ -2,234 +2,130 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101a30">
-<meta name="description" content="پنل فارسی مدیریت اشتراک‌های Mihomo و بررسی دسترسی سرورها">
-<title>میهوموساز | پنل فارسی اشتراک و سرورها</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1020">
+<title>مرکز فرمان میهوموساز | MihomoSaz</title>
+<meta name="description" content="پنل اختصاصی فارسی برای دسترسی به اشتراک‌ها، کانفیگ‌ها، سرورها و ابزارهای MihomoSaz">
 <style>
-:root{color-scheme:light;--ink:#17243a;--muted:#66758b;--line:#e4eaf2;--paper:#f3f6fb;--white:#fff;--navy:#101a30;--blue:#2458c6;--green:#147d54;--red:#b83a48;--amber:#9a640d}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 90% 0,#e4edff 0,transparent 28rem),var(--paper);font-family:Vazirmatn,Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.75}
-button,input,select{font:inherit}
-.wrap{max-width:1080px;margin:auto;padding:22px 16px 46px}
-header{background:linear-gradient(125deg,#101a30,#1b3156 68%,#244b78);color:#fff;border-radius:26px;padding:26px 24px;margin-bottom:16px;box-shadow:0 18px 48px #13294a20;position:relative;overflow:hidden}
-header:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff18;border-radius:50%;left:-90px;top:-160px;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff05}
-.brand{font-size:12px;letter-spacing:.03em;color:#bed3f5;font-weight:700}
-h1{font-size:clamp(25px,4vw,36px);margin:7px 0 3px;line-height:1.5}
-.subtitle{color:#d7e3f5;font-size:14px;max-width:690px}
-.header-row{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap;position:relative;z-index:1}
-.header-note{font-size:12px;color:#d4e4fa;background:#ffffff12;border:1px solid #ffffff24;border-radius:14px;padding:8px 13px}
-.nav{display:flex;gap:8px;margin:15px 0 17px;flex-wrap:wrap}
-.nav-btn{border:1px solid var(--line);background:#fff;color:#44536a;border-radius:13px;padding:10px 18px;font-weight:800;cursor:pointer}
-.nav-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 5px 15px #101a3022}
-.panel{display:none}.panel.active{display:block}
-.hero{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:0 6px 22px #19314d08}
-.hero-title{font-size:16px;font-weight:900;margin-bottom:3px}
-.hero-desc{font-size:12px;color:var(--muted);margin-bottom:13px}
-.search-row{display:grid;grid-template-columns:1fr auto;gap:9px;margin:12px 0}
-.search,.filter{width:100%;border:1px solid #dce4ef;background:#fff;border-radius:13px;padding:12px 14px;outline:none;color:var(--ink)}
-.search:focus,.filter:focus{border-color:#7da3eb;box-shadow:0 0 0 3px #2458c615}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}
-.btn:hover,.nav-btn:hover{filter:brightness(.97);transform:translateY(-1px)}
-.btn-primary{background:var(--blue);color:#fff}.btn-soft{background:#edf3ff;color:#2453a5}.btn-green{background:#e8f6ef;color:#176b49}
-.tabs{display:flex;gap:7px;margin:10px 0 8px}
-.tab{flex:1;background:#e8edf5;border:0;border-radius:12px;padding:10px;color:#5a6a80;font-weight:800;cursor:pointer}
-.tab.active{background:#dce8ff;color:#204e9d}
-.count{font-size:12px;color:var(--muted);margin:9px 3px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0;box-shadow:0 5px 18px #172b4508}
-.name{font-weight:850;font-size:13px;overflow-wrap:anywhere;margin-bottom:7px}
-.meta{font-size:11px;color:var(--muted);direction:ltr;text-align:right;overflow-wrap:anywhere;margin-bottom:10px}
-.card-actions{display:flex;gap:7px}.card-actions .btn{flex:1}
-.server-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.state{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:900;white-space:nowrap}
-.state.reachable{background:#e5f5ec;color:#146c48}.state.refused{background:#fff0ed;color:#aa3327}.state.timeout{background:#fff5df;color:#8f5d09}.state.dns_error,.state.error{background:#f0edff;color:#5943a5}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
-.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;text-align:center}
-.stat strong{display:block;font-size:23px;line-height:1.45;font-variant-numeric:tabular-nums}
-.stat span{font-size:10px;color:var(--muted)}
-.stat.good strong{color:var(--green)}.stat.bad strong{color:var(--red)}
-.note{background:#f0f5ff;border:1px solid #dce8ff;color:#465e84;padding:12px 14px;border-radius:14px;font-size:11px;line-height:1.9;margin:12px 0}
-.empty{text-align:center;background:#fff;border:1px dashed #cfd9e7;border-radius:16px;padding:30px;color:var(--muted);font-size:13px;grid-column:1/-1}
-.status-line{font-size:11px;color:var(--muted);margin-top:7px}
-footer{text-align:center;color:#8390a3;font-size:11px;margin-top:22px;line-height:2}
-[hidden]{display:none!important}
-@media(max-width:680px){.wrap{padding:13px 10px 30px}header{padding:21px 17px;border-radius:21px}.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.search-row{grid-template-columns:1fr}.header-note{width:100%}.hero{padding:14px}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080e1b;--panel:#111b2e;--panel2:#15233a;--line:#263651;--text:#eef4ff;--muted:#91a2bd;--cyan:#55d7e8;--blue:#7699ff;--mint:#61e6b3;--pink:#d58cff;--gold:#ffd27b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 5%,#17385a55,transparent 35%),radial-gradient(ellipse at 95% 25%,#402c6950,transparent 32%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.orb{position:fixed;border-radius:50%;filter:blur(2px);opacity:.16;pointer-events:none;z-index:0;animation:float 12s ease-in-out infinite}
+.orb.one{width:250px;height:250px;background:#25c9e9;top:16%;left:-100px}.orb.two{width:190px;height:190px;background:#9c6bff;right:-80px;top:65%;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(28px,-38px,0)}}
+.wrap{width:min(1160px,calc(100% - 32px));margin:auto;position:relative;z-index:1;padding:26px 0 54px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(135deg,#4bd8e8,#687dff);display:grid;place-items:center;box-shadow:0 8px 28px #4bd8e833}.logo svg{width:25px}.brand b{display:block;font-size:15px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1px;direction:ltr;display:block;text-align:right}
+.pill{border:1px solid #31516a;background:#102b39;color:#8cebd9;border-radius:999px;padding:7px 12px;font-size:11px;display:flex;align-items:center;gap:7px}.pulse{width:7px;height:7px;background:#54e5a6;border-radius:50%;box-shadow:0 0 0 5px #54e5a622;animation:pulse 1.8s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #54e5a200}}
+.hero{position:relative;overflow:hidden;border:1px solid #2a4665;border-radius:28px;padding:34px;background:linear-gradient(118deg,#122943f2,#17203af5 60%,#2b2250ed);box-shadow:0 24px 70px #0005}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff14;border-radius:50%;left:-85px;top:-210px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05,0 0 0 120px #ffffff03}
+.hero-grid{display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:20px;position:relative}.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:1.5px}.hero h1{font-size:clamp(29px,5vw,48px);line-height:1.35;margin:9px 0 10px}.hero h1 span{background:linear-gradient(90deg,#72e9ef,#a4b6ff,#e3a8ff);background-clip:text;color:transparent}.hero p{font-size:13px;color:#b4c4dc;max-width:600px;line-height:2;margin:0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid #ffffff1c;border-radius:13px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:800;cursor:pointer;transition:.22s;white-space:nowrap}.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}.primary{background:linear-gradient(110deg,#45cfe1,#6789ff);color:#081322;border:0}.ghost{background:#ffffff0c;color:#e8f2ff}.art{height:190px;display:grid;place-items:center;position:relative}.core{width:138px;height:138px;border-radius:38px;background:linear-gradient(145deg,#1f526d,#293a70);border:1px solid #75e5f277;display:grid;place-items:center;box-shadow:0 0 60px #43cfe633,inset 0 0 30px #ffffff10;animation:bob 4s ease-in-out infinite}.core svg{width:72px;height:72px;filter:drop-shadow(0 0 12px #6de4f7)}.ring{position:absolute;width:190px;height:190px;border:1px dashed #79d8ed66;border-radius:50%;animation:spin 24s linear infinite}.ring:after,.ring:before{content:"";position:absolute;width:12px;height:12px;background:#65e3e6;border-radius:50%;top:25px;left:27px;box-shadow:0 0 18px #65e3e6}.ring:before{top:auto;left:auto;right:10px;bottom:45px;background:#b38bff;box-shadow:0 0 18px #b38bff}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 2px 13px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:10px;color:var(--muted);margin:4px 0 0}.section-tag{font-size:10px;color:#9bb1cf;border:1px solid var(--line);border-radius:9px;padding:5px 9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:15px}.stat{background:#101b2dcb;border:1px solid var(--line);border-radius:17px;padding:14px;display:flex;align-items:center;gap:11px;backdrop-filter:blur(10px)}.stat-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;font-size:17px;background:#243955}.stat strong{font-size:19px;display:block;line-height:1.3}.stat small{color:var(--muted);font-size:9px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{position:relative;overflow:hidden;background:linear-gradient(145deg,#142239,#101a2b);border:1px solid var(--line);border-radius:19px;padding:17px;min-height:154px;transition:.25s}.tile:hover{transform:translateY(-5px);border-color:#5c9cae;box-shadow:0 18px 36px #0004}.tile:after{content:"";position:absolute;width:105px;height:105px;border-radius:50%;background:var(--glow,#55d7e8);opacity:.07;left:-35px;bottom:-52px;transition:.3s}.tile:hover:after{transform:scale(1.6);opacity:.13}.tile-top{display:flex;justify-content:space-between;align-items:center}.tile-icon{width:42px;height:42px;border-radius:14px;background:var(--tint,#173c4c);display:grid;place-items:center;font-size:20px}.arrow{color:#8298b9;font-size:17px;transition:.2s}.tile:hover .arrow{transform:translateX(-4px);color:var(--cyan)}.tile h3{font-size:13px;margin:13px 0 4px}.tile p{font-size:10px;color:var(--muted);margin:0;line-height:1.9}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick-card{border:1px solid var(--line);background:#111d30;border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.quick-card b{font-size:12px}.quick-card small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.quick-actions{display:flex;gap:7px;flex-wrap:wrap}.mini{border:1px solid #344762;background:#1b2b43;color:#cfe0fa;border-radius:10px;padding:7px 10px;font-size:10px;cursor:pointer}.mini:hover{border-color:var(--cyan)}
+.searchbar{display:flex;gap:9px;margin:12px 0}.search{flex:1;min-width:0;background:#101c2e;border:1px solid var(--line);border-radius:13px;color:var(--text);padding:12px 14px;outline:none;font-size:11px}.search:focus{border-color:#58b9d2;box-shadow:0 0 0 3px #55d7e811}
+.sub-tabs{display:flex;gap:7px;margin:12px 0}.tab{background:#142239;border:1px solid var(--line);color:#aebed6;border-radius:11px;padding:8px 14px;font-size:10px;cursor:pointer}.tab.active{background:#244c63;color:#baf5f4;border-color:#3d8da0}
+.linklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.linkrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#101b2d;border:1px solid #263650;border-radius:12px;padding:10px 12px;min-width:0}.linkrow span{font-size:10px;overflow-wrap:anywhere;color:#d8e4f6}.linkrow button{flex:none;background:#1b3048;border:1px solid #344b68;color:#b8e9ed;border-radius:8px;padding:6px 9px;font-size:9px;cursor:pointer}.empty{grid-column:1/-1;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:22px;font-size:11px}
+.footer{border-top:1px solid #25334a;margin-top:34px;padding-top:17px;display:flex;justify-content:space-between;gap:12px;color:#71829c;font-size:9px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#d9fff2;color:#073b31;padding:9px 16px;border-radius:12px;font-size:11px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.hero{padding:23px}.hero-grid{grid-template-columns:1fr}.art{height:145px;grid-row:1}.core{width:105px;height:105px;border-radius:30px}.core svg{width:55px}.ring{width:145px;height:145px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:1fr}.linklist{grid-template-columns:1fr}}
+@media(max-width:430px){.wrap{width:calc(100% - 22px);padding-top:16px}.topbar{margin-bottom:15px}.pill{font-size:9px}.grid{grid-template-columns:1fr}.tile{min-height:130px}.hero h1{font-size:29px}.section-head h2{font-size:15px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="orb one"></div><div class="orb two"></div>
 <div class="wrap">
-<header>
-  <div class="header-row">
-    <div>
-      <div class="brand">پنل مدیریت اشتراک و وضعیت اتصال</div>
-      <h1>میهوموساز <span style="font-size:.72em;color:#a9c8ff">MihomoSaz</span></h1>
-      <div class="subtitle">مدیریت لینک‌های اشتراک، جست‌وجوی فهرست‌ها و مشاهدهٔ آخرین آزمون دسترسی سرورهای Mihomo و Clash Meta</div>
-    </div>
-    <div class="header-note">نسخهٔ فارسی · سازگار با موبایل و دسکتاپ</div>
-  </div>
+<header class="topbar">
+ <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#071a2a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M7 4 4 7l3 3M17 14l3 3-3 3M20 17H4"/></svg></div><div><b>مرکز فرمان میهوموساز</b><small>MIHOMOSAZ CONTROL CENTER</small></div></div>
+ <div class="pill"><i class="pulse"></i> پنل فعال · نسخهٔ فارسی</div>
 </header>
-
-<nav class="nav" aria-label="بخش‌های پنل">
-  <button class="nav-btn active" data-panel="subscriptions">اشتراک‌ها</button>
-  <button class="nav-btn" data-panel="servers">سرورها و آزمون اتصال</button>
-</nav>
-
-<section id="subscriptions" class="panel active">
-  <div class="hero">
-    <div class="hero-title">اشتراک یکپارچهٔ Mihomo / Clash Meta</div>
-    <div class="hero-desc">یک نشانی برای دریافت فهرست‌های Simple و Complex</div>
-    <div class="actions">
-      <a class="btn btn-primary" id="allOpen" target="_blank" rel="noopener">باز کردن اشتراک کامل</a>
-      <button class="btn btn-green" id="allCopy" type="button">کپی نشانی اشتراک</button>
-    </div>
+<section class="hero">
+ <div class="hero-grid">
+  <div><div class="eyebrow">YOUR NETWORK, ONE PLACE</div><h1>همه‌چیز، <span>یک‌جا و هوشمند</span></h1><p>مرکز اختصاصی دسترسی به اشتراک‌ها، کانفیگ‌ها، سرورها و ابزارهای پروژهٔ MihomoSaz. لینک‌ها به‌روز از مخزن خوانده می‌شوند و برای کپی و استفاده سریع آماده‌اند.</p>
+   <div class="hero-actions"><a class="btn primary" href="#subscriptions">مشاهدهٔ اشتراک‌ها <b>←</b></a><a class="btn ghost" href="https://github.com/Aghil-Echresh/MihomoSaz">مشاهدهٔ مخزن GitHub ↗</a></div>
   </div>
-  <input id="search" class="search" placeholder="جست‌وجو در نام فایل‌ها و لینک‌ها..." autocomplete="off" aria-label="جست‌وجوی اشتراک‌ها">
-  <div class="tabs">
-    <button class="tab active" data-type="simple" type="button">فهرست ساده</button>
-    <button class="tab" data-type="complex" type="button">فهرست پیشرفته</button>
-  </div>
-  <div id="count" class="count">در حال بارگذاری فهرست‌ها...</div>
-  <main id="list" class="cards"></main>
+  <div class="art"><div class="ring"></div><div class="core"><svg viewBox="0 0 80 80" fill="none" stroke="#8df2f1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="40" r="9"/><circle cx="40" cy="40" r="24" stroke-dasharray="4 6"/><path d="M40 7v13M40 60v13M7 40h13M60 40h13M17 17l9 9M54 54l9 9M63 17l-9 9M26 54l-9 9"/><circle cx="40" cy="7" r="3" fill="#8df2f1"/><circle cx="73" cy="40" r="3" fill="#8df2f1"/><circle cx="17" cy="63" r="3" fill="#b99aff"/></svg></div></div>
+ </div>
 </section>
-
-<section id="servers" class="panel">
-  <div class="hero">
-    <div class="hero-title">فهرست سرورهای کانفیگ</div>
-    <div class="hero-desc">سرورهای استخراج‌شده از کانفیگ عمومی در این بخش همراه با آخرین وضعیت بررسی نمایش داده می‌شوند.</div>
-    <div class="actions">
-      <a class="btn btn-primary" href="public-share/1Configuration-public-redacted.yaml" target="_blank" rel="noopener">مشاهدهٔ کانفیگ عمومی</a>
-      <a class="btn btn-soft" href="server-status.md" target="_blank" rel="noopener">گزارش کامل آزمون</a>\n      <a class="btn btn-green" href="public-share/tcp-reachable-servers.txt" target="_blank" rel="noopener">فهرست سرورهای پاسخگو</a>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><strong id="totalServers">—</strong><span>کل سرورها</span></div>
-    <div class="stat good"><strong id="reachableServers">—</strong><span>پورت‌های قابل دسترس</span></div>
-    <div class="stat bad"><strong id="failedServers">—</strong><span>ناموفق در آزمون TCP</span></div>
-    <div class="stat"><strong id="testedAt">—</strong><span>آخرین آزمون</span></div>
-  </div>
-  <div class="note">نکتهٔ فنی: آزمون خودکار فقط بازشدن اتصال TCP به نشانی و درگاه هر سرور را بررسی می‌کند. این نتیجه به‌تنهایی رمز عبور، handshake پروتکل Shadowsocks یا عبور موفق اینترنت از تونل را تأیید نمی‌کند.</div>
-  <div class="search-row">
-    <input id="serverSearch" class="search" placeholder="جست‌وجوی کشور، نام یا نشانی سرور..." autocomplete="off" aria-label="جست‌وجوی سرورها">
-    <select id="serverFilter" class="filter" aria-label="فیلتر وضعیت">
-      <option value="all">همهٔ وضعیت‌ها</option>
-      <option value="reachable">قابل دسترس</option>
-      <option value="refused">رد اتصال</option>
-      <option value="timeout">پاسخ نداد</option>
-      <option value="dns_error">خطای DNS</option>
-      <option value="error">سایر خطاها</option>
-    </select>
-  </div>
-  <div id="serverCount" class="count">در انتظار گزارش آزمون...</div>
-  <main id="serverList" class="cards">
-    <div class="empty">گزارش آزمون هنوز منتشر نشده است.</div>
-  </main>
-  <div id="serverUpdated" class="status-line"></div>
-</section>
-
-<footer>
-  <div>میهوموساز · پنل فارسی مدیریت اشتراک و سرورها</div>
-  <div>فهرست‌ها و گزارش آزمون با GitHub Actions به‌روزرسانی می‌شوند.</div>
-</footer>
+<div class="stats">
+ <div class="stat"><div class="stat-icon">📡</div><div><strong id="simpleCount">—</strong><small>لینک‌های اشتراک ساده</small></div></div>
+ <div class="stat"><div class="stat-icon">🧩</div><div><strong id="complexCount">—</strong><small>لینک‌های اشتراک پیشرفته</small></div></div>
+ <div class="stat"><div class="stat-icon">🛰️</div><div><strong id="serverCount">—</strong><small>سرورهای بررسی‌شده</small></div></div>
+ <div class="stat"><div class="stat-icon">⚡</div><div><strong id="onlineCount">—</strong><small>پاسخ‌گو در آخرین آزمون TCP</small></div></div>
 </div>
-
+<div class="section-head"><div><h2>دسترسی سریع</h2><p>مهم‌ترین ابزارها و خروجی‌های پروژه</p></div><span class="section-tag">QUICK ACCESS</span></div>
+<div class="grid">
+ <a class="tile" style="--glow:#4dd6e8;--tint:#123d4b" href="https://raw.githubusercontent.com/Aghil-Echresh/MihomoSaz/main/Sublist/MihomoSaz-All.yaml"><div class="tile-top"><div class="tile-icon">🌐</div><span class="arrow">↗</span></div><h3>اشتراک کامل میهوموساز</h3><p>دریافت فایل تجمیعی همهٔ کانفیگ‌های گردآوری‌شده</p></a>
+ <a class="tile" style="--glow:#8b9dff;--tint:#26335e" href="https://github.com/Aghil-Echresh/MihomoSaz/blob/main/Simple_URL_List.txt"><div class="tile-top"><div class="tile-icon">🔗</div><span class="arrow">↗</span></div><h3>فهرست اشتراک ساده</h3><p>مرور لینک‌های دسته‌بندی ساده</p></a>
+ <a class="tile" style="--glow:#b58aff;--tint:#3b285a" href="https://github.com/Aghil-Echresh/MihomoSaz/blob/main/Complex_URL_list.txt"><div class="tile-top"><div class="tile-icon">🧬</div><span class="arrow">↗</span></div><h3>فهرست اشتراک پیشرفته</h3><p>دسترسی به فهرست‌های چندبخشی و پیشرفته</p></a>
+ <a class="tile" style="--glow:#65e6b4;--tint:#173f3b" href="https://github.com/Aghil-Echresh/MihomoSaz/blob/main/server-status.md"><div class="tile-top"><div class="tile-icon">📊</div><span class="arrow">↗</span></div><h3>گزارش وضعیت سرورها</h3><p>نتیجهٔ آخرین بررسی TCP و جزئیات سرورها</p></a>
+ <a class="tile" style="--glow:#ffc76f;--tint:#4a3825" href="https://github.com/Aghil-Echresh/MihomoSaz/blob/main/public-share/1Configuration-public-redacted.yaml"><div class="tile-top"><div class="tile-icon">🛡️</div><span class="arrow">↗</span></div><h3>کانفیگ عمومی امن</h3><p>نسخهٔ اشتراک‌پذیر با حذف رمزهای اتصال</p></a>
+ <a class="tile" style="--glow:#f28bb2;--tint:#482b43" href="https://github.com/Aghil-Echresh/MihomoSaz/tree/main/Sublist"><div class="tile-top"><div class="tile-icon">🗂️</div><span class="arrow">↗</span></div><h3>آرشیو همهٔ کانفیگ‌ها</h3><p>مشاهدهٔ فایل‌ها و پوشه‌های موجود در مخزن</p></a>
+</div>
+<div class="section-head"><div><h2>مرکز اشتراک‌ها</h2><p>فهرست‌ها به‌صورت زنده از مخزن دریافت می‌شوند</p></div><span class="section-tag">LIVE SUBSCRIPTIONS</span></div>
+<section id="subscriptions">
+ <div class="quick">
+  <div class="quick-card"><div><b>اشتراک یکپارچه</b><small>لینک مستقیم برای کل مجموعه</small></div><div class="quick-actions"><button class="mini" id="copyAll">کپی لینک</button><a class="mini" href="https://raw.githubusercontent.com/Aghil-Echresh/MihomoSaz/main/Sublist/MihomoSaz-All.yaml">بازکردن</a></div></div>
+  <div class="quick-card"><div><b>فهرست‌های اصلی</b><small>فایل‌های متنی منبع لینک‌ها</small></div><div class="quick-actions"><a class="mini" href="Simple_URL_List.txt">ساده</a><a class="mini" href="Complex_URL_list.txt">پیشرفته</a></div></div>
+ </div>
+ <div class="sub-tabs"><button class="tab active" data-type="simple">اشتراک‌های ساده</button><button class="tab" data-type="complex">اشتراک‌های پیشرفته</button></div>
+ <input id="search" class="search" placeholder="جست‌وجو در نام فایل یا لینک اشتراک..." autocomplete="off">
+ <div id="linkTotal" style="font-size:10px;color:var(--muted);margin:9px 3px">در حال دریافت فهرست...</div>
+ <div id="linkList" class="linklist"><div class="empty">در حال بارگذاری پیوندها...</div></div>
+</section>
+<div class="section-head"><div><h2>ابزارهای مدیریتی و توسعه</h2><p>کنترل خودکارسازی، مستندات و فایل‌های پروژه</p></div><span class="section-tag">PROJECT TOOLS</span></div>
+<div class="grid">
+ <a class="tile" style="--tint:#26324e" href="https://github.com/Aghil-Echresh/MihomoSaz/actions/workflows/update-sublist.yml"><div class="tile-top"><div class="tile-icon">🔄</div><span class="arrow">↗</span></div><h3>به‌روزرسانی اشتراک‌ها</h3><p>اجرای گردش‌کار دریافت و ساخت فهرست‌ها</p></a>
+ <a class="tile" style="--tint:#173e3b" href="https://github.com/Aghil-Echresh/MihomoSaz/actions/workflows/test-servers.yml"><div class="tile-top"><div class="tile-icon">🧪</div><span class="arrow">↗</span></div><h3>آزمون خودکار سرورها</h3><p>مشاهده و اجرای تست‌های اتصال TCP</p></a>
+ <a class="tile" style="--tint:#392b53" href="https://github.com/Aghil-Echresh/MihomoSaz/actions/workflows/pages.yml"><div class="tile-top"><div class="tile-icon">🚀</div><span class="arrow">↗</span></div><h3>انتشار پنل</h3><p>وضعیت انتشار GitHub Pages</p></a>
+ <a class="tile" style="--tint:#4a3825" href="https://github.com/Aghil-Echresh/MihomoSaz/blob/main/README.md"><div class="tile-top"><div class="tile-icon">📘</div><span class="arrow">↗</span></div><h3>راهنمای پروژه</h3><p>مستندات و توضیحات مخزن</p></a>
+ <a class="tile" style="--tint:#203d5a" href="https://github.com/Aghil-Echresh/MihomoSaz/blob/main/mihomo_template.txt"><div class="tile-top"><div class="tile-icon">⚙️</div><span class="arrow">↗</span></div><h3>قالب اصلی Mihomo</h3><p>فایل الگوی پیکربندی پروژه</p></a>
+ <a class="tile" style="--tint:#492d42" href="https://github.com/Aghil-Echresh/MihomoSaz/blob/main/update_sublist.py"><div class="tile-top"><div class="tile-icon">🐍</div><span class="arrow">↗</span></div><h3>اسکریپت به‌روزرسانی</h3><p>کد پایتون سازندهٔ فهرست اشتراک‌ها</p></a>
+</div>
+<div class="section-head"><div><h2>فایل‌های خروجی و گزارش</h2><p>لینک مستقیم فایل‌های کاربردی</p></div><span class="section-tag">DOWNLOADS</span></div>
+<div class="grid">
+ <a class="tile" style="--tint:#173e3b" href="https://github.com/Aghil-Echresh/MihomoSaz/blob/main/public-share/tcp-reachable-servers.txt"><div class="tile-top"><div class="tile-icon">⚡</div><span class="arrow">↗</span></div><h3>فهرست سرورهای پاسخ‌گو</h3><p>نشانی و درگاه سرورهایی که در آزمون TCP پاسخ داده‌اند</p></a>
+ <a class="tile" style="--tint:#25385b" href="https://github.com/Aghil-Echresh/MihomoSaz/blob/main/server-status.json"><div class="tile-top"><div class="tile-icon">📄</div><span class="arrow">↗</span></div><h3>دادهٔ خام وضعیت سرورها</h3><p>خروجی JSON برای ابزارها و پردازش ماشینی</p></a>
+ <a class="tile" style="--tint:#49334f" href="https://github.com/Aghil-Echresh/MihomoSaz/blob/main/update.log"><div class="tile-top"><div class="tile-icon">🧾</div><span class="arrow">↗</span></div><h3>گزارش به‌روزرسانی‌ها</h3><p>تاریخچهٔ آخرین پردازش‌های مخزن</p></a>
+</div>
+<footer class="footer"><span>MIHOMOSAZ · CONTROL CENTER</span><span>ساخته‌شده برای مدیریت ساده‌تر پروژه · <a href="https://github.com/Aghil-Echresh/MihomoSaz">GitHub ↗</a></span></footer>
+</div>
+<div id="toast" class="toast">لینک کپی شد</div>
 <script>
-const base='https://raw.githubusercontent.com/Aghil-Echresh/MihomoSaz/main/Sublist/';
-const allUrl=base+'MihomoSaz-All.yaml';
-let data={simple:[],complex:[]}, type='simple', serverData=null;
-
-function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-function raw(name){return base+name.split('/').map(encodeURIComponent).join('/')}
-function parse(txt){return txt.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&x.includes('|')).map(x=>x.split('|')[0].trim()).filter(Boolean)}
-function fmtDate(v){try{return new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(v))}catch(e){return v}}
-function fmtNumber(n){return Number(n||0).toLocaleString('fa-IR')}
-async function copyUrl(u){
- try{await navigator.clipboard.writeText(u);alert('نشانی کپی شد.')}
- catch(e){prompt('نشانی اشتراک:',u)}
+const rawBase='https://raw.githubusercontent.com/Aghil-Echresh/MihomoSaz/main/';
+const master=rawBase+'Sublist/MihomoSaz-All.yaml';
+let lists={simple:[],complex:[]},active='simple';
+function parseList(t){return t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(line=>{const p=line.split('|');return {name:p[0].trim(),url:(p[1]||p[0]).trim()}})}
+function toast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
+async function copy(v){try{await navigator.clipboard.writeText(v);toast()}catch(e){window.prompt('کپی لینک:',v)}}
+function draw(){
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ const a=lists[active].filter(x=>(x.name+' '+x.url).toLowerCase().includes(q));
+ document.getElementById('linkTotal').textContent=a.length.toLocaleString('fa-IR')+' مورد از '+lists[active].length.toLocaleString('fa-IR')+' لینک';
+ document.getElementById('linkList').innerHTML=a.map(x=>'<div class="linkrow"><span>'+escapeHtml(x.name)+'</span><button data-copy="'+escapeHtml(x.url)+'">کپی لینک</button></div>').join('')||'<div class="empty">نتیجه‌ای پیدا نشد.</div>';
 }
-function renderLinks(){
- const q=document.getElementById('search').value.trim().toLowerCase();
- const arr=data[type].filter(x=>x.toLowerCase().includes(q));
- document.getElementById('count').textContent=fmtNumber(arr.length)+' مورد از '+fmtNumber(data[type].length)+' مورد';
- document.getElementById('list').innerHTML=arr.map(n=>{
-   const u=raw(n);
-   return '<article class="card"><div class="name">'+esc(n)+'</div><div class="card-actions"><a class="btn btn-soft" href="'+u+'" target="_blank" rel="noopener">دریافت فایل</a><button class="btn btn-green" type="button" data-copy="'+esc(u)+'">کپی نشانی</button></div></article>'
- }).join('')||'<div class="empty">موردی پیدا نشد.</div>';
-}
-function labelStatus(s){
- return ({reachable:'قابل دسترس',refused:'رد اتصال',timeout:'پاسخ نداد',dns_error:'خطای DNS',error:'خطای دیگر'})[s]||'نامشخص';
-}
-function renderServers(){
- if(!serverData){return}
- const q=document.getElementById('serverSearch').value.trim().toLowerCase();
- const filter=document.getElementById('serverFilter').value;
- const all=serverData.results||[];
- const shown=all.filter(x=>{
-   const text=(x.name+' '+x.server+' '+x.port).toLowerCase();
-   return (!q||text.includes(q))&&(filter==='all'||x.status===filter);
- });
- const rank={reachable:0,refused:1,timeout:2,dns_error:3,error:4};
- shown.sort((a,b)=>(rank[a.status]??9)-(rank[b.status]??9) ||
-   (a.status==='reachable'?(a.latency_ms||999999)-(b.latency_ms||999999):0));
- document.getElementById('serverCount').textContent=fmtNumber(shown.length)+' سرور از '+fmtNumber(all.length)+' سرور';
- document.getElementById('serverList').innerHTML=shown.map(x=>{
-   const good=x.status==='reachable';
-   const latency=(x.latency_ms!==undefined)?fmtNumber(x.latency_ms)+' میلی‌ثانیه':'—';
-   return '<article class="card"><div class="server-top"><div class="name">'+esc(x.name)+'</div><span class="state '+esc(x.status)+'">'+labelStatus(x.status)+'</span></div><div class="meta">'+esc(x.server)+':'+esc(x.port)+'</div><div class="status-line">زمان پاسخ TCP: '+latency+'</div></article>';
- }).join('')||'<div class="empty">سروری با این جست‌وجو یا وضعیت پیدا نشد.</div>';
-}
-async function loadServers(){
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function init(){
  try{
-   const r=await fetch('server-status.json?'+Date.now(),{cache:'no-store'});
-   if(!r.ok) throw new Error('گزارش هنوز در دسترس نیست');
-   serverData=await r.json();
-   const counts=serverData.counts||{};
-   document.getElementById('totalServers').textContent=fmtNumber(serverData.total);
-   document.getElementById('reachableServers').textContent=fmtNumber(counts.reachable||0);
-   document.getElementById('failedServers').textContent=fmtNumber(serverData.total-(counts.reachable||0));
-   document.getElementById('testedAt').textContent=fmtDate(serverData.tested_at);
-   document.getElementById('serverUpdated').textContent='آخرین بررسی: '+fmtDate(serverData.tested_at)+' · روش بررسی: اتصال TCP';
-   renderServers();
- }catch(e){
-   document.getElementById('serverCount').textContent='گزارش آزمون هنوز آماده نیست.';
-   document.getElementById('serverList').innerHTML='<div class="empty">پس از اجرای آزمون خودکار در GitHub Actions، فهرست و وضعیت سرورها اینجا نمایش داده می‌شود.</div>';
- }
+  const [s,c,st]=await Promise.all([
+   fetch(rawBase+'Simple_URL_List.txt?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}),
+   fetch(rawBase+'Complex_URL_list.txt?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}),
+   fetch(rawBase+'server-status.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)
+  ]);
+  lists.simple=parseList(s);lists.complex=parseList(c);
+  document.getElementById('simpleCount').textContent=lists.simple.length.toLocaleString('fa-IR');
+  document.getElementById('complexCount').textContent=lists.complex.length.toLocaleString('fa-IR');
+  draw();
+  if(st){document.getElementById('serverCount').textContent=Number(st.total||0).toLocaleString('fa-IR');document.getElementById('onlineCount').textContent=Number(st.counts?.reachable||0).toLocaleString('fa-IR')}
+ }catch(e){document.getElementById('linkList').innerHTML='<div class="empty">دریافت فهرست‌ها ناموفق بود؛ چند لحظهٔ دیگر دوباره بارگذاری کن.</div>';document.getElementById('linkTotal').textContent='اتصال به فهرست‌ها برقرار نشد'}
 }
-async function load(){
- try{
-   const [s,c,status]=await Promise.all([
-     fetch('Simple_URL_List.txt?'+Date.now()).then(r=>r.text()),
-     fetch('Complex_URL_list.txt?'+Date.now()).then(r=>r.text()),
-     fetch('status.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)
-   ]);
-   data.simple=parse(s); data.complex=parse(c);
-   renderLinks();
- }catch(e){
-   document.getElementById('count').textContent='دریافت فهرست‌ها ناموفق بود.';
-   document.getElementById('list').innerHTML='<div class="empty">اتصال به فهرست‌ها برقرار نشد. صفحه را دوباره بارگذاری کنید.</div>';
- }
-}
-document.getElementById('allOpen').href=allUrl;
-document.getElementById('allCopy').onclick=()=>copyUrl(allUrl);
-document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));
- document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.panel));
- if(b.dataset.panel==='servers')loadServers();
-});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
- type=b.dataset.type; renderLinks();
-});
-document.getElementById('search').oninput=renderLinks;
-document.getElementById('serverSearch').oninput=renderServers;
-document.getElementById('serverFilter').onchange=renderServers;
-document.addEventListener('click',e=>{
- const b=e.target.closest('[data-copy]');
- if(b)copyUrl(b.dataset.copy);
-});
-load();
-loadServers();
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));active=b.dataset.type;draw()}));
+document.getElementById('search').addEventListener('input',draw);
+document.getElementById('copyAll').addEventListener('click',()=>copy(master));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy(b.dataset.copy)});
+init();
 </script>
-</body>
-</html>
+</body></html>
