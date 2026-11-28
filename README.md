@@ -1,3 +1,5 @@
+🔭 **مرکز فرماندهی همهٔ پروژه‌ها:** [ورود به پنل یکپارچهٔ فارسی](https://aghil-echresh.github.io/MihomoSaz/control-center.html) · [بازکردن فایل پنل در GitHub](https://github.com/Aghil-Echresh/MihomoSaz/blob/main/control-center.html)
+
 # 📂 لیست کانفیگ‌های کلش متا
 ### با قوانین مخصوص ایران
 
