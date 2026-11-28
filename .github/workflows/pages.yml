@@ -5,6 +5,9 @@ on:
     paths:
       - 'index.html'
       - 'status.json'
+      - 'server-status.json'
+      - 'server-status.md'
+      - 'public-share/1Configuration-public-redacted.yaml'
       - 'Simple_URL_List.txt'
       - 'Complex_URL_list.txt'
       - 'Sublist/**'
