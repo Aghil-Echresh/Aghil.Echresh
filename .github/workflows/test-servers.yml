@@ -1,0 +1,189 @@
+name: آزمون دسترسی سرورهای Mihomo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public-share/1Configuration-public-redacted.yaml"
+      - ".github/workflows/test-servers.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mihomo-server-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: دریافت مخزن
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: آماده‌سازی پایتون
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: نصب وابستگی
+        run: python -m pip install --disable-pip-version-check PyYAML
+
+      - name: آزمون اتصال TCP سرورها و ساخت گزارش فارسی
+        run: |
+          python - <<'PY'
+          import concurrent.futures
+          import datetime as dt
+          import json
+          import os
+          import socket
+          import time
+          from pathlib import Path
+          import yaml
+
+          config_path = Path("public-share/1Configuration-public-redacted.yaml")
+          with config_path.open("r", encoding="utf-8") as f:
+              config = yaml.safe_load(f)
+
+          proxies = config.get("proxies") or []
+          timeout = 4.0
+
+          def probe(proxy):
+              name = str(proxy.get("name", "بدون نام"))
+              host = str(proxy.get("server", "")).strip()
+              port = int(proxy.get("port", 0))
+              started = time.monotonic()
+              base = {
+                  "name": name,
+                  "server": host,
+                  "port": port,
+                  "type": proxy.get("type", ""),
+              }
+              try:
+                  infos = socket.getaddrinfo(host, port, family=socket.AF_INET,
+                                             type=socket.SOCK_STREAM)
+              except socket.gaierror as e:
+                  return {**base, "status": "dns_error",
+                          "latency_ms": round((time.monotonic()-started)*1000),
+                          "detail": str(e)}
+
+              last_error = None
+              for family, socktype, proto, _, address in infos:
+                  s = socket.socket(family, socktype, proto)
+                  s.settimeout(timeout)
+                  try:
+                      s.connect(address)
+                      latency = round((time.monotonic()-started)*1000)
+                      s.close()
+                      return {**base, "status": "reachable",
+                              "latency_ms": latency, "resolved_ip": address[0],
+                              "detail": "اتصال TCP برقرار شد"}
+                  except ConnectionRefusedError as e:
+                      last_error = e
+                  except (socket.timeout, TimeoutError) as e:
+                      last_error = e
+                  except OSError as e:
+                      last_error = e
+                  finally:
+                      try:
+                          s.close()
+                      except Exception:
+                          pass
+
+              latency = round((time.monotonic()-started)*1000)
+              if isinstance(last_error, ConnectionRefusedError):
+                  status = "refused"
+                  detail = "اتصال از سمت مقصد رد شد"
+              elif isinstance(last_error, (socket.timeout, TimeoutError)):
+                  status = "timeout"
+                  detail = "پاسخی تا پایان مهلت آزمون دریافت نشد"
+              else:
+                  status = "error"
+                  detail = str(last_error) if last_error else "اتصال برقرار نشد"
+              return {**base, "status": status, "latency_ms": latency,
+                      "detail": detail}
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=28) as pool:
+              results = list(pool.map(probe, proxies))
+
+          counts = {}
+          for item in results:
+              counts[item["status"]] = counts.get(item["status"], 0) + 1
+
+          now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+          report = {
+              "tested_at": now,
+              "method": "tcp_connect",
+              "timeout_seconds": timeout,
+              "total": len(results),
+              "counts": counts,
+              "reachable": counts.get("reachable", 0),
+              "results": results,
+              "disclaimer_fa": "این گزارش فقط برقراری اتصال TCP به نشانی و درگاه سرور را می‌سنجد؛ احراز هویت Shadowsocks و عبور واقعی ترافیک در این آزمون بررسی نمی‌شود."
+          }
+
+          Path("server-status.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+
+          labels = {
+              "reachable": "قابل دسترس",
+              "refused": "رد اتصال",
+              "timeout": "پاسخ نداد",
+              "dns_error": "خطای DNS",
+              "error": "خطای دیگر",
+          }
+          lines = [
+              "# گزارش آزمون سرورهای Mihomo",
+              "",
+              f"- زمان آزمون: {now} (UTC)",
+              f"- تعداد کل: {len(results)}",
+              f"- قابل دسترس در آزمون TCP: {counts.get('reachable', 0)}",
+              f"- رد اتصال: {counts.get('refused', 0)}",
+              f"- Timeout: {counts.get('timeout', 0)}",
+              f"- خطای DNS: {counts.get('dns_error', 0)}",
+              f"- سایر خطاها: {counts.get('error', 0)}",
+              "",
+              "> این آزمون فقط اتصال TCP را بررسی می‌کند. باز بودن پورت به معنی معتبر بودن رمز، موفقیت handshake یا کارکرد تونل نیست.",
+              "",
+              "| نام سرور | نشانی | درگاه | وضعیت | زمان پاسخ |",
+              "|---|---|---:|---|---:|",
+          ]
+          for x in results:
+              latency = f'{x.get("latency_ms", 0)} ms'
+              lines.append(
+                  f'| {x["name"].replace("|", "/")} | `{x["server"]}` | {x["port"]} | {labels.get(x["status"], x["status"])} | {latency} |'
+              )
+          Path("server-status.md").write_text("\n".join(lines) + "\n",
+                                               encoding="utf-8")
+
+          summary = [
+              "## نتیجه آزمون سرورهای Mihomo",
+              f"- تعداد سرورها: **{len(results)}**",
+              f"- قابل دسترس در آزمون TCP: **{counts.get('reachable', 0)}**",
+              f"- رد اتصال: **{counts.get('refused', 0)}**",
+              f"- Timeout: **{counts.get('timeout', 0)}**",
+              f"- خطای DNS: **{counts.get('dns_error', 0)}**",
+              "",
+              report["disclaimer_fa"],
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(summary) + "\n")
+          PY
+
+      - name: ثبت گزارش در مخزن
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add server-status.json server-status.md
+          if ! git diff --cached --quiet; then
+            git commit -m "ثبت گزارش آزمون سرورهای Mihomo"
+            git push
+          else
+            echo "گزارش تغییری نکرده است."
+          fi
