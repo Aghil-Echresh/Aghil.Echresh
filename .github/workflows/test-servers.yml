@@ -162,6 +162,21 @@ jobs:
           Path("server-status.md").write_text("\n".join(lines) + "\n",
                                                encoding="utf-8")
 
+          reachable = [x for x in results if x["status"] == "reachable"]
+          export_lines = [
+              "# فهرست سرورهایی که در آزمون TCP پاسخ داده‌اند",
+              f"# زمان آزمون UTC: {now}",
+              "# این فهرست فقط نشانی و درگاه را دارد؛ رمزهای اتصال در آن نیست.",
+              "# نام سرور | نشانی | درگاه | زمان پاسخ (ms)",
+          ]
+          for x in reachable:
+              export_lines.append(
+                  f'{x["name"]} | {x["server"]} | {x["port"]} | {x.get("latency_ms", 0)}'
+              )
+          Path("public-share/tcp-reachable-servers.txt").write_text(
+              "\\n".join(export_lines) + "\\n", encoding="utf-8"
+          )
+
           summary = [
               "## نتیجه آزمون سرورهای Mihomo",
               f"- تعداد سرورها: **{len(results)}**",
@@ -180,7 +195,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add server-status.json server-status.md
+          git add server-status.json server-status.md public-share/tcp-reachable-servers.txt
           if ! git diff --cached --quiet; then
             git commit -m "ثبت گزارش آزمون سرورهای Mihomo"
             git push
