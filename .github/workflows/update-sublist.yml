@@ -4,10 +4,14 @@ on:
     - cron: '17 2 * * *'
   push:
     paths:
+      - '.github/workflows/update-sublist.yml'
       - 'Complex_URL_list.txt'
       - 'Simple_URL_List.txt'
       - 'mihomo_template.txt'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   update:
