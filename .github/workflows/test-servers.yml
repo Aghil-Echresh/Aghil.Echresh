@@ -198,7 +198,8 @@ jobs:
           git add server-status.json server-status.md public-share/tcp-reachable-servers.txt
           if ! git diff --cached --quiet; then
             git commit -m "ثبت گزارش آزمون سرورهای Mihomo"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           else
             echo "گزارش تغییری نکرده است."
           fi
