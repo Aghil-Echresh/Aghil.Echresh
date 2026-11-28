@@ -162,7 +162,7 @@ jobs:
           Path("server-status.md").write_text("\n".join(lines) + "\n",
                                                encoding="utf-8")
 
-          reachable = [x for x in results if x["status"] == "reachable"]
+          reachable = sorted((x for x in results if x["status"] == "reachable"), key=lambda x: x.get("latency_ms", 999999))
           export_lines = [
               "# فهرست سرورهایی که در آزمون TCP پاسخ داده‌اند",
               f"# زمان آزمون UTC: {now}",
