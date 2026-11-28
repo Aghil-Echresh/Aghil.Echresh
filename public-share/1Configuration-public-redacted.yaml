@@ -216,6 +216,8 @@ proxies:
     password: "REDACTED_FOR_PUBLIC_SHARING"
   - name: 🇺🇸 United States 3
     server: 37.19.198.160
+    port: 443
+    type: ss
     cipher: aes-128-gcm
     password: "REDACTED_FOR_PUBLIC_SHARING"
   - name: 🇿🇦 South Africa 2
