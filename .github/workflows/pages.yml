@@ -1,17 +1,19 @@
-name: 🌐 انتشار پنل MihomoSaz
+name: 🌐 انتشار پنل فارسی MihomoSaz
+
 on:
   push:
     branches: [main]
     paths:
-      - 'index.html'
-      - 'status.json'
-      - 'server-status.json'
-      - 'server-status.md'
-      - 'public-share/1Configuration-public-redacted.yaml'
-      - 'Simple_URL_List.txt'
-      - 'Complex_URL_list.txt'
-      - 'Sublist/**'
-      - '.github/workflows/pages.yml'
+      - "index.html"
+      - "status.json"
+      - "server-status.json"
+      - "server-status.md"
+      - "public-share/1Configuration-public-redacted.yaml"
+      - "public-share/tcp-reachable-servers.txt"
+      - "Simple_URL_List.txt"
+      - "Complex_URL_list.txt"
+      - "Sublist/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -24,22 +26,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check-pages:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - name: بررسی فعال بودن GitHub Pages
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl -sS -o /tmp/pages.json -w "%{http_code}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/pages")
+          if [ "$code" = "200" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "GitHub Pages فعال است."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "GitHub Pages هنوز در تنظیمات مخزن فعال نشده است (HTTP $code)."
+            echo "کد صفحه و گزارش سرورها در مخزن ثبت هستند؛ پس از فعال‌سازی Pages، انتشار خودکار انجام می‌شود."
+          fi
+
   deploy:
+    needs: check-pages
+    if: needs.check-pages.outputs.enabled == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: دریافت مخزن
         uses: actions/checkout@v4
-      - name: Setup Pages
+      - name: آماده‌سازی Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload site
+      - name: بسته‌بندی سایت
         uses: actions/upload-pages-artifact@v4
         with:
           path: .
-      - name: Deploy
+      - name: انتشار سایت
         id: deployment
         uses: actions/deploy-pages@v4
