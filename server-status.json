@@ -1,5 +1,5 @@
 {
-  "tested_at": "2026-11-28T00:12:01+00:00",
+  "tested_at": "2026-11-28T00:12:35+00:00",
   "method": "tcp_connect",
   "timeout_seconds": 4.0,
   "total": 108,
@@ -16,7 +16,7 @@
       "port": 443,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4007,
+      "latency_ms": 4008,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -25,7 +25,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 103,
+      "latency_ms": 153,
       "resolved_ip": "82.38.31.215",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -44,7 +44,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 104,
+      "latency_ms": 152,
       "resolved_ip": "82.38.31.185",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -54,7 +54,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 105,
+      "latency_ms": 150,
       "resolved_ip": "82.38.31.47",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -64,7 +64,7 @@
       "port": 20001,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 91,
+      "latency_ms": 134,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -82,7 +82,7 @@
       "port": 8388,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 91,
+      "latency_ms": 135,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -91,7 +91,7 @@
       "port": 8080,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 98,
+      "latency_ms": 148,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -100,7 +100,7 @@
       "port": 8008,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 91,
+      "latency_ms": 135,
       "resolved_ip": "185.226.172.8",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -110,7 +110,7 @@
       "port": 443,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 86,
+      "latency_ms": 129,
       "resolved_ip": "141.98.101.182",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -120,7 +120,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 102,
+      "latency_ms": 149,
       "resolved_ip": "82.38.31.187",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -130,7 +130,7 @@
       "port": 7001,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 80,
+      "latency_ms": 141,
       "resolved_ip": "94.156.250.148",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -140,7 +140,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 98,
+      "latency_ms": 149,
       "resolved_ip": "82.38.31.208",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -159,7 +159,7 @@
       "port": 443,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 13,
+      "latency_ms": 58,
       "resolved_ip": "198.98.53.130",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -169,7 +169,7 @@
       "port": 8080,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4003,
+      "latency_ms": 4004,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -178,7 +178,7 @@
       "port": 28061,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4003,
+      "latency_ms": 4004,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -187,7 +187,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 102,
+      "latency_ms": 148,
       "resolved_ip": "82.38.31.194",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -197,7 +197,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 100,
+      "latency_ms": 150,
       "resolved_ip": "82.38.31.219",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -216,7 +216,7 @@
       "port": 8388,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 113,
+      "latency_ms": 150,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -225,7 +225,7 @@
       "port": 443,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 220,
+      "latency_ms": 260,
       "resolved_ip": "102.37.156.224",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -235,7 +235,7 @@
       "port": 8080,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4003,
+      "latency_ms": 4004,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -253,7 +253,7 @@
       "port": 28061,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 191,
+      "latency_ms": 240,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -262,7 +262,7 @@
       "port": 8080,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 97,
+      "latency_ms": 141,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -271,7 +271,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 100,
+      "latency_ms": 146,
       "resolved_ip": "82.38.31.176",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -281,7 +281,7 @@
       "port": 7002,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 199,
+      "latency_ms": 238,
       "resolved_ip": "172.105.39.124",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -291,7 +291,7 @@
       "port": 50099,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4048,
+      "latency_ms": 4052,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -300,7 +300,7 @@
       "port": 443,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 11,
+      "latency_ms": 68,
       "resolved_ip": "37.19.198.160",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -310,7 +310,7 @@
       "port": 16233,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 218,
+      "latency_ms": 265,
       "resolved_ip": "102.133.165.160",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -329,7 +329,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 97,
+      "latency_ms": 152,
       "resolved_ip": "82.38.31.204",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -339,7 +339,7 @@
       "port": 27116,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 186,
+      "latency_ms": 151,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -357,7 +357,7 @@
       "port": 10443,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4003,
+      "latency_ms": 4004,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -366,7 +366,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 103,
+      "latency_ms": 150,
       "resolved_ip": "82.38.31.202",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -376,7 +376,7 @@
       "port": 28061,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4004,
+      "latency_ms": 4003,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -385,7 +385,7 @@
       "port": 443,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 73,
+      "latency_ms": 50,
       "resolved_ip": "149.22.95.183",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -395,7 +395,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 101,
+      "latency_ms": 150,
       "resolved_ip": "82.38.31.184",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -405,7 +405,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 97,
+      "latency_ms": 149,
       "resolved_ip": "82.38.31.203",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -415,7 +415,7 @@
       "port": 443,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4018,
+      "latency_ms": 4032,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -424,7 +424,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 97,
+      "latency_ms": 150,
       "resolved_ip": "82.38.31.35",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -434,7 +434,7 @@
       "port": 443,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 11,
+      "latency_ms": 57,
       "resolved_ip": "37.19.198.243",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -444,7 +444,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 99,
+      "latency_ms": 145,
       "resolved_ip": "82.38.31.212",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -454,7 +454,7 @@
       "port": 50099,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4020,
+      "latency_ms": 4054,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -472,7 +472,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 101,
+      "latency_ms": 146,
       "resolved_ip": "82.38.31.190",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -482,7 +482,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 99,
+      "latency_ms": 150,
       "resolved_ip": "82.38.31.206",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -501,7 +501,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 100,
+      "latency_ms": 143,
       "resolved_ip": "82.38.31.207",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -511,7 +511,7 @@
       "port": 443,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4004,
+      "latency_ms": 4001,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -520,7 +520,7 @@
       "port": 443,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 154,
+      "latency_ms": 113,
       "resolved_ip": "149.22.87.204",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -530,7 +530,7 @@
       "port": 443,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 12,
+      "latency_ms": 55,
       "resolved_ip": "37.19.198.236",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -540,7 +540,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 101,
+      "latency_ms": 143,
       "resolved_ip": "82.38.31.186",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -550,7 +550,7 @@
       "port": 50099,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 258,
+      "latency_ms": 195,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -586,7 +586,7 @@
       "port": 443,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4003,
+      "latency_ms": 4004,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -595,7 +595,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 102,
+      "latency_ms": 155,
       "resolved_ip": "82.38.31.213",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -605,7 +605,7 @@
       "port": 443,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 152,
+      "latency_ms": 108,
       "resolved_ip": "149.22.87.241",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -624,7 +624,7 @@
       "port": 8080,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 97,
+      "latency_ms": 150,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -633,7 +633,7 @@
       "port": 8119,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4004,
+      "latency_ms": 4003,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -642,7 +642,7 @@
       "port": 8080,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4004,
+      "latency_ms": 4002,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -651,7 +651,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 99,
+      "latency_ms": 155,
       "resolved_ip": "82.38.31.182",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -661,7 +661,7 @@
       "port": 8388,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 31,
+      "latency_ms": 67,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -670,7 +670,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 97,
+      "latency_ms": 146,
       "resolved_ip": "82.38.31.179",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -680,7 +680,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 97,
+      "latency_ms": 145,
       "resolved_ip": "82.38.31.180",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -708,7 +708,7 @@
       "port": 8080,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4005,
+      "latency_ms": 4002,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -717,7 +717,7 @@
       "port": 7001,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 151,
+      "latency_ms": 132,
       "resolved_ip": "213.202.208.199",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -736,7 +736,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 102,
+      "latency_ms": 154,
       "resolved_ip": "82.38.31.48",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -746,7 +746,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 100,
+      "latency_ms": 146,
       "resolved_ip": "82.38.31.46",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -756,7 +756,7 @@
       "port": 443,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4004,
+      "latency_ms": 4003,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -774,7 +774,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 97,
+      "latency_ms": 149,
       "resolved_ip": "82.38.31.156",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -811,7 +811,7 @@
       "port": 10792,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 120,
+      "latency_ms": 174,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -820,7 +820,7 @@
       "port": 6697,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4004,
+      "latency_ms": 4003,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -838,7 +838,7 @@
       "port": 443,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 90,
+      "latency_ms": 148,
       "resolved_ip": "158.173.20.208",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -857,7 +857,7 @@
       "port": 8388,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 90,
+      "latency_ms": 146,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -875,7 +875,7 @@
       "port": 57925,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 121,
+      "latency_ms": 166,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -884,7 +884,7 @@
       "port": 8119,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 129,
+      "latency_ms": 188,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -920,7 +920,7 @@
       "port": 62685,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 89,
+      "latency_ms": 133,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -929,7 +929,7 @@
       "port": 1234,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 13,
+      "latency_ms": 64,
       "resolved_ip": "68.168.222.210",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -948,7 +948,7 @@
       "port": 8080,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 102,
+      "latency_ms": 148,
       "resolved_ip": "82.38.31.39",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -958,7 +958,7 @@
       "port": 50099,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 238,
+      "latency_ms": 151,
       "detail": "اتصال از سمت مقصد رد شد"
     },
     {
@@ -967,7 +967,7 @@
       "port": 8888,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4004,
+      "latency_ms": 4003,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -976,7 +976,7 @@
       "port": 1234,
       "type": "ss",
       "status": "reachable",
-      "latency_ms": 94,
+      "latency_ms": 138,
       "resolved_ip": "194.164.92.198",
       "detail": "اتصال TCP برقرار شد"
     },
@@ -1004,7 +1004,7 @@
       "port": 8091,
       "type": "ss",
       "status": "timeout",
-      "latency_ms": 4004,
+      "latency_ms": 4002,
       "detail": "پاسخی تا پایان مهلت آزمون دریافت نشد"
     },
     {
@@ -1022,7 +1022,7 @@
       "port": 31348,
       "type": "ss",
       "status": "refused",
-      "latency_ms": 186,
+      "latency_ms": 232,
       "detail": "اتصال از سمت مقصد رد شد"
     }
   ],
