@@ -184,7 +184,7 @@ function render(){
  const query=document.getElementById("searchInput").value.trim().toLowerCase();
  const visible=repositories.filter(r=>{
   const m=META[r.name]||SAFE_DEFAULT;
-  const text=[r.name,r.description||"",m.desc,m.cat,(m.tags||[]).join(" ")].join(" ").toLowerCase();
+  const text=[r.name,DISPLAY_NAMES[r.name]||"",r.description||"",m.desc,m.cat,(m.tags||[]).join(" ")].join(" ").toLowerCase();
   return (category==="همه"||m.cat===category)&&(!query||text.includes(query));
  }).sort((a,b)=>{
   const ma=META[a.name]||SAFE_DEFAULT, mb=META[b.name]||SAFE_DEFAULT;
