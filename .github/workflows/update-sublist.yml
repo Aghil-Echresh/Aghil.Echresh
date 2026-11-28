@@ -13,13 +13,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-sublist-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
-
     steps:
-      - name: 🛠️ کلون ریپو
-        uses: actions/checkout@v3
+      - name: 🛠️ دریافت مخزن
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: 📦 نصب پیش‌نیازها
         run: |
@@ -29,12 +34,27 @@ jobs:
       - name: 🚀 اجرای اسکریپت
         run: python3 update_sublist.py
 
-      - name: 💾 ذخیره تغییرات
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "🔄 به‌روزرسانی خودکار لیست‌ها و README"
-          add: |
-            Sublist/*
-            README.md
-            status.json
-            update.log
+      - name: 💾 ثبت تغییرات و همگام‌سازی امن با شاخه
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- Sublist README.md status.json update.log
+          if git diff --cached --quiet; then
+            echo "تغییری برای ثبت وجود ندارد."
+            exit 0
+          fi
+          git commit -m "🔄 به‌روزرسانی خودکار لیست‌ها و README"
+          branch="${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${branch}"; then
+              echo "تغییرات با موفقیت ثبت شدند."
+              exit 0
+            fi
+            echo "شاخه در همین حین جلو رفته؛ همگام‌سازی مجدد (تلاش ${attempt}/3)."
+            git fetch origin "${branch}"
+            git rebase "origin/${branch}"
+          done
+          echo "پس از سه تلاش، push ناموفق ماند." >&2
+          exit 1
