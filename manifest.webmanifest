@@ -1,0 +1,36 @@
+{
+  "id": "/MihomoSaz/control-center.html",
+  "name": "مرکز فرماندهی عقیل عچرش",
+  "short_name": "فرماندهی",
+  "description": "دسترسی یکپارچه به مخازن GitHub، پروژه‌ها، وب‌سایت‌ها و وضعیت تست‌ها",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/MihomoSaz/control-center.html?source=pwa",
+  "scope": "/MihomoSaz/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#07101f",
+  "theme_color": "#07101f",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

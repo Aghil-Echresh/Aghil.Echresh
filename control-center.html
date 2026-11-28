@@ -31,7 +31,14 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
 @media(max-width:900px){.repo-grid{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.shell{width:min(100% - 22px,1240px);padding-top:14px}.hero{grid-template-columns:1fr;padding:36px 0 24px;gap:0}.core-wrap{height:165px;grid-row:1}.orbit{width:145px;height:145px}.orbit.inner{width:112px;height:112px}.core{width:80px;height:80px;border-radius:25px;font-size:25px}.hero h1{font-size:34px}.hero p{font-size:12px}.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:13px}.metric strong{font-size:24px}.quick{grid-template-columns:repeat(2,1fr)}.repo-grid{grid-template-columns:1fr}.statusboard{grid-template-columns:1fr}.filters{width:100%}.resultsline{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+.install-hint{display:block;flex-basis:100%;font-size:10px;color:var(--muted);padding:3px 4px;line-height:1.8}.btn[hidden]{display:none!important}
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/app-192.png">
+<link rel="apple-touch-icon" href="./icons/app-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مرکز فرماندهی">
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><div class="gridline"></div></div>
@@ -48,6 +55,8 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
   <div class="hero-actions">
    <a class="btn primary" href="https://github.com/Aghil-Echresh?tab=repositories" target="_blank" rel="noreferrer">⌘ همهٔ مخازن GitHub</a>
    <a class="btn" href="https://github.com/Aghil-Echresh" target="_blank" rel="noreferrer">◉ پروفایل GitHub</a>
+   <button class="btn primary" id="installButton" type="button" hidden>⬇ نصب روی اندروید</button>
+   <span class="install-hint" id="installHint">در Chrome اندروید: منوی ⋮ ← «نصب برنامه» یا «افزودن به صفحهٔ اصلی»</span>
   </div>
  </div>
  <div class="core-wrap" aria-hidden="true"><div class="orbit"></div><div class="orbit inner"></div><div class="core">AE</div></div>
@@ -237,6 +246,34 @@ document.getElementById("filters").addEventListener("click",e=>{
  render();
 });
 loadRepos();
+
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("installButton");
+const installHint=document.getElementById("installHint");
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ installButton.hidden=false;
+ installHint.textContent="نسخهٔ نصب‌پذیر آماده است؛ برای افزودن به صفحهٔ اصلی دکمهٔ نصب را بزن.";
+});
+installButton.addEventListener("click",async()=>{
+ if(!deferredInstallPrompt){
+  installHint.textContent="در Chrome اندروید از منوی ⋮ گزینهٔ «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را انتخاب کن.";
+  return;
+ }
+ deferredInstallPrompt.prompt();
+ const choice=await deferredInstallPrompt.userChoice;
+ deferredInstallPrompt=null;
+ installButton.hidden=true;
+ installHint.textContent=choice.outcome==="accepted"?"درخواست نصب تأیید شد. آیکون برنامه را در صفحهٔ اصلی پیدا کن.":"نصب انجام نشد؛ هر زمان خواستی از منوی Chrome دوباره اقدام کن.";
+});
+window.addEventListener("appinstalled",()=>{
+ installButton.hidden=true;
+ installHint.textContent="مرکز فرماندهی روی دستگاه نصب شد.";
+});
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
 </script>
 </body>
 </html>
