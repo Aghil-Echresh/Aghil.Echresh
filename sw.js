@@ -1,4 +1,4 @@
-const CACHE_NAME="aghil-control-center-v1";
+const CACHE_NAME="aghil-control-center-v2";
 const BASE=new URL("./",self.location.href);
 const SHELL=new URL("control-center.html",BASE).href;
 const ASSETS=[
