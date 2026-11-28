@@ -216,3 +216,203 @@ proxies:
     password: "REDACTED_FOR_PUBLIC_SHARING"
   - name: 🇺🇸 United States 3
     server: 37.19.198.160
+    cipher: aes-128-gcm
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇿🇦 South Africa 2
+    server: 102.133.165.160
+    port: 16233
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇮🇹 Italy
+    server: 185.213.20.110
+    port: 7001
+    type: ss
+    cipher: aes-256-gcm
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 14
+    server: 82.38.31.204
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇦🇺 Australia
+    server: 104.156.233.234
+    port: 27116
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇦🇺 Australia 2
+    server: 103.106.231.82
+    port: 5600
+    type: ss
+    cipher: aes-256-gcm
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇫🇷 France
+    server: 137.74.119.18
+    port: 10443
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 15
+    server: 82.38.31.202
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇮🇳 India 4
+    server: 103.111.114.71
+    port: 28061
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇺🇸 United States 4
+    server: 149.22.95.183
+    port: 443
+    type: ss
+    cipher: aes-128-gcm
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 16
+    server: 82.38.31.184
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 17
+    server: 82.38.31.203
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 Ukraine
+    server: switcher-nick-croquet.freesocks.work
+    port: 443
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 18
+    server: 82.38.31.35
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇺🇸 United States 5
+    server: 37.19.198.243
+    port: 443
+    type: ss
+    cipher: aes-128-gcm
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 19
+    server: 82.38.31.212
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇨🇳 Taiwan 2
+    server: r3mrcg001287h3p.cybervena.com
+    port: 50099
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇦🇺 Australia 3
+    server: 45.77.232.213
+    port: 15675
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 20
+    server: 82.38.31.190
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 21
+    server: 82.38.31.206
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 22
+    server: 82.38.31.155
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 23
+    server: 82.38.31.207
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 24
+    server: 82.38.31.57
+    port: 443
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇺🇸 United States 6
+    server: 149.22.87.204
+    port: 443
+    type: ss
+    cipher: aes-128-gcm
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇺🇸 United States 7
+    server: 37.19.198.236
+    port: 443
+    type: ss
+    cipher: aes-128-gcm
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 25
+    server: 82.38.31.186
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇨🇳 Taiwan 3
+    server: r3mrcg00129437x.cybervena.com
+    port: 50099
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇮🇳 India 5
+    server: 103.111.114.80
+    port: 28061
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 26
+    server: 82.38.31.10
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇰🇷 South Korea
+    server: 141.164.45.187
+    port: 5498
+    type: ss
+    cipher: aes-256-gcm
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 27
+    server: 82.38.31.15
+    port: 443
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇬🇧 United Kingdom 28
+    server: 82.38.31.213
+    port: 8080
+    type: ss
+    cipher: chacha20-ietf-poly1305
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇺🇸 United States 8
+    server: 149.22.87.241
+    port: 443
+    type: ss
+    cipher: aes-128-gcm
+    password: "REDACTED_FOR_PUBLIC_SHARING"
+  - name: 🇰🇷 South Korea 2
+    server: 141.164.45.187
+    port: 6679
+    type: ss
+    cipher: aes-256-gcm
+    password: "REDACTED_FOR_PUBLIC_SHARING"
