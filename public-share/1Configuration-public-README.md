@@ -1,21 +1,15 @@
 # Public share copy: 1Configuration.yaml
 
-This is a safe-to-share reference copy of the uploaded Clash/Mihomo configuration.
+This directory contains a public, redacted copy of the uploaded Clash/Mihomo configuration.
 
-**Credentials have been redacted.** Replace each `REDACTED_FOR_PUBLIC_SHARING` password with a valid credential locally before use. The original uploaded file contains working Shadowsocks passwords and should not be published publicly.
+**The full server and proxy-group structure is preserved.** All 108 Shadowsocks password values have been replaced with `REDACTED_FOR_PUBLIC_SHARING`. The external controller is bound to `127.0.0.1:9090` rather than a network-wide address.
 
-The original configuration's server list is not reproduced here because its credentials are private connection data. This file is a shareable notice/template, not a functional full subscription.
+## Files
 
-## Example proxy entry
+- [Full redacted YAML configuration](./1Configuration-public-redacted.yaml)
 
-```yaml
-proxies:
-  - name: Example server
-    server: SERVER_ADDRESS
-    port: 443
-    type: ss
-    cipher: chacha20-ietf-poly1305
-    password: "REDACTED_FOR_PUBLIC_SHARING"
-```
+## Before use
 
-Keep your live configuration in a private repository or local storage. If the original passwords have already been exposed, ask the provider to rotate them.
+This is a shareable configuration reference, not a ready-to-connect profile. Restore valid credentials only in a private local copy. Do not commit working passwords or other access tokens to a public repository.
+
+The file has been checked for redacted password entries and the controller binding. Server connectivity and runtime compatibility have not been tested.
