@@ -6,6 +6,9 @@ on:
     paths:
       - "index.html"
       - "control-center.html"
+      - "icons/**"
+      - "manifest.webmanifest"
+      - "sw.js"
       - "status.json"
       - "server-status.json"
       - "server-status.md"
