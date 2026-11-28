@@ -816,3 +816,97 @@ proxy-groups:
       - 🇬🇧 United Kingdom 9
       - 🇵🇱 Poland
       - 🇺🇸 United States
+      - 🇨🇦 Canada
+      - 🇮🇳 India
+      - 🇬🇧 United Kingdom 10
+      - 🇬🇧 United Kingdom 11
+      - 🇱🇺 Luxembourg
+      - 🇺🇸 United States 2
+      - 🇿🇦 South Africa
+      - 🇬🇧 United Kingdom 12
+      - 🇳🇱 The Netherlands 3
+      - 🇮🇳 India 2
+      - 🇳🇱 The Netherlands 4
+      - 🇬🇧 United Kingdom 13
+      - 🇮🇳 India 3
+      - 🇨🇳 Taiwan
+      - 🇺🇸 United States 3
+      - 🇿🇦 South Africa 2
+      - 🇮🇹 Italy
+      - 🇬🇧 United Kingdom 14
+      - 🇦🇺 Australia
+      - 🇦🇺 Australia 2
+      - 🇫🇷 France
+      - 🇬🇧 United Kingdom 15
+      - 🇮🇳 India 4
+      - 🇺🇸 United States 4
+      - 🇬🇧 United Kingdom 16
+      - 🇬🇧 United Kingdom 17
+      - 🇬🇧 Ukraine
+      - 🇬🇧 United Kingdom 18
+      - 🇺🇸 United States 5
+      - 🇬🇧 United Kingdom 19
+      - 🇨🇳 Taiwan 2
+      - 🇦🇺 Australia 3
+      - 🇬🇧 United Kingdom 20
+      - 🇬🇧 United Kingdom 21
+      - 🇬🇧 United Kingdom 22
+      - 🇬🇧 United Kingdom 23
+      - 🇬🇧 United Kingdom 24
+      - 🇺🇸 United States 6
+      - 🇺🇸 United States 7
+      - 🇬🇧 United Kingdom 25
+      - 🇨🇳 Taiwan 3
+      - 🇮🇳 India 5
+      - 🇬🇧 United Kingdom 26
+      - 🇰🇷 South Korea
+      - 🇬🇧 United Kingdom 27
+      - 🇬🇧 United Kingdom 28
+      - 🇺🇸 United States 8
+      - 🇰🇷 South Korea 2
+      - 🇳🇱 The Netherlands 5
+      - 🇰🇷 South Korea 3
+      - 🇬🇧 United Kingdom 29
+      - 🇬🇧 United Kingdom 30
+      - 🇺🇸 United States 9
+      - 🇬🇧 United Kingdom 31
+      - 🇬🇧 United Kingdom 32
+      - 🇬🇧 United Kingdom 33
+      - 🇰🇷 South Korea 4
+      - 🇬🇧 United Kingdom 34
+      - 🇩🇪 Germany 2
+      - 🇧🇪 Belgium
+      - 🇬🇧 United Kingdom 35
+      - 🇬🇧 United Kingdom 36
+      - 🇬🇧 Ukraine 2
+      - 🇬🇧 United Kingdom 37
+      - 🇬🇧 United Kingdom 38
+      - 🇬🇧 United Kingdom 39
+      - 🇨🇳 Taiwan 4
+      - 🇰🇷 South Korea 5
+      - 🇺🇸 United States 10
+      - 🇰🇷 South Korea 6
+      - 🇬🇧 United Kingdom 40
+      - 🇩🇪 Denmark
+      - 🇬🇧 United Kingdom 41
+      - 🇫🇷 France 2
+      - 🇰🇷 South Korea 7
+      - 🇺🇸 United States 11
+      - Türkiye
+      - 🇬🇧 United Kingdom 42
+      - 🇸🇬 Singapore
+      - 🇰🇷 South Korea 8
+      - 🇬🇧 United Kingdom 43
+      - 🇺🇸 United States 12
+      - 🇬🇧 United Kingdom 44
+      - 🇬🇧 United Kingdom 45
+      - 🇨🇳 Taiwan 5
+      - 🇰🇷 South Korea 9
+      - 🇩🇪 Germany 3
+      - 🇬🇧 United Kingdom 46
+      - 🇰🇷 South Korea 10
+      - 🇰🇷 South Korea 11
+      - 🇰🇷 South Korea 12
+      - 🇮🇳 India 6
+rules:
+  - MATCH,FASTSSH-SSHKIT-HOWDY
