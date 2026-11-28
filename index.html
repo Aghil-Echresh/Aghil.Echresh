@@ -3,74 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
-<title>MihomoSaz | Subscription</title>
+<meta name="theme-color" content="#101a30">
+<meta name="description" content="پنل فارسی مدیریت اشتراک‌های Mihomo و بررسی دسترسی سرورها">
+<title>میهوموساز | پنل اشتراک و سرورها</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f7fb;color:#172033}
-.wrap{max-width:760px;margin:auto;padding:14px 12px 34px}
-header{background:#0f172a;color:#fff;border-radius:22px;padding:21px 17px;margin-bottom:12px;box-shadow:0 10px 28px #0001}
-h1{font-size:22px;margin:0 0 6px}.sub{color:#cbd5e1;font-size:13px;line-height:1.8}
-.status{margin-top:13px;background:#172554;border-radius:14px;padding:10px 12px;font-size:12px;color:#dbeafe;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.dot{color:#4ade80;font-weight:700}.search{width:100%;border:1px solid #dbe3ee;background:#fff;border-radius:15px;padding:13px 15px;font-size:15px;outline:none;margin-bottom:10px}
-.hero{background:#fff;border:1px solid #dbe3ee;border-radius:18px;padding:13px;margin-bottom:11px}.hero-title{font-weight:800;font-size:14px;margin-bottom:6px}.hero-text{font-size:12px;color:#64748b;margin-bottom:10px}
-.tabs{display:flex;gap:7px;margin-bottom:10px}.tab{flex:1;border:0;border-radius:13px;padding:11px;background:#e7edf5;color:#475569;font-weight:700;cursor:pointer}.tab.active{background:#0f172a;color:#fff}
-.count{font-size:12px;color:#64748b;margin:4px 2px 9px}.card{background:#fff;border:1px solid #e5eaf1;border-radius:17px;padding:13px;margin:8px 0;box-shadow:0 4px 15px #00000008}
-.name{font-weight:700;font-size:13px;word-break:break-word;margin-bottom:10px}.actions{display:flex;gap:7px}.btn{flex:1;text-align:center;text-decoration:none;border:0;border-radius:11px;padding:10px 7px;font-size:12px;font-weight:700;cursor:pointer}.open{background:#e8f0ff;color:#2456a6}.copy{background:#eef7ef;color:#21733a}
-.all{background:#0f172a;color:#fff}.empty{text-align:center;padding:35px;color:#64748b}footer{text-align:center;color:#94a3b8;font-size:11px;margin-top:17px;line-height:1.8}
+:root{color-scheme:light;--ink:#17243a;--muted:#66758b;--line:#e4eaf2;--paper:#f3f6fb;--white:#fff;--navy:#101a30;--blue:#2458c6;--green:#147d54;--red:#b83a48;--amber:#9a640d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 90% 0,#e4edff 0,transparent 28rem),var(--paper);font-family:Vazirmatn,Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.75}
+button,input,select{font:inherit}
+.wrap{max-width:1080px;margin:auto;padding:22px 16px 46px}
+header{background:linear-gradient(125deg,#101a30,#1b3156 68%,#244b78);color:#fff;border-radius:26px;padding:26px 24px;margin-bottom:16px;box-shadow:0 18px 48px #13294a20;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff18;border-radius:50%;left:-90px;top:-160px;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff05}
+.brand{font-size:12px;letter-spacing:.03em;color:#bed3f5;font-weight:700}
+h1{font-size:clamp(25px,4vw,36px);margin:7px 0 3px;line-height:1.5}
+.subtitle{color:#d7e3f5;font-size:14px;max-width:690px}
+.header-row{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap;position:relative;z-index:1}
+.header-note{font-size:12px;color:#d4e4fa;background:#ffffff12;border:1px solid #ffffff24;border-radius:14px;padding:8px 13px}
+.nav{display:flex;gap:8px;margin:15px 0 17px;flex-wrap:wrap}
+.nav-btn{border:1px solid var(--line);background:#fff;color:#44536a;border-radius:13px;padding:10px 18px;font-weight:800;cursor:pointer}
+.nav-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 5px 15px #101a3022}
+.panel{display:none}.panel.active{display:block}
+.hero{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:0 6px 22px #19314d08}
+.hero-title{font-size:16px;font-weight:900;margin-bottom:3px}
+.hero-desc{font-size:12px;color:var(--muted);margin-bottom:13px}
+.search-row{display:grid;grid-template-columns:1fr auto;gap:9px;margin:12px 0}
+.search,.filter{width:100%;border:1px solid #dce4ef;background:#fff;border-radius:13px;padding:12px 14px;outline:none;color:var(--ink)}
+.search:focus,.filter:focus{border-color:#7da3eb;box-shadow:0 0 0 3px #2458c615}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover,.nav-btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.btn-primary{background:var(--blue);color:#fff}.btn-soft{background:#edf3ff;color:#2453a5}.btn-green{background:#e8f6ef;color:#176b49}
+.tabs{display:flex;gap:7px;margin:10px 0 8px}
+.tab{flex:1;background:#e8edf5;border:0;border-radius:12px;padding:10px;color:#5a6a80;font-weight:800;cursor:pointer}
+.tab.active{background:#dce8ff;color:#204e9d}
+.count{font-size:12px;color:var(--muted);margin:9px 3px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0;box-shadow:0 5px 18px #172b4508}
+.name{font-weight:850;font-size:13px;overflow-wrap:anywhere;margin-bottom:7px}
+.meta{font-size:11px;color:var(--muted);direction:ltr;text-align:right;overflow-wrap:anywhere;margin-bottom:10px}
+.card-actions{display:flex;gap:7px}.card-actions .btn{flex:1}
+.server-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.state{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:900;white-space:nowrap}
+.state.reachable{background:#e5f5ec;color:#146c48}.state.refused{background:#fff0ed;color:#aa3327}.state.timeout{background:#fff5df;color:#8f5d09}.state.dns_error,.state.error{background:#f0edff;color:#5943a5}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:23px;line-height:1.45;font-variant-numeric:tabular-nums}
+.stat span{font-size:10px;color:var(--muted)}
+.stat.good strong{color:var(--green)}.stat.bad strong{color:var(--red)}
+.note{background:#f0f5ff;border:1px solid #dce8ff;color:#465e84;padding:12px 14px;border-radius:14px;font-size:11px;line-height:1.9;margin:12px 0}
+.empty{text-align:center;background:#fff;border:1px dashed #cfd9e7;border-radius:16px;padding:30px;color:var(--muted);font-size:13px;grid-column:1/-1}
+.status-line{font-size:11px;color:var(--muted);margin-top:7px}
+footer{text-align:center;color:#8390a3;font-size:11px;margin-top:22px;line-height:2}
+[hidden]{display:none!important}
+@media(max-width:680px){.wrap{padding:13px 10px 30px}header{padding:21px 17px;border-radius:21px}.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.search-row{grid-template-columns:1fr}.header-note{width:100%}.hero{padding:14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<h1>📡 MihomoSaz</h1>
-<div class="sub">پنل ساده و موبایلی دریافت Subscription برای Mihomo و Clash Meta</div>
-<div class="status"><span><span class="dot">●</span> وضعیت: آماده</span><span id="updated">در حال دریافت وضعیت...</span></div>
+  <div class="header-row">
+    <div>
+      <div class="brand">پنل مدیریت اشتراک و وضعیت اتصال</div>
+      <h1>میهوموساز <span style="font-size:.72em;color:#a9c8ff">MihomoSaz</span></h1>
+      <div class="subtitle">مدیریت لینک‌های اشتراک، جست‌وجوی فهرست‌ها و مشاهدهٔ آخرین آزمون دسترسی سرورهای Mihomo و Clash Meta</div>
+    </div>
+    <div class="header-note">نسخهٔ فارسی · سازگار با موبایل و دسکتاپ</div>
+  </div>
 </header>
 
-<section class="hero">
-<div class="hero-title">📦 اشتراک واحد Mihomo / Clash Meta</div>
-<div class="hero-text">یک لینک واحد شامل Providerهای لیست‌های Simple و Complex</div>
-<div class="actions">
-<a class="btn all" id="allOpen" target="_blank" rel="noopener">باز کردن</a>
-<button class="btn copy" id="allCopy">کپی لینک</button>
-</div>
+<nav class="nav" aria-label="بخش‌های پنل">
+  <button class="nav-btn active" data-panel="subscriptions">اشتراک‌ها</button>
+  <button class="nav-btn" data-panel="servers">سرورها و آزمون اتصال</button>
+</nav>
+
+<section id="subscriptions" class="panel active">
+  <div class="hero">
+    <div class="hero-title">اشتراک یکپارچهٔ Mihomo / Clash Meta</div>
+    <div class="hero-desc">یک نشانی برای دریافت فهرست‌های Simple و Complex</div>
+    <div class="actions">
+      <a class="btn btn-primary" id="allOpen" target="_blank" rel="noopener">باز کردن اشتراک کامل</a>
+      <button class="btn btn-green" id="allCopy" type="button">کپی نشانی اشتراک</button>
+    </div>
+  </div>
+  <input id="search" class="search" placeholder="جست‌وجو در نام فایل‌ها و لینک‌ها..." autocomplete="off" aria-label="جست‌وجوی اشتراک‌ها">
+  <div class="tabs">
+    <button class="tab active" data-type="simple" type="button">فهرست ساده</button>
+    <button class="tab" data-type="complex" type="button">فهرست پیشرفته</button>
+  </div>
+  <div id="count" class="count">در حال بارگذاری فهرست‌ها...</div>
+  <main id="list" class="cards"></main>
 </section>
 
-<input id="search" class="search" placeholder="🔎 جست‌وجوی لینک..." autocomplete="off">
-<div class="tabs">
-<button class="tab active" data-type="simple">🟢 Simple</button>
-<button class="tab" data-type="complex">🔵 Complex</button>
-</div>
-<div id="count" class="count">در حال بارگذاری...</div>
-<main id="list"></main>
-<footer>🔄 فهرست‌ها با GitHub Actions به‌روزرسانی می‌شوند<br>🌐 آماده استفاده روی GitHub Pages</footer>
+<section id="servers" class="panel">
+  <div class="hero">
+    <div class="hero-title">فهرست سرورهای کانفیگ</div>
+    <div class="hero-desc">سرورهای استخراج‌شده از کانفیگ عمومی در این بخش همراه با آخرین وضعیت بررسی نمایش داده می‌شوند.</div>
+    <div class="actions">
+      <a class="btn btn-primary" href="public-share/1Configuration-public-redacted.yaml" target="_blank" rel="noopener">مشاهدهٔ کانفیگ عمومی</a>
+      <a class="btn btn-soft" href="public-share/server-status.md" target="_blank" rel="noopener">گزارش کامل آزمون</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong id="totalServers">—</strong><span>کل سرورها</span></div>
+    <div class="stat good"><strong id="reachableServers">—</strong><span>پورت‌های قابل دسترس</span></div>
+    <div class="stat bad"><strong id="failedServers">—</strong><span>ناموفق در آزمون TCP</span></div>
+    <div class="stat"><strong id="testedAt">—</strong><span>آخرین آزمون</span></div>
+  </div>
+  <div class="note">نکتهٔ فنی: آزمون خودکار فقط بازشدن اتصال TCP به نشانی و درگاه هر سرور را بررسی می‌کند. این نتیجه به‌تنهایی رمز عبور، handshake پروتکل Shadowsocks یا عبور موفق اینترنت از تونل را تأیید نمی‌کند.</div>
+  <div class="search-row">
+    <input id="serverSearch" class="search" placeholder="جست‌وجوی کشور، نام یا نشانی سرور..." autocomplete="off" aria-label="جست‌وجوی سرورها">
+    <select id="serverFilter" class="filter" aria-label="فیلتر وضعیت">
+      <option value="all">همهٔ وضعیت‌ها</option>
+      <option value="reachable">قابل دسترس</option>
+      <option value="refused">رد اتصال</option>
+      <option value="timeout">پاسخ نداد</option>
+      <option value="dns_error">خطای DNS</option>
+      <option value="error">سایر خطاها</option>
+    </select>
+  </div>
+  <div id="serverCount" class="count">در انتظار گزارش آزمون...</div>
+  <main id="serverList" class="cards">
+    <div class="empty">گزارش آزمون هنوز منتشر نشده است.</div>
+  </main>
+  <div id="serverUpdated" class="status-line"></div>
+</section>
+
+<footer>
+  <div>میهوموساز · پنل فارسی مدیریت اشتراک و سرورها</div>
+  <div>فهرست‌ها و گزارش آزمون با GitHub Actions به‌روزرسانی می‌شوند.</div>
+</footer>
 </div>
 
 <script>
 const base='https://raw.githubusercontent.com/Aghil-Echresh/MihomoSaz/main/Sublist/';
 const allUrl=base+'MihomoSaz-All.yaml';
-let data={simple:[],complex:[]}, type='simple';
+let data={simple:[],complex:[]}, type='simple', serverData=null;
 
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function raw(name){return base+name.split('/').map(encodeURIComponent).join('/')}
 function parse(txt){return txt.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&x.includes('|')).map(x=>x.split('|')[0].trim()).filter(Boolean)}
 function fmtDate(v){try{return new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(v))}catch(e){return v}}
-
+function fmtNumber(n){return Number(n||0).toLocaleString('fa-IR')}
 async function copyUrl(u){
- try{await navigator.clipboard.writeText(u);alert('لینک کپی شد ✅')}
- catch(e){prompt('لینک اشتراک:',u)}
+ try{await navigator.clipboard.writeText(u);alert('نشانی کپی شد.')}
+ catch(e){prompt('نشانی اشتراک:',u)}
 }
-
-function render(){
+function renderLinks(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const arr=data[type].filter(x=>x.toLowerCase().includes(q));
- document.getElementById('count').textContent=arr.length+' لینک از '+data[type].length;
+ document.getElementById('count').textContent=fmtNumber(arr.length)+' مورد از '+fmtNumber(data[type].length)+' مورد';
  document.getElementById('list').innerHTML=arr.map(n=>{
    const u=raw(n);
-   return '<article class="card"><div class="name">'+esc(n)+'</div><div class="actions"><a class="btn open" href="'+u+'" target="_blank" rel="noopener">باز کردن</a><button class="btn copy" onclick="copyUrl('+JSON.stringify(u)+')">کپی لینک</button></div></article>'
- }).join('')||'<div class="empty">لینکی پیدا نشد.</div>';
+   return '<article class="card"><div class="name">'+esc(n)+'</div><div class="card-actions"><a class="btn btn-soft" href="'+u+'" target="_blank" rel="noopener">دریافت فایل</a><button class="btn btn-green" type="button" data-copy="'+esc(u)+'">کپی نشانی</button></div></article>'
+ }).join('')||'<div class="empty">موردی پیدا نشد.</div>';
 }
-
+function labelStatus(s){
+ return ({reachable:'قابل دسترس',refused:'رد اتصال',timeout:'پاسخ نداد',dns_error:'خطای DNS',error:'خطای دیگر'})[s]||'نامشخص';
+}
+function renderServers(){
+ if(!serverData){return}
+ const q=document.getElementById('serverSearch').value.trim().toLowerCase();
+ const filter=document.getElementById('serverFilter').value;
+ const all=serverData.results||[];
+ const shown=all.filter(x=>{
+   const text=(x.name+' '+x.server+' '+x.port).toLowerCase();
+   return (!q||text.includes(q))&&(filter==='all'||x.status===filter);
+ });
+ document.getElementById('serverCount').textContent=fmtNumber(shown.length)+' سرور از '+fmtNumber(all.length)+' سرور';
+ document.getElementById('serverList').innerHTML=shown.map(x=>{
+   const good=x.status==='reachable';
+   const latency=(x.latency_ms!==undefined)?fmtNumber(x.latency_ms)+' میلی‌ثانیه':'—';
+   return '<article class="card"><div class="server-top"><div class="name">'+esc(x.name)+'</div><span class="state '+esc(x.status)+'">'+labelStatus(x.status)+'</span></div><div class="meta">'+esc(x.server)+':'+esc(x.port)+'</div><div class="status-line">زمان پاسخ TCP: '+latency+'</div></article>';
+ }).join('')||'<div class="empty">سروری با این جست‌وجو یا وضعیت پیدا نشد.</div>';
+}
+async function loadServers(){
+ try{
+   const r=await fetch('server-status.json?'+Date.now(),{cache:'no-store'});
+   if(!r.ok) throw new Error('گزارش هنوز در دسترس نیست');
+   serverData=await r.json();
+   const counts=serverData.counts||{};
+   document.getElementById('totalServers').textContent=fmtNumber(serverData.total);
+   document.getElementById('reachableServers').textContent=fmtNumber(counts.reachable||0);
+   document.getElementById('failedServers').textContent=fmtNumber(serverData.total-(counts.reachable||0));
+   document.getElementById('testedAt').textContent=fmtDate(serverData.tested_at);
+   document.getElementById('serverUpdated').textContent='آخرین بررسی: '+fmtDate(serverData.tested_at)+' · روش بررسی: اتصال TCP';
+   renderServers();
+ }catch(e){
+   document.getElementById('serverCount').textContent='گزارش آزمون هنوز آماده نیست.';
+   document.getElementById('serverList').innerHTML='<div class="empty">پس از اجرای آزمون خودکار در GitHub Actions، فهرست و وضعیت سرورها اینجا نمایش داده می‌شود.</div>';
+ }
+}
 async function load(){
  try{
    const [s,c,status]=await Promise.all([
@@ -79,26 +201,32 @@ async function load(){
      fetch('status.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)
    ]);
    data.simple=parse(s); data.complex=parse(c);
-   if(status?.updated_at){
-     document.getElementById('updated').textContent='آخرین آپدیت: '+fmtDate(status.updated_at);
-   }else{
-     document.getElementById('updated').textContent='آخرین آپدیت: نامشخص';
-   }
-   render();
+   renderLinks();
  }catch(e){
-   document.getElementById('count').textContent='خطا در دریافت فهرست';
-   document.getElementById('list').innerHTML='<div class="empty">اتصال به فهرست‌ها ناموفق بود. صفحه را دوباره باز کنید.</div>';
+   document.getElementById('count').textContent='دریافت فهرست‌ها ناموفق بود.';
+   document.getElementById('list').innerHTML='<div class="empty">اتصال به فهرست‌ها برقرار نشد. صفحه را دوباره بارگذاری کنید.</div>';
  }
 }
-
 document.getElementById('allOpen').href=allUrl;
 document.getElementById('allCopy').onclick=()=>copyUrl(allUrl);
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
- b.classList.add('active'); type=b.dataset.type; render();
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.panel));
+ if(b.dataset.panel==='servers')loadServers();
 });
-document.getElementById('search').oninput=render;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ type=b.dataset.type; renderLinks();
+});
+document.getElementById('search').oninput=renderLinks;
+document.getElementById('serverSearch').oninput=renderServers;
+document.getElementById('serverFilter').onchange=renderServers;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-copy]');
+ if(b)copyUrl(b.dataset.copy);
+});
 load();
+loadServers();
 </script>
 </body>
 </html>
