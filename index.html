@@ -169,6 +169,9 @@ function renderServers(){
    const text=(x.name+' '+x.server+' '+x.port).toLowerCase();
    return (!q||text.includes(q))&&(filter==='all'||x.status===filter);
  });
+ const rank={reachable:0,refused:1,timeout:2,dns_error:3,error:4};
+ shown.sort((a,b)=>(rank[a.status]??9)-(rank[b.status]??9) ||
+   (a.status==='reachable'?(a.latency_ms||999999)-(b.latency_ms||999999):0));
  document.getElementById('serverCount').textContent=fmtNumber(shown.length)+' سرور از '+fmtNumber(all.length)+' سرور';
  document.getElementById('serverList').innerHTML=shown.map(x=>{
    const good=x.status==='reachable';
