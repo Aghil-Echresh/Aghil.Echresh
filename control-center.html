@@ -27,6 +27,9 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
 .resultsline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin:7px 2px 12px}.repo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.repo{border:1px solid var(--line);border-radius:17px;background:linear-gradient(150deg,#12243cdd,#0b1728f2);padding:17px;display:flex;flex-direction:column;min-height:190px;box-shadow:0 12px 38px #0002;transition:.22s;animation:appear .5s both}.repo:hover{transform:translateY(-4px);border-color:#51d8e566;box-shadow:0 20px 40px #0004}.repo-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.repo-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff10;font-size:18px;flex-shrink:0}.status{font-size:10px;border-radius:30px;padding:5px 8px;white-space:nowrap;border:1px solid transparent}.status.pass{background:#6ce7b711;color:var(--mint);border-color:#6ce7b733}.status.fail{background:#ff8da711;color:var(--rose);border-color:#ff8da733}.status.review{background:#ffcd7a12;color:var(--amber);border-color:#ffcd7a38}.status.none{background:#9baec111;color:#b5c4d7;border-color:#9baec122}.repo h3{font-size:15px;font-weight:900;margin:13px 0 3px;direction:rtl;text-align:right;overflow-wrap:anywhere;letter-spacing:.2px}.repo-slug{font:9px monospace;color:#7187a5;direction:ltr;text-align:right;overflow-wrap:anywhere;margin-bottom:8px;letter-spacing:.35px}.repo p{font-size:11px;color:var(--muted);line-height:1.9;margin:0 0 12px;flex:1}.repo-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:10px;color:#b8c9e0;background:#8ba5c20d;border:1px solid #8ba5c21a;border-radius:7px;padding:4px 7px}.repo-actions{display:flex;gap:7px;flex-wrap:wrap}.repo-actions a{padding:7px 9px;border:1px solid var(--line);border-radius:9px;font-size:10px;color:#c5d8ee;transition:.2s}.repo-actions a:hover{border-color:var(--cyan);color:var(--cyan)}.repo-actions a.subtle{color:var(--muted)}.no-results{grid-column:1/-1;text-align:center;padding:45px 15px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
 .private-panel{margin-top:18px;border:1px solid #ffcd7a35;border-radius:16px;padding:17px 19px;background:linear-gradient(105deg,#ffcd7a0b,#a878ff08);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.private-panel strong{display:block;font-size:13px}.private-panel p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.8}.statusboard{display:grid;grid-template-columns:1fr 1fr;gap:12px}.statusbox{padding:16px;border:1px solid var(--line);border-radius:15px;background:#ffffff06}.statusbox h3{margin:0 0 8px;font-size:13px}.statusbox p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}.statusbox a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
 .foot{margin-top:32px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px}.foot strong{color:var(--cyan)}
+.profile-mark{overflow:hidden;padding:0;border:2px solid #52dff0a8;background:#10233a}.profile-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}.core{overflow:hidden;padding:0}.core img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;transform:rotate(7deg)}
+.music-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:2px 0 18px;padding:14px 17px;border:1px solid #52dff044;border-radius:16px;background:linear-gradient(105deg,#52dff012,#a374ef12);box-shadow:0 14px 38px #0002}.music-copy{display:flex;align-items:center;gap:11px;min-width:180px}.music-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#52dff018;border:1px solid #52dff044;color:var(--cyan);font-size:20px}.music-copy strong{display:block;font-size:12px}.music-copy small{display:block;color:var(--muted);font-size:10px;margin-top:3px;line-height:1.7}.music-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.music-controls label{color:var(--muted);font-size:10px}.music-controls input[type=range]{width:105px;accent-color:var(--cyan)}
+@media(max-width:640px){.music-panel{align-items:flex-start}.music-controls{width:100%}.music-controls input[type=range]{flex:1}}
 @keyframes pulse{50%{opacity:.3;transform:scale(.72)}}@keyframes shine{to{background-position:220% center}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes drift{to{transform:translate(50px,-40px) scale(1.2)}}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){.repo-grid{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.shell{width:min(100% - 22px,1240px);padding-top:14px}.hero{grid-template-columns:1fr;padding:36px 0 24px;gap:0}.core-wrap{height:165px;grid-row:1}.orbit{width:145px;height:145px}.orbit.inner{width:112px;height:112px}.core{width:80px;height:80px;border-radius:25px;font-size:25px}.hero h1{font-size:34px}.hero p{font-size:12px}.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:13px}.metric strong{font-size:24px}.quick{grid-template-columns:repeat(2,1fr)}.repo-grid{grid-template-columns:1fr}.statusboard{grid-template-columns:1fr}.filters{width:100%}.resultsline{font-size:10px}}
@@ -44,10 +47,14 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
 <div class="ambient" aria-hidden="true"><div class="gridline"></div></div>
 <main class="shell">
 <header class="topbar">
- <div class="brand"><div class="brand-mark">AE</div><div class="brand-text">مرکز فرماندهی عقیل<small>AGHIL ECHRESH / CONTROL CENTER</small></div></div>
+ <div class="brand"><div class="brand-mark profile-mark"><img src="https://avatars.githubusercontent.com/u/219194699?v=4" alt="عکس پروفایل عقیل عچرش" referrerpolicy="no-referrer"></div><div class="brand-text">مرکز فرماندهی عقیل<small>AGHIL ECHRESH / CONTROL CENTER</small></div></div>
  <div class="live-pill"><span class="pulse"></span><span id="connectionLabel">در حال دریافت فهرست مخازن</span></div>
 </header>
-<section class="hero">
+<section class="music-panel" aria-label="پخش موسیقی ملایم">
+ <div class="music-copy"><span class="music-icon" aria-hidden="true">♫</span><span><strong>موسیقی ملایم پس‌زمینه</strong><small id="musicState" aria-live="polite">خاموش است؛ برای شروع، پخش را لمس کن. موسیقی بی‌کلام و تولیدشده در خود صفحه است.</small></span></div>
+ <div class="music-controls"><button class="btn primary" id="musicButton" type="button" aria-pressed="false">▶ پخش موسیقی</button><label for="musicVolume">بلندی صدا</label><input id="musicVolume" type="range" min="0" max="0.5" step="0.01" value="0.18" aria-label="بلندی صدای موسیقی"></div>
+</section>
+<section class="hero>
  <div>
   <span class="eyebrow">ONE PLACE · ALL PROJECTS</span>
   <h1>همه پروژه‌ها،<br><span class="shine">یک مرکز کنترل.</span></h1>
@@ -61,13 +68,13 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
    <span class="install-hint" id="installHint">در Chrome اندروید: منوی ⋮ ← «نصب برنامه» یا «افزودن به صفحهٔ اصلی»</span>
   </div>
  </div>
- <div class="core-wrap" aria-hidden="true"><div class="orbit"></div><div class="orbit inner"></div><div class="core">AE</div></div>
+ <div class="core-wrap" aria-hidden="true"><div class="orbit"></div><div class="orbit inner"></div><div class="core"><img src="https://avatars.githubusercontent.com/u/219194699?v=4" alt="عقیل عچرش"></div></div>
 </section>
 <section class="metrics" aria-label="نمای کلی">
  <article class="metric" style="--accent:var(--cyan)"><div class="symbol">▦</div><strong id="totalRepos">۳۸</strong><small>مخزن عمومی</small></article>
- <article class="metric" style="--accent:var(--amber)"><div class="symbol">▣</div><strong>۳</strong><small>مخزن خصوصی، فقط برای مالک</small></article>
- <article class="metric" style="--accent:var(--mint)"><div class="symbol">✓</div><strong id="passedCount">۰</strong><small>آخرین اجرای موفق ثبت‌شده</small></article>
- <article class="metric" style="--accent:var(--rose)"><div class="symbol">⌁</div><strong id="needsCount">۰</strong><small>نیازمند پیگیری یا تست خودکار</small></article>
+ <article class="metric" style="--accent:var(--amber)"><div class="symbol">▣</div><strong>🔒</strong><small>مخازن خصوصی فقط در حساب مالک</small></article>
+ <article class="metric" style="--accent:var(--mint)"><div class="symbol">✓</div><strong id="passedCount">۰</strong><small>دارای سابقهٔ بررسی موفق</small></article>
+ <article class="metric" style="--accent:var(--rose)"><div class="symbol">⌁</div><strong id="needsCount">۰</strong><small>نیازمند بررسی یا فاقد CI</small></article>
 </section>
 <div class="section-head"><h2>دسترسی سریع</h2><span>QUICK ACCESS</span></div>
 <section class="quick">
@@ -94,51 +101,51 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
 <div class="resultsline"><span id="resultCount">در حال آماده‌سازی فهرست…</span><span id="lastSync">نمایش داده‌های عمومی حساب</span></div>
 <section class="repo-grid" id="repoGrid" aria-live="polite"></section>
 <section class="private-panel">
- <div><strong>🔒 مخازن خصوصی حساب</strong><p>۳ مخزن خصوصی در فهرست حساب وجود دارد. نام و جزئیات آن‌ها عمداً در این صفحهٔ عمومی منتشر نمی‌شود.</p></div>
+ <div><strong>🔒 مخازن خصوصی حساب</strong><p>مخازن خصوصی در این صفحه فهرست یا شمارش نمی‌شوند؛ برای مشاهدهٔ آن‌ها باید وارد حساب GitHub مالک شوی.</p></div>
  <a class="btn" href="https://github.com/Aghil-Echresh?tab=repositories" target="_blank" rel="noreferrer">ورود به فهرست مخازن مالک ↗</a>
 </section>
 <div class="section-head"><h2>وضعیت بررسی و تست</h2><span>QUALITY OVERVIEW</span></div>
 <section class="statusboard">
- <article class="statusbox"><h3>معنای وضعیت‌ها</h3><p><b style="color:var(--mint)">موفق</b>: آخرین اجرای قابل‌مشاهدهٔ GitHub Actions موفق بوده است. <b style="color:var(--rose)">ناموفق</b>: آخرین اجرا خطا داشته و باید دوباره بررسی شود. <b style="color:var(--amber)">بازبینی امنیتی</b>: کد فقط ایستا بررسی شده و عمداً اجرا نشده است. <b>بدون CI</b>: اجرای خودکار قابل‌مشاهده‌ای برای آن مخزن ثبت نشده است.</p></article>
- <article class="statusbox"><h3>دامنهٔ این بررسی</h3><p>فهرست مخازن عمومی به‌صورت زنده از GitHub دریافت می‌شود. وضعیت تست، snapshot آخرین اجرای Actions و بررسی ایستای فایل‌های اصلی است؛ «بدون CI» به معنی سالم‌بودن قطعی کد نیست. پروژه‌های حجیم، آرشیوی یا ابزارهای حساس بدون اجرای خودکار بررسی شده‌اند.</p></article>
+ <article class="statusbox"><h3>معنای برچسب‌های بررسی</h3><p><b style="color:var(--mint)">سابقهٔ بررسی موفق</b>: در آخرین بازبینی ثبت‌شده نتیجه موفق بوده است، نه الزاماً همین لحظه. <b style="color:var(--rose)">نیازمند پیگیری</b>: بررسی قبلی خطا داشته است. <b style="color:var(--amber)">بازبینی امنیتی</b>: کد عمداً اجرا نشده است. <b>بدون CI</b>: سابقهٔ اجرای خودکار در snapshot موجود نیست.</p></article>
+ <article class="statusbox"><h3>دامنه و تازگی داده‌ها</h3><p>فهرست و تعداد مخازن عمومی به‌صورت زنده از GitHub دریافت می‌شود و در دستگاه برای حالت آفلاین ذخیره می‌گردد. برچسب‌های کیفیت، snapshot بررسی قبلی هستند؛ برای وضعیت زنده و گزارش آخرین اجرا، پیوند GitHub Actions هر مخزن را باز کن. «بدون CI» تضمین سلامت کد نیست.</p></article>
 </section>
-<footer class="foot"><span>ساخته‌شده برای مدیریت پروژه‌های <strong>Aghil-Echresh</strong></span><span id="footerStamp">آخرین همگام‌سازی: —</span><a href="https://github.com/Aghil-Echresh/Aghil-Echresh" target="_blank" rel="noreferrer">نمایهٔ سازنده ↗</a></footer>
+<footer class="foot"><span>ساخته‌شده برای مدیریت پروژه‌های <strong>Aghil-Echresh</strong></span><span id="footerStamp">آخرین همگام‌سازی: —</span><a href="https://github.com/Aghil-Echresh" target="_blank" rel="noreferrer">نمایهٔ سازنده ↗</a></footer>
 </main>
 <script>
 const META = {
- "super-aghil":{cat:"کسب‌وکار",icon:"📦",desc:"ابزار پایتون برای مدیریت موجودی و دفتر حساب؛ آخرین تست ثبت‌شده موفق بوده است.",tags:["Python","Inventory"],state:"pass",run:"https://github.com/Aghil-Echresh/super-aghil/actions/runs/44728655808"},
- "google-site-verification-google4afa838e2f4ccad4.html":{cat:"وب و سایت",icon:"🔎",desc:"مخزن فایل تأیید مالکیت سایت برای Google Search Console.",tags:["HTML","SEO"],state:"pass",run:"https://github.com/Aghil-Echresh/google-site-verification-google4afa838e2f4ccad4.html/actions/runs/27334984717"},
+ "super-aghil":{cat:"کسب‌وکار",icon:"📦",desc:"ابزار پایتون برای مدیریت موجودی و دفتر حساب؛ آخرین تست ثبت‌شده موفق بوده است.",tags:["Python","Inventory"],state:"pass"},
+ "google-site-verification-google4afa838e2f4ccad4.html":{cat:"وب و سایت",icon:"🔎",desc:"مخزن فایل تأیید مالکیت سایت برای Google Search Console.",tags:["HTML","SEO"],state:"pass"},
  "Twitter-termux":{cat:"بازبینی امنیتی",icon:"🔐",desc:"اسکریپت ورود خودکار با فهرست گذرواژه و قابلیت حدس‌زدن رمز حساب؛ برای جلوگیری از سوءاستفاده اجرا یا تست عملی نشده است.",tags:["Termux","Credential attack"],state:"review",risk:"مخزن شامل قابلیت brute-force حساب است؛ نیازمند تصمیم مالک دربارهٔ آرشیو یا محدودسازی."},
  "insunfollow-termux":{cat:"ابزار و آرشیو",icon:"📱",desc:"ابزار خط فرمان Termux مرتبط با مدیریت دنبال‌کردن در Instagram.",tags:["Shell","Termux"],state:"none"},
- "IPTV":{cat:"شبکه و زیرساخت",icon:"📺",desc:"پس از حذف گردش‌کار انتشار تکراری، ساخت APK اندروید، بررسی API و انتشار GitHub Pages همگی موفق شدند.",tags:["M3U","Android APK","GitHub Pages"],state:"pass",run:"https://github.com/Aghil-Echresh/IPTV/actions/runs/46137178937",site:"https://aghil-echresh.github.io/IPTV/"},
+ "IPTV":{cat:"شبکه و زیرساخت",icon:"📺",desc:"پس از حذف گردش‌کار انتشار تکراری، ساخت APK اندروید، بررسی API و انتشار GitHub Pages همگی موفق شدند.",tags:["M3U","Android APK","GitHub Pages"],state:"pass",site:"https://aghil-echresh.github.io/IPTV/"},
  "-.-":{cat:"ابزار و آرشیو",icon:"🧪",desc:"مخزن کوچک آزمایشی با README و فایل‌های همراه.",tags:["Archive"],state:"none"},
  "Termux-commands":{cat:"ابزار و آرشیو",icon:"⌨️",desc:"مجموعهٔ آموزشی دستورها و فصل‌های راهنمای Termux.",tags:["Termux","Docs"],state:"none"},
  "Aghil-Echresh":{cat:"وب و سایت",icon:"👤",desc:"مخزن رسمی پروفایل GitHub، معرفی پروژه‌ها و داشبورد توسعه‌دهنده.",tags:["Profile","Markdown","HTML"],state:"none"},
  "MBomb":{cat:"بازبینی امنیتی",icon:"✉️",desc:"کد obfuscated برای ارسال انبوه ایمیل؛ به‌دلیل قابلیت اسپم و ناشفاف‌بودن کد اجرا نشده است.",tags:["Python","Obfuscated"],state:"review",risk:"ارسال انبوه ایمیل و کد مبهم؛ اجرای آزمایشی انجام نشده."},
- "supermarket-komil":{cat:"کسب‌وکار",icon:"🛒",desc:"سامانهٔ ابزارها و اتوماسیون سوپرمارکت کمیل؛ آخرین اجرای CI موفق بوده است.",tags:["Node.js","Business","Render"],state:"pass",run:"https://github.com/Aghil-Echresh/supermarket-komil/actions/runs/45999173032"},
- "supermarket":{cat:"کسب‌وکار",icon:"🏪",desc:"وب‌اپ و ابزارهای مرتبط با سوپرمارکت و فهرست فروشگاه‌ها.",tags:["Web","TypeScript"],state:"pass",run:"https://github.com/Aghil-Echresh/supermarket/actions/runs/44730130464",site:"https://aghil-echresh.github.io/supermarket/"},
- "paiam":{cat:"وب و سایت",icon:"🌐",desc:"وب‌سایت شخصی و صفحهٔ معرفی با طراحی اختصاصی.",tags:["HTML","CSS","JavaScript"],state:"pass",run:"https://github.com/Aghil-Echresh/paiam/actions/runs/37076009637",site:"https://aghil-echresh.github.io/paiam/"},
- "ai_melli":{cat:"هوش مصنوعی",icon:"🤖",desc:"پروژهٔ آزمایش و پیاده‌سازی ابزارهای هوش مصنوعی.",tags:["AI","Web"],state:"pass",run:"https://github.com/Aghil-Echresh/ai_melli/actions/runs/37075374363",site:"https://aghil-echresh.github.io/ai_melli/"},
- "MihomoSaz":{cat:"شبکه و زیرساخت",icon:"🛰️",desc:"پنل فارسی، فهرست کانفیگ و پایش سرورها؛ به‌روزرسان خودکار و انتشار پنل در آخرین آزمون هر دو موفق شدند.",tags:["Mihomo","YAML","PWA"],state:"pass",run:"https://github.com/Aghil-Echresh/Aghil.Echresh/actions/workflows/pages.yml",site:"https://aghil-echresh.github.io/Aghil.Echresh/"},
+ "supermarket-komil":{cat:"کسب‌وکار",icon:"🛒",desc:"سامانهٔ ابزارها و اتوماسیون سوپرمارکت کمیل؛ آخرین اجرای CI موفق بوده است.",tags:["Node.js","Business","Render"],state:"pass"},
+ "supermarket":{cat:"کسب‌وکار",icon:"🏪",desc:"وب‌اپ و ابزارهای مرتبط با سوپرمارکت و فهرست فروشگاه‌ها.",tags:["Web","TypeScript"],state:"pass",site:"https://aghil-echresh.github.io/supermarket/"},
+ "paiam":{cat:"وب و سایت",icon:"🌐",desc:"وب‌سایت شخصی و صفحهٔ معرفی با طراحی اختصاصی.",tags:["HTML","CSS","JavaScript"],state:"pass",site:"https://aghil-echresh.github.io/paiam/"},
+ "ai_melli":{cat:"هوش مصنوعی",icon:"🤖",desc:"پروژهٔ آزمایش و پیاده‌سازی ابزارهای هوش مصنوعی.",tags:["AI","Web"],state:"pass",site:"https://aghil-echresh.github.io/ai_melli/"},
+ "Aghil.Echresh":{cat:"وب و سایت",icon:"🛰️",desc:"مرکز فرماندهی پروژه‌های عقیل و پنل فارسی MihomoSaz؛ فهرست عمومی مخازن مستقیماً از GitHub دریافت می‌شود.",tags:["GitHub Pages","PWA","Mihomo"],state:"none",site:"https://aghil-echresh.github.io/Aghil.Echresh/control-center.html"},
  "gpt4free":{cat:"هوش مصنوعی",icon:"🧠",desc:"پروژهٔ آزمایشی Python مرتبط با دسترسی به سرویس‌های هوش مصنوعی.",tags:["Python","AI"],state:"none"},
  "free-sub-link":{cat:"شبکه و زیرساخت",icon:"🔗",desc:"صفحهٔ وب برای نمایش و مدیریت لینک‌های اشتراک.",tags:["HTML","JavaScript","Subscriptions"],state:"none"},
- "ai_voice_app":{cat:"هوش مصنوعی",icon:"🎙️",desc:"برنامهٔ صوتی هوش مصنوعی با رابط وب و سرویس‌های پردازش صدا.",tags:["Python","JavaScript","Voice"],state:"pass",run:"https://github.com/Aghil-Echresh/ai_voice_app/actions/runs/44728834090",site:"https://aghil-echresh.github.io/ai_voice_app/"},
- "tem-termux-v2":{cat:"ابزار و آرشیو",icon:"📲",desc:"اسکریپت‌های نصب و راه‌اندازی محیط Termux؛ آخرین ShellCheck موفق بوده است.",tags:["Bash","Termux"],state:"pass",run:"https://github.com/Aghil-Echresh/tem-termux-v2/actions/runs/37075389945"},
+ "ai_voice_app":{cat:"هوش مصنوعی",icon:"🎙️",desc:"برنامهٔ صوتی هوش مصنوعی با رابط وب و سرویس‌های پردازش صدا.",tags:["Python","JavaScript","Voice"],state:"pass",site:"https://aghil-echresh.github.io/ai_voice_app/"},
+ "tem-termux-v2":{cat:"ابزار و آرشیو",icon:"📲",desc:"اسکریپت‌های نصب و راه‌اندازی محیط Termux؛ آخرین ShellCheck موفق بوده است.",tags:["Bash","Termux"],state:"pass"},
  "termux-hacking":{cat:"بازبینی امنیتی",icon:"🛡️",desc:"مخزن مرجع ابزارهای امنیت سایبری؛ به‌دلیل وجود ابزارهای تهاجمی فقط بررسی ایستا انجام شده است.",tags:["Termux","Security"],state:"review",risk:"فهرست ابزارهای تهاجمی؛ بدون نصب یا اجرای ابزارها بررسی شده است."},
  "Termux-Ai.aghil-echresh":{cat:"هوش مصنوعی",icon:"⌘",desc:"ابزار هوش مصنوعی برای اجرای دستورات و تعامل در محیط Termux.",tags:["Shell","AI","Android"],state:"none"},
- "aghil-worker":{cat:"هوش مصنوعی",icon:"⚙️",desc:"Worker و سرویس‌های پشتیبان برای حافظه، دستیار و پردازش درخواست‌ها.",tags:["Worker","Supabase","JavaScript"],state:"pass",run:"https://github.com/Aghil-Echresh/aghil-worker/actions/runs/38893046276"},
+ "aghil-worker":{cat:"هوش مصنوعی",icon:"⚙️",desc:"Worker و سرویس‌های پشتیبان برای حافظه، دستیار و پردازش درخواست‌ها.",tags:["Worker","Supabase","JavaScript"],state:"pass"},
  "AndroMate":{cat:"موبایل و اندروید",icon:"🤳",desc:"ابزار پایتون و ماژول‌های کمکی برای تجربهٔ اندروید.",tags:["Python","Android"],state:"none"},
- "aghil-worker-old":{cat:"هوش مصنوعی",icon:"🗃️",desc:"نسخهٔ قدیمی Worker؛ برای مراجعه و نگهداری سازگاری.",tags:["Legacy","Worker"],state:"pass",run:"https://github.com/Aghil-Echresh/aghil-worker-old/actions/runs/37075411735"},
+ "aghil-worker-old":{cat:"هوش مصنوعی",icon:"🗃️",desc:"نسخهٔ قدیمی Worker؛ برای مراجعه و نگهداری سازگاری.",tags:["Legacy","Worker"],state:"pass"},
  "chatbot":{cat:"هوش مصنوعی",icon:"💬",desc:"پروژهٔ چت‌بات مبتنی بر Next.js با تست‌های مرورگر و پیکربندی TypeScript.",tags:["Next.js","Playwright","TypeScript"],state:"none"},
  "geph-android":{cat:"موبایل و اندروید",icon:"📡",desc:"مخزن بزرگ کد کلاینت Android؛ اجرای کامل build بدون بررسی وابستگی‌ها انجام نشده است.",tags:["Android","Gradle","Kotlin"],state:"none"},
- "apk":{cat:"موبایل و اندروید",icon:"📦",desc:"مجموعهٔ پروژه‌های Android، هوش مصنوعی آفلاین و ابزارهای ارتباطی؛ تست‌های Python، JavaScript و API موفق‌اند.",tags:["Android","AI","Web"],state:"pass",run:"https://github.com/Aghil-Echresh/apk/actions/runs/46088901521",site:"https://aghil-echresh.github.io/apk/"},
+ "apk":{cat:"موبایل و اندروید",icon:"📦",desc:"مجموعهٔ پروژه‌های Android، هوش مصنوعی آفلاین و ابزارهای ارتباطی؛ تست‌های Python، JavaScript و API موفق‌اند.",tags:["Android","AI","Web"],state:"pass",site:"https://aghil-echresh.github.io/apk/"},
  "apk2":{cat:"موبایل و اندروید",icon:"🗜️",desc:"مخزن بستهٔ workspace و فایل‌های همراه؛ نیازمند تست محتوای آرشیو در محیط ایزوله.",tags:["Archive","ZIP"],state:"none"},
- "apk3":{cat:"کسب‌وکار",icon:"🧾",desc:"رابط و زیرساخت ثبت هوشمند فاکتور و داده‌های مالی؛ تست API و انتشار وب موفق‌اند.",tags:["JavaScript","Supabase","Invoice"],state:"pass",run:"https://github.com/Aghil-Echresh/apk3/actions/runs/46088560901",site:"https://aghil-echresh.github.io/apk3/"},
+ "apk3":{cat:"کسب‌وکار",icon:"🧾",desc:"رابط و زیرساخت ثبت هوشمند فاکتور و داده‌های مالی؛ تست API و انتشار وب موفق‌اند.",tags:["JavaScript","Supabase","Invoice"],state:"pass",site:"https://aghil-echresh.github.io/apk3/"},
  "whatsapp-chatgpt-bot":{cat:"هوش مصنوعی",icon:"🟢",desc:"مخزن پایه و کم‌حجم برای اتصال WhatsApp به ChatGPT؛ کد اجرایی اصلی در این مخزن دیده نشد.",tags:["WhatsApp","AI"],state:"none"},
- "whatsapp-chatgpt-bot-official":{cat:"هوش مصنوعی",icon:"📨",desc:"بات WhatsApp و اتصال به هوش مصنوعی؛ نصب وابستگی‌ها، Syntax، فایل‌های اصلی و سه workflow موفق‌اند.",tags:["Node.js","WhatsApp","Render"],state:"pass",run:"https://github.com/Aghil-Echresh/whatsapp-chatgpt-bot-official/actions/runs/46088825218"},
+ "whatsapp-chatgpt-bot-official":{cat:"هوش مصنوعی",icon:"📨",desc:"بات WhatsApp و اتصال به هوش مصنوعی؛ نصب وابستگی‌ها، Syntax، فایل‌های اصلی و سه workflow موفق‌اند.",tags:["Node.js","WhatsApp","Render"],state:"pass"},
  "fail":{cat:"ابزار و آرشیو",icon:"🗂️",desc:"مخزن آرشیوی شامل فایل‌های باینری و فشرده؛ محتویات باینری اجرا نشده‌اند.",tags:["Archive","Binary"],state:"none"},
- "Sara-AI-Persona":{cat:"هوش مصنوعی",icon:"🌙",desc:"چت فارسی سارا با حافظه، API، صدا و دوربین؛ قابلیت بیدارنگه‌داشتن صفحه ثبت و انتشار آخرین نسخه موفق شد.",tags:["AI","Chat","Wake Lock"],state:"pass",run:"https://github.com/Aghil-Echresh/Sara-AI-Persona/actions/runs/46137181759",site:"https://aghil-echresh.github.io/Sara-AI-Persona/"},
- "stable-diffusion":{cat:"هوش مصنوعی",icon:"🎨",desc:"مخزن بزرگ Stable Diffusion و فایل‌های مدل و آموزش؛ تست خودکار رابط فارسی موفق بوده است.",tags:["Python","Diffusion","ML"],state:"pass",run:"https://github.com/Aghil-Echresh/stable-diffusion/actions/runs/38029053398"},
+ "Sara-AI-Persona":{cat:"هوش مصنوعی",icon:"🌙",desc:"چت فارسی سارا با حافظه، API، صدا و دوربین؛ قابلیت بیدارنگه‌داشتن صفحه ثبت و انتشار آخرین نسخه موفق شد.",tags:["AI","Chat","Wake Lock"],state:"pass",site:"https://aghil-echresh.github.io/Sara-AI-Persona/"},
+ "stable-diffusion":{cat:"هوش مصنوعی",icon:"🎨",desc:"مخزن بزرگ Stable Diffusion و فایل‌های مدل و آموزش؛ تست خودکار رابط فارسی موفق بوده است.",tags:["Python","Diffusion","ML"],state:"pass"},
  "rubx":{cat:"ابزار و آرشیو",icon:"🧩",desc:"کتابخانه و ابزارهای Python با مثال‌ها و مستندات.",tags:["Python","Library"],state:"none"},
  "XLR8_BOMBER":{cat:"بازبینی امنیتی",icon:"🚫",desc:"مخزن SMS/Call/WhatsApp bombing؛ قابلیت ارسال انبوه مزاحم دارد و عمداً اجرا یا تست عملی نشده است.",tags:["Bash/Python","Mass messaging"],state:"review",risk:"قابلیت بمباران پیامک، تماس و پیام‌رسان؛ اجرای آزمایشی انجام نشده."},
  "X-hackz":{cat:"بازبینی امنیتی",icon:"🚫",desc:"مخزن معرفی‌شده با قابلیت‌های نفوذ به حساب/دوربین، بدافزار WhatsApp و SMS bombing؛ اجرا نشده است.",tags:["Termux","Security"],state:"review",risk:"دارای قابلیت‌های تهاجمی و مبهم؛ اجرای آزمایشی انجام نشده."},
@@ -154,6 +161,7 @@ const DISPLAY_NAMES = {
  "-.-": "آزمایشگاه نـمونه‌کدها",
  "Termux-commands": "راهنـمای فرمان‌های ترموکس",
  "Aghil-Echresh": "پـروفایل توسعه‌دهنده و پروژه‌ها",
+ "Aghil.Echresh": "مـرکز فرماندهی و پنل MihomoSaz",
  "MBomb": "آرشیـو ابزار ارسال انبوه ایمیل",
  "supermarket-komil": "سـامانه عملیاتی سوپرمارکت کمیل",
  "supermarket": "پـرتال وب فروشگاه",
@@ -186,9 +194,10 @@ const DISPLAY_NAMES = {
  "v2rayN": "مـدیریت اتصال و پروفایل V2Ray",
 };
 const SAFE_DEFAULT={cat:"ابزار و آرشیو",icon:"📁",desc:"مخزن عمومی حساب GitHub؛ شرح و کد آن نیازمند بررسی دقیق‌تر است.",tags:["GitHub"],state:"none"};
-const statusText={pass:"آخرین CI موفق",fail:"نیازمند پیگیری",review:"بازبینی امنیتی",none:"بدون CI ثبت‌شده"};
+const statusText={pass:"سابقهٔ بررسی موفق",fail:"نیازمند پیگیری",review:"بازبینی امنیتی",none:"بدون CI ثبت‌شده"};
 const statusClass={pass:"pass",fail:"fail",review:"review",none:"none"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REPOSITORY_CACHE_KEY="aghil_public_repositories_v1";
 let repositories=[];
 let category="همه";
 function render(){
@@ -209,9 +218,10 @@ function render(){
   const m=META[r.name]||SAFE_DEFAULT;
   const repoUrl=r.html_url||("https://github.com/Aghil-Echresh/"+encodeURIComponent(r.name));
   const readme="https://github.com/Aghil-Echresh/"+encodeURIComponent(r.name)+"/blob/"+encodeURIComponent(r.default_branch||"main")+"/README.md";
+  const actionsUrl="https://github.com/Aghil-Echresh/"+encodeURIComponent(r.name)+"/actions";
   const actions='<a href="'+esc(repoUrl)+'" target="_blank" rel="noreferrer">مخزن ↗</a>'+
    (m.state!=="review"?'<a class="subtle" href="'+esc(readme)+'" target="_blank" rel="noreferrer">README</a>':'')+
-   (m.run?'<a class="subtle" href="'+esc(m.run)+'" target="_blank" rel="noreferrer">گزارش CI</a>':'')+
+   '<a class="subtle" href="'+esc(actionsUrl)+'" target="_blank" rel="noreferrer">GitHub Actions</a>'+
    (m.site?'<a class="subtle" href="'+esc(m.site)+'" target="_blank" rel="noreferrer">نسخهٔ وب ↗</a>':'');
   const meta=(m.tags||[]).slice(0,3).map(t=>'<span class="tag">'+esc(t)+'</span>').join("");
   const risk=m.risk?'<div class="tag" style="color:var(--amber);border-color:#ffcd7a44;margin:0 0 10px">⚠ '+esc(m.risk)+'</div>':"";
@@ -222,17 +232,26 @@ function render(){
  document.getElementById("totalRepos").textContent=repositories.length.toLocaleString("fa-IR");
 }
 function useFallback(){
- repositories=Object.keys(META).map(name=>({name,html_url:"https://github.com/Aghil-Echresh/"+encodeURIComponent(name),default_branch:"main"}));
- document.getElementById("connectionLabel").textContent="فهرست ذخیره‌شده";
- document.getElementById("lastSync").textContent="دادهٔ پشتیبان محلی";
+ let cached=null;
+ try{cached=JSON.parse(localStorage.getItem(REPOSITORY_CACHE_KEY)||"null")}catch{}
+ if(Array.isArray(cached)&&cached.length){
+  repositories=cached.filter(r=>r&&typeof r.name==="string");
+  document.getElementById("connectionLabel").textContent="فهرست ذخیره‌شده";
+  document.getElementById("lastSync").textContent="آخرین فهرست موفق ذخیره‌شده روی این دستگاه";
+ }else{
+  repositories=Object.keys(META).map(name=>({name,html_url:"https://github.com/Aghil-Echresh/"+encodeURIComponent(name),default_branch:"main"}));
+  document.getElementById("connectionLabel").textContent="فهرست پشتیبان اولیه";
+  document.getElementById("lastSync").textContent="دادهٔ ثابت اولیه؛ برای به‌روزرسانی اتصال لازم است";
+ }
 }
 async function loadRepos(){
  try{
-  const res=await fetch("https://api.github.com/users/Aghil-Echresh/repos?per_page=100&type=public&sort=updated",{headers:{Accept:"application/vnd.github+json"}});
+  const res=await fetch("https://api.github.com/users/Aghil-Echresh/repos?per_page=100&type=public&sort=updated",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
   if(!res.ok)throw new Error("GitHub API "+res.status);
   const data=await res.json();
   if(!Array.isArray(data)||!data.length)throw new Error("Empty repository list");
   repositories=data.filter(r=>!r.private&&r.owner?.login==="Aghil-Echresh");
+  try{localStorage.setItem(REPOSITORY_CACHE_KEY,JSON.stringify(repositories.map(r=>({name:r.name,html_url:r.html_url,default_branch:r.default_branch,description:r.description||""}))))}catch{}
   document.getElementById("connectionLabel").textContent="اتصال زنده به GitHub";
   document.getElementById("lastSync").textContent="دادهٔ زنده از API عمومی GitHub";
  }catch(e){useFallback();}
@@ -322,6 +341,114 @@ if(keepScreenAwake)window.addEventListener("load",()=>requestScreenWakeLock(),{o
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
+
+const musicButton=document.getElementById("musicButton");
+const musicVolume=document.getElementById("musicVolume");
+const musicState=document.getElementById("musicState");
+let audioContext=null,musicMaster=null,musicFilter=null,currentNotes=[],musicTimer=null,musicEnabled=false,chordCursor=0;
+const ambientProgression=[
+ [130.81,261.63,329.63,392.00,493.88],
+ [110.00,220.00,261.63,329.63,392.00],
+ [87.31,174.61,220.00,261.63,329.63],
+ [98.00,196.00,246.94,293.66,392.00]
+];
+const ambientLevels=[0.032,0.021,0.016,0.012,0.008];
+function fadeAmbientNotes(notes,seconds){
+ if(!audioContext)return;
+ const now=audioContext.currentTime;
+ notes.forEach(note=>{
+  try{
+   note.gain.gain.cancelScheduledValues(now);
+   note.gain.gain.setValueAtTime(Math.max(0.0001,note.gain.gain.value),now);
+   note.gain.gain.linearRampToValueAtTime(0.0001,now+seconds);
+   note.osc.stop(now+seconds+0.06);
+  }catch{}
+ });
+}
+function playAmbientChord(){
+ if(!audioContext||!musicEnabled)return;
+ const now=audioContext.currentTime;
+ const chord=ambientProgression[chordCursor%ambientProgression.length];
+ chordCursor++;
+ const next=[];
+ chord.forEach((frequency,index)=>{
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=index===0?"sine":"triangle";
+  osc.frequency.setValueAtTime(frequency,now);
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.exponentialRampToValueAtTime(ambientLevels[index]||0.006,now+1.8);
+  osc.connect(gain);
+  gain.connect(musicFilter);
+  osc.start(now);
+  next.push({osc,gain});
+ });
+ const previous=currentNotes;
+ currentNotes=next;
+ fadeAmbientNotes(previous,3.2);
+}
+async function startAmbientMusic(){
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass){
+  musicState.textContent="این مرورگر پخش صوتی داخلی را پشتیبانی نمی‌کند.";
+  return;
+ }
+ try{
+  if(!audioContext){
+   audioContext=new AudioContextClass();
+   musicMaster=audioContext.createGain();
+   musicFilter=audioContext.createBiquadFilter();
+   musicFilter.type="lowpass";
+   musicFilter.frequency.value=1150;
+   musicFilter.Q.value=0.35;
+   musicFilter.connect(musicMaster);
+   musicMaster.connect(audioContext.destination);
+   musicMaster.gain.value=0.0001;
+  }
+  await audioContext.resume();
+  musicEnabled=true;
+  const now=audioContext.currentTime;
+  musicMaster.gain.cancelScheduledValues(now);
+  musicMaster.gain.setValueAtTime(Math.max(0.0001,musicMaster.gain.value),now);
+  musicMaster.gain.linearRampToValueAtTime(Number(musicVolume.value),now+1.3);
+  playAmbientChord();
+  if(musicTimer)clearInterval(musicTimer);
+  musicTimer=setInterval(playAmbientChord,9000);
+  musicButton.textContent="Ⅱ مکث موسیقی";
+  musicButton.setAttribute("aria-pressed","true");
+  musicState.textContent="در حال پخش؛ موسیقی بی‌کلام و آرام، بدون فایل یا سرویس بیرونی.";
+ }catch(error){
+  musicEnabled=false;
+  musicButton.textContent="▶ پخش موسیقی";
+  musicButton.setAttribute("aria-pressed","false");
+  musicState.textContent="مرورگر اجازهٔ شروع صدا را نداد؛ دوباره دکمهٔ پخش را لمس کن.";
+ }
+}
+function stopAmbientMusic(){
+ musicEnabled=false;
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+ const now=audioContext?.currentTime;
+ if(audioContext&&musicMaster){
+  try{
+   musicMaster.gain.cancelScheduledValues(now);
+   musicMaster.gain.setValueAtTime(Math.max(0.0001,musicMaster.gain.value),now);
+   musicMaster.gain.linearRampToValueAtTime(0.0001,now+0.8);
+  }catch{}
+  currentNotes.forEach(note=>{try{note.osc.stop(now+0.9)}catch{}});
+  currentNotes=[];
+  setTimeout(()=>{if(!musicEnabled&&audioContext&&audioContext.state==="running")audioContext.suspend().catch(()=>{});},950);
+ }
+ musicButton.textContent="▶ پخش موسیقی";
+ musicButton.setAttribute("aria-pressed","false");
+ musicState.textContent="موسیقی متوقف است.";
+}
+musicButton.addEventListener("click",()=>musicEnabled?stopAmbientMusic():startAmbientMusic());
+musicVolume.addEventListener("input",()=>{
+ if(!audioContext||!musicMaster)return;
+ const now=audioContext.currentTime;
+ musicMaster.gain.setTargetAtTime(musicEnabled?Number(musicVolume.value):0.0001,now,0.12);
+});
+
 </script>
 </body>
 </html>
