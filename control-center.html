@@ -198,6 +198,7 @@ const statusText={pass:"سابقهٔ بررسی موفق",fail:"نیازمند �
 const statusClass={pass:"pass",fail:"fail",review:"review",none:"none"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const REPOSITORY_CACHE_KEY="aghil_public_repositories_v1";
+const REPOSITORY_SYNC_KEY="aghil_public_repositories_last_sync";
 let repositories=[];
 let category="همه";
 function render(){
@@ -232,8 +233,11 @@ function render(){
  document.getElementById("totalRepos").textContent=repositories.length.toLocaleString("fa-IR");
 }
 function useFallback(){
- let cached=null;
- try{cached=JSON.parse(localStorage.getItem(REPOSITORY_CACHE_KEY)||"null")}catch{}
+ let cached=null,lastSync=null;
+ try{
+  cached=JSON.parse(localStorage.getItem(REPOSITORY_CACHE_KEY)||"null");
+  lastSync=localStorage.getItem(REPOSITORY_SYNC_KEY);
+ }catch{}
  if(Array.isArray(cached)&&cached.length){
   repositories=cached.filter(r=>r&&typeof r.name==="string");
   document.getElementById("connectionLabel").textContent="فهرست ذخیره‌شده";
@@ -243,21 +247,32 @@ function useFallback(){
   document.getElementById("connectionLabel").textContent="فهرست پشتیبان اولیه";
   document.getElementById("lastSync").textContent="دادهٔ ثابت اولیه؛ برای به‌روزرسانی اتصال لازم است";
  }
+ document.getElementById("footerStamp").textContent=lastSync
+  ?"آخرین همگام‌سازی موفق: "+new Date(lastSync).toLocaleString("fa-IR")
+  :"هنوز همگام‌سازی موفقی ثبت نشده است";
 }
 async function loadRepos(){
+ let live=false;
  try{
   const res=await fetch("https://api.github.com/users/Aghil-Echresh/repos?per_page=100&type=public&sort=updated",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
   if(!res.ok)throw new Error("GitHub API "+res.status);
   const data=await res.json();
   if(!Array.isArray(data)||!data.length)throw new Error("Empty repository list");
   repositories=data.filter(r=>!r.private&&r.owner?.login==="Aghil-Echresh");
-  try{localStorage.setItem(REPOSITORY_CACHE_KEY,JSON.stringify(repositories.map(r=>({name:r.name,html_url:r.html_url,default_branch:r.default_branch,description:r.description||""}))))}catch{}
+  try{
+   localStorage.setItem(REPOSITORY_CACHE_KEY,JSON.stringify(repositories.map(r=>({name:r.name,html_url:r.html_url,default_branch:r.default_branch,description:r.description||""}))));
+   const syncedAt=new Date().toISOString();
+   localStorage.setItem(REPOSITORY_SYNC_KEY,syncedAt);
+  }catch{}
   document.getElementById("connectionLabel").textContent="اتصال زنده به GitHub";
-  document.getElementById("lastSync").textContent="دادهٔ زنده از API عمومی GitHub";
+  document.getElementById("lastSync").textContent="فهرست عمومی زنده از GitHub · "+repositories.length.toLocaleString("fa-IR")+" مخزن";
+  live=true;
  }catch(e){useFallback();}
  render();
- const stamp=new Date().toLocaleString("fa-IR");
- document.getElementById("footerStamp").textContent="آخرین همگام‌سازی: "+stamp;
+ if(live){
+  const stamp=new Date().toLocaleString("fa-IR");
+  document.getElementById("footerStamp").textContent="آخرین همگام‌سازی موفق: "+stamp;
+ }
 }
 document.getElementById("searchInput").addEventListener("input",render);
 document.getElementById("filters").addEventListener("click",e=>{
