@@ -7,6 +7,7 @@
 <meta name="description" content="مرکز فرماندهی پروژه‌های عقیل عچرش؛ دسترسی یکپارچه به مخازن، پروژه‌ها، وب‌سایت‌ها و وضعیت تست‌ها">
 <title>مرکز فرماندهی عقیل | Aghil Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://avatars.githubusercontent.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -318,8 +319,9 @@ async function checkAllCI(){
    const endpoint="https://api.github.com/repos/Aghil-Echresh/"+encodeURIComponent(repository.name)+"/actions/runs?per_page=1";
    try{
     const response=await fetch(endpoint,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
-    const remaining=Number(response.headers.get("X-RateLimit-Remaining"));
-    if(response.status===403||response.status===429||(!Number.isNaN(remaining)&&remaining===0)){
+    const remainingHeader=response.headers.get("X-RateLimit-Remaining");
+    const remaining=remainingHeader===null?null:Number(remainingHeader);
+    if(response.status===429||(response.status===403&&remaining===0)||(remaining!==null&&remaining===0)){
      rateLimited=true;
      repository.ciState="limited";
      render();
@@ -562,7 +564,7 @@ function stopAmbientMusic(){
   }catch{}
   currentNotes.forEach(note=>{try{note.osc.stop(now+0.9)}catch{}});
   currentNotes=[];
-  setTimeout(()=>{if(!musicEnabled&&audioContext&&audioContext.state==="running")audioContext.suspend().catch(()=>{});},950);
+  setTimeout(()=>{if(!musicEnabled&&audioContext&&audioContext.state==="running")audioContext.suspend().catch(()=>{});},2250);
  }
  musicButton.textContent="▶ پخش موسیقی";
  musicButton.setAttribute("aria-pressed","false");
