@@ -54,7 +54,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
  <div class="music-copy"><span class="music-icon" aria-hidden="true">♫</span><span><strong>موسیقی ملایم پس‌زمینه</strong><small id="musicState" aria-live="polite">خاموش است؛ برای شروع، پخش را لمس کن. موسیقی بی‌کلام و تولیدشده در خود صفحه است.</small></span></div>
  <div class="music-controls"><button class="btn primary" id="musicButton" type="button" aria-pressed="false">▶ پخش موسیقی</button><label for="musicVolume">بلندی صدا</label><input id="musicVolume" type="range" min="0" max="0.5" step="0.01" value="0.18" aria-label="بلندی صدای موسیقی"></div>
 </section>
-<section class="hero>
+<section class="hero">
  <div>
   <span class="eyebrow">ONE PLACE · ALL PROJECTS</span>
   <h1>همه پروژه‌ها،<br><span class="shine">یک مرکز کنترل.</span></h1>
@@ -73,8 +73,8 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
 <section class="metrics" aria-label="نمای کلی">
  <article class="metric" style="--accent:var(--cyan)"><div class="symbol">▦</div><strong id="totalRepos">۳۸</strong><small>مخزن عمومی</small></article>
  <article class="metric" style="--accent:var(--amber)"><div class="symbol">▣</div><strong>🔒</strong><small>مخازن خصوصی فقط در حساب مالک</small></article>
- <article class="metric" style="--accent:var(--mint)"><div class="symbol">✓</div><strong id="passedCount">۰</strong><small>دارای سابقهٔ بررسی موفق</small></article>
- <article class="metric" style="--accent:var(--rose)"><div class="symbol">⌁</div><strong id="needsCount">۰</strong><small>نیازمند بررسی یا فاقد CI</small></article>
+ <article class="metric" style="--accent:var(--mint)"><div class="symbol">✓</div><strong id="passedCount">۱۷</strong><small>دارای سابقهٔ بررسی موفق</small></article>
+ <article class="metric" style="--accent:var(--rose)"><div class="symbol">⌁</div><strong id="needsCount">۲۱</strong><small>نیازمند بررسی یا فاقد CI</small></article>
 </section>
 <div class="section-head"><h2>دسترسی سریع</h2><span>QUICK ACCESS</span></div>
 <section class="quick">
@@ -126,7 +126,7 @@ const META = {
  "supermarket":{cat:"کسب‌وکار",icon:"🏪",desc:"وب‌اپ و ابزارهای مرتبط با سوپرمارکت و فهرست فروشگاه‌ها.",tags:["Web","TypeScript"],state:"pass",site:"https://aghil-echresh.github.io/supermarket/"},
  "paiam":{cat:"وب و سایت",icon:"🌐",desc:"وب‌سایت شخصی و صفحهٔ معرفی با طراحی اختصاصی.",tags:["HTML","CSS","JavaScript"],state:"pass",site:"https://aghil-echresh.github.io/paiam/"},
  "ai_melli":{cat:"هوش مصنوعی",icon:"🤖",desc:"پروژهٔ آزمایش و پیاده‌سازی ابزارهای هوش مصنوعی.",tags:["AI","Web"],state:"pass",site:"https://aghil-echresh.github.io/ai_melli/"},
- "Aghil.Echresh":{cat:"وب و سایت",icon:"🛰️",desc:"مرکز فرماندهی پروژه‌های عقیل و پنل فارسی MihomoSaz؛ فهرست عمومی مخازن مستقیماً از GitHub دریافت می‌شود.",tags:["GitHub Pages","PWA","Mihomo"],state:"none",site:"https://aghil-echresh.github.io/Aghil.Echresh/control-center.html"},
+ "Aghil.Echresh":{cat:"وب و سایت",icon:"🛰️",desc:"مرکز فرماندهی پروژه‌های عقیل عچرش با فهرست زندهٔ مخازن عمومی، کارت‌های پروژه و لینک مستقیم به GitHub Actions؛ پنل MihomoSaz نیز از همین دامنه در دسترس است.",tags:["GitHub Pages","PWA","Mihomo"],state:"pass",run:"https://github.com/Aghil-Echresh/Aghil.Echresh/actions/runs/46238958777",site:"https://aghil-echresh.github.io/Aghil.Echresh/control-center.html"},
  "gpt4free":{cat:"هوش مصنوعی",icon:"🧠",desc:"پروژهٔ آزمایشی Python مرتبط با دسترسی به سرویس‌های هوش مصنوعی.",tags:["Python","AI"],state:"none"},
  "free-sub-link":{cat:"شبکه و زیرساخت",icon:"🔗",desc:"صفحهٔ وب برای نمایش و مدیریت لینک‌های اشتراک.",tags:["HTML","JavaScript","Subscriptions"],state:"none"},
  "ai_voice_app":{cat:"هوش مصنوعی",icon:"🎙️",desc:"برنامهٔ صوتی هوش مصنوعی با رابط وب و سرویس‌های پردازش صدا.",tags:["Python","JavaScript","Voice"],state:"pass",site:"https://aghil-echresh.github.io/ai_voice_app/"},
@@ -167,7 +167,6 @@ const DISPLAY_NAMES = {
  "supermarket": "پـرتال وب فروشگاه",
  "paiam": "وب‌سـایت شخصی و معرفی",
  "ai_melli": "آزمایشگاه هوش مصنوعی",
- "MihomoSaz": "مـرکز ساخت کانفیگ و پایش سرورها",
  "gpt4free": "آزمایش ابزارهای مدل زبانی",
  "free-sub-link": "مـدیریت لینک‌های اشتراک",
  "ai_voice_app": "دسـتیار صوتی هوشمند",
