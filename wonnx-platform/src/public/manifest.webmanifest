@@ -1,0 +1,20 @@
+{
+  "name": "WONNX AI Model Studio",
+  "short_name": "WONNX",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "اجرای محلی مدل‌های ONNX با WebGPU و WebAssembly",
+  "icons": [
+    {
+      "src": "./icons/wonnx.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
