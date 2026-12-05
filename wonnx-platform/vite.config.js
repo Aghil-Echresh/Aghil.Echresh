@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   root: "src",
-  base: "/Aghil.Echresh/wonnx-platform/",
+  base: "./",
   publicDir: "public",
   build: {
     outDir: "..",
