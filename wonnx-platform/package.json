@@ -1,0 +1,16 @@
+{
+  "name": "wonnx-platform-fa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "test": "node scripts/smoke-test.mjs"
+  },
+  "dependencies": {
+    "@webonnx/wonnx-wasm": "0.5.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.14"
+  }
+}
