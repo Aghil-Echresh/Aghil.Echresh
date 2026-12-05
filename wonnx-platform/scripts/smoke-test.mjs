@@ -1,0 +1,11 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+const root = resolve(".");
+const html = resolve(root, "index.html");
+if (!existsSync(html)) throw new Error("Build output index.html is missing");
+const markup = readFileSync(html, "utf8");
+if (!markup.includes("<html")) throw new Error("Built HTML is invalid");
+const assets = [...markup.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map((m) => resolve(root, m[1].replace(/^\.\//, "")));
+if (!assets.length || assets.some((asset) => !existsSync(asset))) throw new Error("A compiled JS/CSS asset is missing");
+if (!existsSync(resolve(root, "manifest.webmanifest")) || !existsSync(resolve(root, "sw.js"))) throw new Error("PWA assets are missing");
+console.log("WONNX static build smoke test passed.");
