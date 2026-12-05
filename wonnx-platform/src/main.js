@@ -1,8 +1,7 @@
-import init, { Session, Input } from "@webonnx/wonnx-wasm";
 import "./style.css";
 
 const $ = (id) => document.getElementById(id);
-const state = { session: null, modelName: "", modelBytes: 0, busy: false, installPrompt: null };
+const state = { session: null, runtime: null, modelName: "", modelBytes: 0, busy: false, installPrompt: null };
 const DEMO_URL = "https://raw.githubusercontent.com/webonnx/wonnx/master/data/models/single_relu.onnx";
 
 function log(message, type = "info") {
@@ -33,14 +32,20 @@ function releaseSession() {
     state.session = null;
   }
 }
+async function ensureEngine() {
+  if (state.runtime) return;
+  const moduleUrl = new URL("../wonnx/wonnx.js", import.meta.url);
+  state.runtime = await import(/* @vite-ignore */ moduleUrl.href);
+  await state.runtime.default();
+}
 async function loadModel(bytes, name) {
   if (!bytes?.byteLength) throw new Error("فایل مدل خالی است یا قابل خواندن نیست.");
   if (bytes.byteLength > 100 * 1024 * 1024) throw new Error("حجم مدل بیش از ۱۰۰ مگابایت است؛ برای جلوگیری از فشار حافظه، فایل کوچک‌تری انتخاب کن.");
   setBusy(true);
   try {
-    await init();
+    await ensureEngine();
     releaseSession();
-    const session = await Session.fromBytes(new Uint8Array(bytes));
+    const session = await state.runtime.Session.fromBytes(new Uint8Array(bytes));
     state.session = session;
     state.modelName = name;
     state.modelBytes = bytes.byteLength;
@@ -74,7 +79,7 @@ async function runInference() {
     const name = $("inputName").value.trim();
     if (!name) throw new Error("نام ورودی مدل را وارد کن.");
     const values = parseValues($("inputValues").value);
-    input = new Input();
+    input = new state.runtime.Input();
     input.insert(name, values);
     const start = performance.now();
     const result = await state.session.run(input);
