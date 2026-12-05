@@ -64,12 +64,6 @@ jobs:
     steps:
       - name: دریافت مخزن
         uses: actions/checkout@v4
-      - name: ساخت و آزمون پلتفرم WONNX
-        run: |
-          cd wonnx-platform
-          npm install --no-audit --no-fund
-          npm run build
-          npm test
       - name: دریافت سورس موتور WONNX
         uses: actions/checkout@v4
         with:
@@ -85,6 +79,14 @@ jobs:
           cargo install wasm-pack --locked
           cd wonnx-source
           RUSTFLAGS=--cfg=web_sys_unstable_apis wasm-pack build --target web -d "$GITHUB_WORKSPACE/wonnx-platform/src/public/wonnx" --out-name wonnx --scope webonnx ./wonnx-wasm
+      - name: ساخت و آزمون پلتفرم WONNX
+        run: |
+          cd wonnx-platform
+          npm install --no-audit --no-fund
+          npm run build
+          npm test
+          cd "$GITHUB_WORKSPACE"
+          rm -rf "$GITHUB_WORKSPACE/wonnx-source" "$GITHUB_WORKSPACE/wonnx-platform/src/public/wonnx"
       - name: آماده‌سازی Pages
         uses: actions/configure-pages@v5
       - name: بسته‌بندی سایت
