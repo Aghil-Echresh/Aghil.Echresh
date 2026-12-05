@@ -7,9 +7,6 @@
     "build": "vite build",
     "test": "node scripts/smoke-test.mjs"
   },
-  "dependencies": {
-    "@webonnx/wonnx-wasm": "0.5.1"
-  },
   "devDependencies": {
     "vite": "^5.4.14"
   }
