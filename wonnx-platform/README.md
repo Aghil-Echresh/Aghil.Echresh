@@ -4,22 +4,30 @@
 
 ## امکانات
 - بارگذاری فایل محلی ONNX و نگه‌داشتن داده‌ها در مرورگر
-- اجرای استنتاج از طریق `@webonnx/wonnx-wasm@0.5.1`
+- اجرای استنتاج از طریق WASM ساخته‌شده مستقیم از سورس رسمی WONNX (به‌دلیل نبود انتشار npm نسخه 0.5.1)
 - بررسی اولیه در دسترس بودن WebGPU
 - نمونه آزمایشی رسمی `single_relu.onnx`
 - نمایش خروجی، زمان اجرا، گزارش و خطاها
 - طراحی واکنش‌گرا و پوسته قابل نصب PWA
 
 ## اجرا در توسعه
-نیازمند Node.js 20 یا جدیدتر:
+نیازمند Node.js 20، Rust و هدف `wasm32-unknown-unknown`:
+
+ابتدا موتور WASM را از سورس رسمی بسازید (مطابق workflow انتشار):
 
 ```bash
-cd wonnx-platform
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --locked
+cd wonnx-source
+RUSTFLAGS=--cfg=web_sys_unstable_apis wasm-pack build --target web -d ../wonnx-platform/src/public/wonnx --out-name wonnx --scope webonnx ./wonnx-wasm
+cd ../wonnx-platform
 npm install
 npm run build
 npm test
 npm run dev
-```
+``
+
+در انتشار GitHub Actions این مراحل به‌صورت خودکار انجام می‌شوند.
 
 ## انتشار
 خروجی Vite در همین پوشه ساخته می‌شود تا GitHub Pages بتواند آن را در مسیر زیر ارائه کند:
