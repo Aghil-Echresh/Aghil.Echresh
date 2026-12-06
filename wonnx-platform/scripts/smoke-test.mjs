@@ -21,10 +21,15 @@ for (const feature of ["get_available_dtypes", "device: \"webgpu\"", "device: \"
   if (!source.includes(feature)) throw new Error("Runtime feature check failed: " + feature);
 }
 for (const modelId of [
-  "onnx-community/Qwen2.5-0.5B-Instruct",
+  "onnx-community/Qwen2.5-0.5B-Instruct-ONNX-MHA",
+  "onnx-community/Qwen2-0.5B-Instruct-ONNX",
   "onnx-community/SmolLM2-360M-Instruct-ONNX",
-  "onnx-community/SmolLM2-135M-Instruct-ONNX-MHA"
+  "onnx-community/SmolLM2-135M-Instruct-ONNX",
+  "onnx-community/Supra-50M-Instruct-ONNX",
+  "onnx-community/Qwen2.5-Coder-0.5B-ONNX"
 ]) {
+  if (!source.includes(modelId)) throw new Error("Lightweight model preset is missing: " + modelId);
+} {
   if (!source.includes(modelId)) throw new Error("Lightweight model preset is missing: " + modelId);
 }
 console.log("WONNX Chat v3 build and feature smoke tests passed.");
