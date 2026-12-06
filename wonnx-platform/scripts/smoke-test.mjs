@@ -20,4 +20,11 @@ const source = readFileSync(resolve("src/main.js"), "utf8");
 for (const feature of ["get_available_dtypes", "device: \"webgpu\"", "device: \"wasm\"", "createWorker", "getDocument", "localStorage", "saveActiveSession", "getSystemPrompt"]) {
   if (!source.includes(feature)) throw new Error("Runtime feature check failed: " + feature);
 }
+for (const modelId of [
+  "onnx-community/Qwen2.5-0.5B-Instruct",
+  "onnx-community/SmolLM2-360M-Instruct-ONNX",
+  "onnx-community/SmolLM2-135M-Instruct-ONNX-MHA"
+]) {
+  if (!source.includes(modelId)) throw new Error("Lightweight model preset is missing: " + modelId);
+}
 console.log("WONNX Chat v3 build and feature smoke tests passed.");
