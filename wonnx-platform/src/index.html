@@ -2,68 +2,61 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101827" />
-  <meta name="description" content="پلتفرم اجرای مدل‌های ONNX در مرورگر با موتور WONNX و WebGPU" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="چت‌بات هوش مصنوعی محلی با مدل‌های ONNX، شتاب‌دهی WebGPU و پشتیبان CPU/WASM" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icons/wonnx.svg" type="image/svg+xml" />
-  <title>WONNX | سکوی اجرای مدل هوش مصنوعی</title>
+  <title>WONNX Chat | چت هوش مصنوعی محلی</title>
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="خانه WONNX">
-        <span class="brand-mark">W</span><span><b>WONNX</b><small>AI MODEL STUDIO</small></span>
+      <a class="brand" href="./" aria-label="خانه WONNX Chat">
+        <span class="brand-mark">W</span><span><b>WONNX CHAT</b><small>LOCAL AI · ONNX RUNTIME</small></span>
       </a>
-      <div class="top-actions"><span class="privacy"><i></i> پردازش محلی در مرورگر</span><button id="installBtn" class="ghost hidden">نصب برنامه</button></div>
+      <div class="top-actions"><span class="privacy"><i></i> گفت‌وگو روی دستگاه شما</span><button id="installBtn" class="ghost hidden" type="button">نصب برنامه</button></div>
     </header>
-
     <section class="hero">
-      <div class="eyebrow"><span></span> سکوی اجرای مدل‌های ONNX</div>
-      <h1>مدل هوش مصنوعی‌ات را<br/><em>مستقیم اجرا کن.</em></h1>
-      <p>مدل را انتخاب کن، ورودی عددی بده و خروجی را با شتاب‌دهی WebGPU ببین. فایل مدل به سرور ارسال نمی‌شود.</p>
-      <div class="hero-pills"><span>Rust + WebAssembly</span><span>WebGPU</span><span>بدون API Key</span></div>
+      <div class="eyebrow"><span></span> دستیار هوش مصنوعی در مرورگر</div>
+      <h1>گفت‌وگو با هوش مصنوعی،<br/><em>بدون سرور اختصاصی.</em></h1>
+      <p>مدل ONNX را یک‌بار دریافت کن و پاسخ‌ها را روی دستگاه خودت بساز. موتور ترکیبی ابتدا GPU را امتحان می‌کند و در صورت ناسازگاری به CPU/WASM برمی‌گردد.</p>
+      <div class="hero-pills"><span>WebGPU + WASM</span><span>مدل‌های ONNX</span><span>بدون API Key</span><span>حریم خصوصی محلی</span></div>
     </section>
-
-    <section class="status-grid" aria-label="وضعیت دستگاه">
-      <article class="status-card"><span class="status-icon">◈</span><div><small>وضعیت WebGPU</small><strong id="gpuStatus">در حال بررسی…</strong></div><span class="status-dot" id="gpuDot"></span></article>
-      <article class="status-card"><span class="status-icon">⌁</span><div><small>موتور اجرا</small><strong id="engineStatus">آماده‌سازی نشده</strong></div><span class="status-dot muted" id="engineDot"></span></article>
-      <article class="status-card"><span class="status-icon">◷</span><div><small>مدل بارگذاری‌شده</small><strong id="modelStatus">هیچ مدلی انتخاب نشده</strong></div><span class="status-dot muted" id="modelDot"></span></article>
+    <section class="status-grid" aria-label="وضعیت دستگاه و موتور">
+      <article class="status-card"><span class="status-icon">◈</span><div><small>شتاب‌دهنده</small><strong id="gpuStatus">در حال بررسی…</strong></div><span class="status-dot" id="gpuDot"></span></article>
+      <article class="status-card"><span class="status-icon">⌁</span><div><small>موتور فعال</small><strong id="engineStatus">هنوز بارگذاری نشده</strong></div><span class="status-dot muted" id="engineDot"></span></article>
+      <article class="status-card"><span class="status-icon">◷</span><div><small>مدل چت</small><strong id="modelStatus">آماده انتخاب</strong></div><span class="status-dot muted" id="modelDot"></span></article>
     </section>
-
-    <section class="workspace">
-      <div class="section-heading"><div><span class="step">۰۱</span><h2>انتخاب مدل</h2></div><span class="hint">فایل ONNX با پسوند .onnx</span></div>
-      <label class="dropzone" id="dropzone" for="modelFile">
-        <input id="modelFile" type="file" accept=".onnx,application/octet-stream" />
-        <span class="upload-icon">↑</span><b>فایل مدل را اینجا رها کن</b><span>یا برای انتخاب از حافظه دستگاه لمس کن</span>
-        <small id="fileMeta">حداکثر اندازه پیشنهادی: ۱۰۰ مگابایت، بسته به حافظه دستگاه</small>
+    <section class="workspace model-workspace">
+      <div class="section-heading"><div><span class="step">۰۱</span><h2>انتخاب و بررسی مدل</h2></div><span class="hint">مدل‌ها از Hugging Face دریافت می‌شوند</span></div>
+      <label class="field model-select"><span>مدل زبانی ONNX</span>
+        <select id="modelSelect">
+          <option value="onnx-community/Qwen3-0.6B-Instruct-ONNX">Qwen3 0.6B Instruct · پیشنهاد برای شروع</option>
+          <option value="onnx-community/Qwen3-0.6B-ONNX">Qwen3 0.6B · نسخه گفت‌وگویی</option>
+        </select>
       </label>
-      <div class="or-row"><span></span>یا تست سریع موتور<span></span></div>
-      <button id="demoBtn" class="demo-button"><span class="demo-symbol">▶</span><span><b>اجرای مدل آزمایشی ReLU</b><small>مدل رسمی ۹۸ بایتی از مخزن اصلی WONNX</small></span><span class="arrow">←</span></button>
-      <div class="model-line"><span>مدل فعال</span><b id="activeModel">هنوز مدلی بارگذاری نشده</b></div>
+      <div class="model-actions"><button id="checkModelBtn" class="secondary" type="button">بررسی سازگاری ONNX</button><button id="loadModelBtn" class="primary load-button" type="button">بارگذاری مدل</button></div>
+      <div class="progress-wrap hidden" id="progressWrap"><div class="progress-label"><span id="progressText">آماده‌سازی مدل…</span><b id="progressPercent">۰٪</b></div><div class="progress-track"><span id="progressBar"></span></div></div>
+      <div class="model-line"><span>شناسه مدل</span><b id="activeModel">هیچ مدلی بارگذاری نشده</b></div>
+      <p class="field-note">مدل پیش‌فرض چندصد مگابایت است و دانلود اولیه به اینترنت نیاز دارد. پس از دریافت، مرورگر می‌تواند فایل‌های مدل را در حافظه کش نگه دارد. حجم و سرعت واقعی به دستگاه و مرورگر بستگی دارد.</p>
     </section>
-
-    <section class="workspace">
-      <div class="section-heading"><div><span class="step">۰۲</span><h2>تنظیم ورودی مدل</h2></div><span class="hint">Tensor از نوع float32</span></div>
-      <div class="field-grid">
-        <label class="field"><span>نام ورودی (Input name)</span><input id="inputName" value="x" autocomplete="off" spellcheck="false" /></label>
-        <label class="field"><span>مقادیر عددی، جداشده با ویرگول</span><input id="inputValues" value="13, -37" inputmode="decimal" dir="ltr" /></label>
+    <section class="workspace chat-workspace">
+      <div class="section-heading"><div><span class="step">۰۲</span><h2>گفت‌وگو</h2></div><button id="clearChatBtn" class="ghost" type="button">گفت‌وگوی جدید</button></div>
+      <div id="chatMessages" class="chat-messages" aria-live="polite">
+        <div class="welcome-message"><span class="welcome-icon">✳</span><b>سلام، آماده‌ام.</b><p>برای شروع، مدل را بارگذاری کن و سؤال خودت را بنویس.</p></div>
       </div>
-      <p class="field-note">نام و تعداد مقادیر باید با ورودی مورد انتظار مدل مطابقت داشته باشد. این نسخه شکل و نام ورودی‌ها را از فایل ONNX استخراج نمی‌کند.</p>
-      <button id="runBtn" class="primary" disabled><span>اجرای استنتاج</span><span>↗</span></button>
+      <form id="chatForm" class="chat-form">
+        <textarea id="promptInput" rows="2" placeholder="پیامت را بنویس…" maxlength="4000" disabled></textarea>
+        <div class="composer-bottom"><span id="chatHint">ابتدا مدل را بارگذاری کن</span><div class="composer-actions">
+          <label class="token-select">حد پاسخ<select id="tokenLimit" aria-label="حداکثر توکن پاسخ"><option value="96">۹۶</option><option value="160" selected>۱۶۰</option><option value="256">۲۵۶</option></select></label>
+          <button id="sendBtn" class="send-button" type="submit" disabled>ارسال <span>↑</span></button>
+        </div></div>
+      </form>
     </section>
-
-    <section class="workspace output-workspace">
-      <div class="section-heading"><div><span class="step">۰۳</span><h2>خروجی و گزارش</h2></div><button id="copyBtn" class="ghost" disabled>کپی خروجی</button></div>
-      <div id="resultEmpty" class="empty-state"><span>⌘</span><b>خروجی اینجا نمایش داده می‌شود</b><small>پس از بارگذاری مدل و اجرای استنتاج</small></div>
-      <pre id="resultOutput" class="result-output hidden" dir="ltr"></pre>
-      <div class="metrics"><div><small>زمان اجرا</small><b id="runTime">—</b></div><div><small>تعداد خروجی‌ها</small><b id="outputCount">—</b></div><div><small>حجم مدل</small><b id="modelSize">—</b></div></div>
-    </section>
-
-    <section class="log-panel"><div class="log-title"><span>گزارش سیستم</span><button id="clearLog" class="text-button">پاک کردن</button></div><div id="logs" role="log" aria-live="polite"><p class="log-info">سامانه آماده بررسی سازگاری دستگاه است.</p></div></section>
-
-    <footer><span>WONNX Platform · نسخه ۱.۰</span><span>موتور اصلی: <a href="https://github.com/webonnx/wonnx" target="_blank" rel="noreferrer">webonnx/wonnx</a> · مجوز MIT / Apache-2.0</span></footer>
+    <section class="log-panel"><div class="log-title"><span>گزارش فنی و سازگاری</span><button id="clearLog" class="text-button" type="button">پاک کردن</button></div><div id="logs" role="log" aria-live="polite"><p class="log-info">بررسی اولیه دستگاه انجام می‌شود…</p></div></section>
+    <footer><span>WONNX Chat · نسخه ۲.۰</span><span>موتور چت: <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noreferrer">Transformers.js</a> + ONNX Runtime · <a href="https://github.com/webonnx/wonnx" target="_blank" rel="noreferrer">WONNX آزمایشی</a></span></footer>
   </main>
   <script type="module" src="./main.js"></script>
 </body>
