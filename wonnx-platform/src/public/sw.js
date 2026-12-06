@@ -1,4 +1,4 @@
-const CACHE = "wonnx-chat-v2";
+const CACHE = "wonnx-chat-v3";
 const CORE = ["./", "./manifest.webmanifest", "./icons/wonnx.svg"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
