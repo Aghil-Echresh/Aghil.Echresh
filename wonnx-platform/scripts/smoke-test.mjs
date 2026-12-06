@@ -6,7 +6,7 @@ const htmlPath = resolve(root, "index.html");
 if (!existsSync(htmlPath)) throw new Error("Build output dist/index.html is missing");
 const html = readFileSync(htmlPath, "utf8");
 if (!html.includes("<html") || !html.includes('id="chatForm"')) throw new Error("Built chat interface is missing");
-for (const id of ["historyList", "memoryModal", "settingsModal", "fileInput", "modelSelect", "engineMode", "customModelId"]) {
+for (const id of ["historyList", "memoryModal", "settingsModal", "fileInput", "modelSelect", "engineMode", "customModelId", "removeModelBtn"]) {
   if (!html.includes('id="' + id + '"')) throw new Error("Missing UI feature: " + id);
 }
 const jsAssets = [...html.matchAll(/src="([^"]+\.js)"/g)].map((m) => resolve(root, m[1].replace(/^\.\//, "")));
