@@ -13,9 +13,12 @@ const KEYS = {
   models: "wonnx.chat.models.v3"
 };
 const PRESETS = [
-  { id: "onnx-community/Qwen3-0.6B-Instruct-ONNX", name: "Qwen3 0.6B Instruct", note: "چندزبانه · پیشنهاد برای فارسی" },
+  { id: "onnx-community/Qwen3-0.6B-Instruct-ONNX", name: "Qwen3 0.6B Instruct", note: "چندزبانه · پیشنهاد اصلی برای فارسی" },
+  { id: "onnx-community/Qwen2.5-0.5B-Instruct", name: "Qwen2.5 0.5B Instruct", note: "کم‌حجم · چندزبانه · مناسب فارسی" },
+  { id: "onnx-community/SmolLM2-360M-Instruct-ONNX", name: "SmolLM2 360M Instruct", note: "سبک · پیروی از دستور · عمدتاً انگلیسی" },
+  { id: "onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", name: "SmolLM2 135M Instruct", note: "فوق‌سبک · مناسب آزمون روی CPU · عمدتاً انگلیسی" },
   { id: "onnx-community/Qwen3-0.6B-ONNX", name: "Qwen3 0.6B", note: "چندزبانه · نسخه پایه" },
-  { id: "onnx-community/SmolLM2-360M-ONNX", name: "SmolLM2 360M", note: "سبک · عمدتاً انگلیسی" }
+  { id: "onnx-community/SmolLM2-360M-ONNX", name: "SmolLM2 360M", note: "سبک · نسخه پایه · عمدتاً انگلیسی" }
 ];
 const DEFAULT_SETTINGS = { engine: "auto", tokens: 160 };
 const SYSTEM_BASE = "تو یک دستیار هوش مصنوعی دقیق و مفید هستی. به فارسی روان پاسخ بده مگر اینکه کاربر زبان دیگری بخواهد. اگر چیزی را نمی‌دانی صادقانه بگو. پاسخ‌ها را روشن و کاربردی نگه دار.";
