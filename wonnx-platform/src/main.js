@@ -221,7 +221,7 @@ async function sendMessage(event) {
         const generated = retry && retry[0] && retry[0].generated_text;
         const last = Array.isArray(generated) ? generated[generated.length - 1] : generated;
         let answer = typeof last === "string" ? last : last && last.content || "";
-        answer = String(answer).replace(/<\\|im_start\\|>assistant/g, "").replace(/<\\|im_end\\|>/g, "").trim();
+        answer = String(answer).replace(/<\|im_start\|>assistant/g, "").replace(/<\\|im_end\\|>/g, "").trim();
         if (!answer) answer = "مدل پاسخی تولید نکرد. پیام را کوتاه‌تر کن یا مدل دیگری را امتحان کن.";
         responseBody.classList.remove("typing");
         responseBody.textContent = answer;
