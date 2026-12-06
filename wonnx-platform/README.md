@@ -20,14 +20,17 @@
 
 | مدل | توضیح |
 | --- | --- |
-| `onnx-community/Qwen3-0.6B-Instruct-ONNX` | انتخاب پیش‌فرض، چندزبانه و مناسب‌تر برای فارسی |
-| `onnx-community/Qwen2.5-0.5B-Instruct` | گزینه کم‌حجم چندزبانه و مناسب‌تر برای فارسی |
+| `onnx-community/Qwen3-0.6B-Instruct-ONNX` | چندزبانه؛ پیشنهاد اصلی برای فارسی |
+| `onnx-community/Qwen2.5-0.5B-Instruct-ONNX-MHA` | کم‌حجم و چندزبانه؛ مناسب فارسی |
+| `onnx-community/Qwen2-0.5B-Instruct-ONNX` | مدل چت چندزبانه نسل قبلی |
 | `onnx-community/SmolLM2-360M-Instruct-ONNX` | سبک و دستورپذیر؛ عمدتاً انگلیسی |
-| `onnx-community/SmolLM2-135M-Instruct-ONNX-MHA` | فوق‌سبک برای آزمون روی CPU؛ عمدتاً انگلیسی |
+| `onnx-community/SmolLM2-135M-Instruct-ONNX` | فوق‌سبک؛ عمدتاً انگلیسی |
+| `onnx-community/Supra-50M-Instruct-ONNX` | بسیار کوچک و آزمایشی؛ انگلیسی |
+| `onnx-community/Qwen2.5-Coder-0.5B-ONNX` | مدل تخصصی کدنویسی؛ نه انتخاب عمومی چت |
 | `onnx-community/Qwen3-0.6B-ONNX` | نسخه پایه Qwen3 |
 | `onnx-community/SmolLM2-360M-ONNX` | نسخه پایه سبک SmolLM2؛ عمدتاً انگلیسی |
 
-**پیشنهاد انتخاب:** برای مکالمه فارسی از Qwen3 Instruct یا Qwen2.5 0.5B Instruct شروع کن. برای کمترین فشار روی حافظه، SmolLM2 135M را امتحان کن؛ اما کیفیت فارسی آن محدود است. حجم دانلود واقعی به dtype/وزن ONNX انتخاب‌شده و کش مرورگر بستگی دارد.
+**پیشنهاد انتخاب:** برای فارسی Qwen3 Instruct یا Qwen2.5 Instruct را انتخاب کن. برای گوشی کم‌توان، SmolLM2 135M یا Supra 50M سبک‌ترند، اما کیفیت و پشتیبانی فارسی آن‌ها محدود است. Qwen2.5 Coder برای پرسش‌های برنامه‌نویسی است. اندازه واقعی دانلود به فایل ONNX و dtype انتخاب‌شده بستگی دارد؛ تعداد پارامتر به‌تنهایی حجم دانلود را نشان نمی‌دهد.
 
 شناسه سفارشی نیز قابل افزودن است. پیش از اجرا، پلتفرم با `ModelRegistry.get_available_dtypes()` وجود فایل‌های ONNX را بررسی می‌کند. این آزمون، وجود وزن‌ها را می‌سنجد و تضمین سازگاری همه اپراتورها یا عملکرد مناسب روی هر دستگاه نیست.
 
