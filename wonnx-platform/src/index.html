@@ -49,7 +49,7 @@
             <label class="control-field engine-field"><span>حالت اجرا</span><select id="engineMode"><option value="auto">ترکیبی خودکار</option><option value="gpu">فقط اولویت GPU</option><option value="cpu">CPU / WASM</option></select></label>
             <button id="loadModelBtn" class="load-model-btn"><span>↗</span> بارگذاری مدل</button>
           </div>
-          <div class="custom-model-row"><input id="customModelId" type="text" placeholder="شناسه مدل ONNX سفارشی، مانند onnx-community/..." autocomplete="off"/><button id="addModelBtn" type="button">افزودن مدل</button></div>
+          <div class="custom-model-row"><input id="customModelId" type="text" placeholder="شناسه مدل ONNX سفارشی، مانند onnx-community/..." autocomplete="off"/><button id="addModelBtn" type="button">افزودن مدل</button><button id="removeModelBtn" type="button" disabled>حذف</button></div>
           <div class="runtime-meta"><span id="modelDescription">مدل سبک برای شروع گفتگو</span><span id="deviceStatus">در حال بررسی سخت‌افزار…</span></div>
           <div class="load-progress hidden" id="progressWrap"><div class="progress-caption"><span id="progressText">آماده‌سازی مدل</span><b id="progressPercent">۰٪</b></div><div class="progress-rail"><i id="progressBar"></i></div></div>
         </section>
