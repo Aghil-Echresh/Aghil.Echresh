@@ -179,16 +179,17 @@ async function sendMessage(event) {
   const responseBody = appendMessage("assistant", "در حال تولید پاسخ…");
   responseBody.classList.add("typing");
   const generationId = ++state.generationId;
+  const messages = [{ role: "system", content: SYSTEM_PROMPT }, ...state.messages.slice(-MAX_HISTORY)];
+  const generationOptions = {
+    max_new_tokens: Number($("tokenLimit").value) || 160,
+    do_sample: true,
+    temperature: 0.7,
+    top_p: 0.9,
+    repetition_penalty: 1.08
+  };
   setBusy(true);
   try {
-    const messages = [{ role: "system", content: SYSTEM_PROMPT }, ...state.messages.slice(-MAX_HISTORY)];
-    const output = await state.pipeline(messages, {
-      max_new_tokens: Number($("tokenLimit").value) || 160,
-      do_sample: true,
-      temperature: 0.7,
-      top_p: 0.9,
-      repetition_penalty: 1.08
-    });
+    const output = await state.pipeline(messages, generationOptions);
     if (generationId !== state.generationId) return;
     const generated = output && output[0] && output[0].generated_text;
     let answer = "";
@@ -203,6 +204,35 @@ async function sendMessage(event) {
     state.messages.push({ role: "assistant", content: answer });
     log("پاسخ تولید شد · " + answer.length.toLocaleString("fa-IR") + " نویسه", "success");
   } catch (error) {
+    if (state.engine === "webgpu") {
+      try {
+        log("خطا هنگام تولید با GPU؛ تلاش دوباره با CPU/WASM…", "warn");
+        const { pipeline, ModelRegistry } = await getTransformers();
+        const dtypes = await ModelRegistry.get_available_dtypes(state.pipelineModel);
+        state.pipeline = await pipeline("text-generation", state.pipelineModel, {
+          device: "wasm",
+          dtype: dtypes.includes("q4") ? "q4" : "q8"
+        });
+        state.engine = "wasm";
+        setStatus("engineStatus", "engineDot", "WASM · CPU", true);
+        syncComposer();
+        const retry = await state.pipeline(messages, generationOptions);
+        if (generationId !== state.generationId) return;
+        const generated = retry && retry[0] && retry[0].generated_text;
+        const last = Array.isArray(generated) ? generated[generated.length - 1] : generated;
+        let answer = typeof last === "string" ? last : last && last.content || "";
+        answer = String(answer).replace(/<\\|im_start\\|>assistant/g, "").replace(/<\\|im_end\\|>/g, "").trim();
+        if (!answer) answer = "مدل پاسخی تولید نکرد. پیام را کوتاه‌تر کن یا مدل دیگری را امتحان کن.";
+        responseBody.classList.remove("typing");
+        responseBody.textContent = answer;
+        state.messages.push({ role: "assistant", content: answer });
+        log("پاسخ با مسیر جایگزین CPU/WASM تولید شد.", "success");
+        return;
+      } catch (fallbackError) {
+        error = fallbackError;
+        log("مسیر جایگزین CPU/WASM هم ناموفق بود: " + formatError(fallbackError), "error");
+      }
+    }
     responseBody.classList.remove("typing");
     responseBody.textContent = "تولید پاسخ با خطا روبه‌رو شد: " + formatError(error);
     log("خطای تولید پاسخ: " + formatError(error), "error");
