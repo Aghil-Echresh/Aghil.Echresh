@@ -3,61 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1220" />
-  <meta name="description" content="چت‌بات هوش مصنوعی محلی با مدل‌های ONNX، شتاب‌دهی WebGPU و پشتیبان CPU/WASM" />
+  <meta name="theme-color" content="#090d1c" />
+  <meta name="description" content="WONNX Chat، فضای گفت‌وگوی هوش مصنوعی محلی با WebGPU و CPU/WASM" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icons/wonnx.svg" type="image/svg+xml" />
-  <title>WONNX Chat | چت هوش مصنوعی محلی</title>
+  <title>WONNX Chat | AI Workspace</title>
 </head>
 <body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="خانه WONNX Chat">
-        <span class="brand-mark">W</span><span><b>WONNX CHAT</b><small>LOCAL AI · ONNX RUNTIME</small></span>
-      </a>
-      <div class="top-actions"><span class="privacy"><i></i> گفت‌وگو روی دستگاه شما</span><button id="installBtn" class="ghost hidden" type="button">نصب برنامه</button></div>
-    </header>
-    <section class="hero">
-      <div class="eyebrow"><span></span> دستیار هوش مصنوعی در مرورگر</div>
-      <h1>گفت‌وگو با هوش مصنوعی،<br/><em>بدون سرور اختصاصی.</em></h1>
-      <p>مدل ONNX را یک‌بار دریافت کن و پاسخ‌ها را روی دستگاه خودت بساز. موتور ترکیبی ابتدا GPU را امتحان می‌کند و در صورت ناسازگاری به CPU/WASM برمی‌گردد.</p>
-      <div class="hero-pills"><span>WebGPU + WASM</span><span>مدل‌های ONNX</span><span>بدون API Key</span><span>حریم خصوصی محلی</span></div>
-    </section>
-    <section class="status-grid" aria-label="وضعیت دستگاه و موتور">
-      <article class="status-card"><span class="status-icon">◈</span><div><small>شتاب‌دهنده</small><strong id="gpuStatus">در حال بررسی…</strong></div><span class="status-dot" id="gpuDot"></span></article>
-      <article class="status-card"><span class="status-icon">⌁</span><div><small>موتور فعال</small><strong id="engineStatus">هنوز بارگذاری نشده</strong></div><span class="status-dot muted" id="engineDot"></span></article>
-      <article class="status-card"><span class="status-icon">◷</span><div><small>مدل چت</small><strong id="modelStatus">آماده انتخاب</strong></div><span class="status-dot muted" id="modelDot"></span></article>
-    </section>
-    <section class="workspace model-workspace">
-      <div class="section-heading"><div><span class="step">۰۱</span><h2>انتخاب و بررسی مدل</h2></div><span class="hint">مدل‌ها از Hugging Face دریافت می‌شوند</span></div>
-      <label class="field model-select"><span>مدل زبانی ONNX</span>
-        <select id="modelSelect">
-          <option value="onnx-community/Qwen3-0.6B-Instruct-ONNX">Qwen3 0.6B Instruct · پیشنهاد برای شروع</option>
-          <option value="onnx-community/Qwen3-0.6B-ONNX">Qwen3 0.6B · نسخه گفت‌وگویی</option>
-        </select>
-      </label>
-      <div class="model-actions"><button id="checkModelBtn" class="secondary" type="button">بررسی سازگاری ONNX</button><button id="loadModelBtn" class="primary load-button" type="button">بارگذاری مدل</button></div>
-      <div class="progress-wrap hidden" id="progressWrap"><div class="progress-label"><span id="progressText">آماده‌سازی مدل…</span><b id="progressPercent">۰٪</b></div><div class="progress-track"><span id="progressBar"></span></div></div>
-      <div class="model-line"><span>شناسه مدل</span><b id="activeModel">هیچ مدلی بارگذاری نشده</b></div>
-      <p class="field-note">مدل پیش‌فرض چندصد مگابایت است و دانلود اولیه به اینترنت نیاز دارد. پس از دریافت، مرورگر می‌تواند فایل‌های مدل را در حافظه کش نگه دارد. حجم و سرعت واقعی به دستگاه و مرورگر بستگی دارد.</p>
-    </section>
-    <section class="workspace chat-workspace">
-      <div class="section-heading"><div><span class="step">۰۲</span><h2>گفت‌وگو</h2></div><button id="clearChatBtn" class="ghost" type="button">گفت‌وگوی جدید</button></div>
-      <div id="chatMessages" class="chat-messages" aria-live="polite">
-        <div class="welcome-message"><span class="welcome-icon">✳</span><b>سلام، آماده‌ام.</b><p>برای شروع، مدل را بارگذاری کن و سؤال خودت را بنویس.</p></div>
+  <div class="mesh mesh-one"></div><div class="mesh mesh-two"></div><div class="noise"></div>
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><a class="brand" href="./"><span class="brand-symbol">W</span><span><b>WONNX</b><small>NEURAL WORKSPACE</small></span></a><button id="closeSidebar" class="icon-btn mobile-only" aria-label="بستن فهرست">×</button></div>
+      <button id="newChatBtn" class="new-chat"><span>＋</span> گفت‌وگوی تازه <kbd>⌘ K</kbd></button>
+      <div class="side-label">فضای گفتگو <span id="historyCount">۰</span></div>
+      <div id="historyList" class="history-list"><div class="history-empty">هنوز گفت‌وگویی ذخیره نشده</div></div>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-orb"></span><div><b>پردازش محلی</b><small>پیام‌ها روی دستگاه می‌مانند</small></div><span class="lock">⌑</span></div>
+        <button id="memoryOpenBtn" class="side-link"><span>✧</span> حافظه گفتگو <small id="memoryBadge">خاموش</small></button>
+        <button id="settingsOpenBtn" class="side-link"><span>⚙</span> تنظیمات موتور</button>
       </div>
-      <form id="chatForm" class="chat-form">
-        <textarea id="promptInput" rows="2" placeholder="پیامت را بنویس…" maxlength="4000" disabled></textarea>
-        <div class="composer-bottom"><span id="chatHint">ابتدا مدل را بارگذاری کن</span><div class="composer-actions">
-          <label class="token-select">حد پاسخ<select id="tokenLimit" aria-label="حداکثر توکن پاسخ"><option value="96">۹۶</option><option value="160" selected>۱۶۰</option><option value="256">۲۵۶</option></select></label>
-          <button id="sendBtn" class="send-button" type="submit" disabled>ارسال <span>↑</span></button>
-        </div></div>
-      </form>
-    </section>
-    <section class="log-panel"><div class="log-title"><span>گزارش فنی و سازگاری</span><button id="clearLog" class="text-button" type="button">پاک کردن</button></div><div id="logs" role="log" aria-live="polite"><p class="log-info">بررسی اولیه دستگاه انجام می‌شود…</p></div></section>
-    <footer><span>WONNX Chat · نسخه ۲.۰</span><span>موتور چت: <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noreferrer">Transformers.js</a> + ONNX Runtime · <a href="https://github.com/webonnx/wonnx" target="_blank" rel="noreferrer">WONNX آزمایشی</a></span></footer>
-  </main>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="openSidebar" class="icon-btn mobile-only" aria-label="نمایش تاریخچه">☰</button>
+        <div class="top-context"><span class="live-pulse"></span><span>فضای هوش مصنوعی محلی</span><i>/</i><b id="activeChatTitle">گفت‌وگوی تازه</b></div>
+        <div class="topbar-actions"><div class="engine-chip"><span class="engine-light" id="engineLight"></span><span id="engineBadge">موتور آماده</span></div><button id="topSettingsBtn" class="icon-btn" aria-label="تنظیمات">⚙</button></div>
+      </header>
+      <div class="content-scroll">
+        <section class="welcome-hero" id="welcomeHero">
+          <div class="hero-orbit"><div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-core"><span>W</span><i></i></div><b class="orbit-dot dot-a"></b><b class="orbit-dot dot-b"></b><b class="orbit-dot dot-c"></b></div>
+          <div class="hero-kicker"><span></span> PRIVATE AI · POWERED BY ONNX</div>
+          <h1>فکر کن. بپرس.<br/><em>مرزها را جابه‌جا کن.</em></h1>
+          <p>دستیار هوشمندت را روی دستگاه خودت اجرا کن. بدون کلید API و بدون ارسال متن گفتگو به سرور چت.</p>
+          <div class="hero-capabilities"><span>✳ WebGPU</span><span>⌁ CPU / WASM</span><span>◈ حافظه محلی</span></div>
+        </section>
+        <section class="runtime-panel">
+          <div class="runtime-heading"><div><span class="section-kicker">RUNTIME CONTROL</span><h2>موتور و مدل فعال</h2></div><span class="runtime-state"><i></i> <span id="runtimeState">در انتظار مدل</span></span></div>
+          <div class="runtime-grid">
+            <label class="control-field model-field"><span>مدل زبانی</span><select id="modelSelect">
+              <option value="onnx-community/Qwen3-0.6B-Instruct-ONNX">Qwen3 0.6B Instruct · فارسی / چندزبانه</option>
+              <option value="onnx-community/Qwen3-0.6B-ONNX">Qwen3 0.6B · چندزبانه</option>
+              <option value="onnx-community/SmolLM2-360M-ONNX">SmolLM2 360M · سبک / انگلیسی</option>
+            </select></label>
+            <label class="control-field engine-field"><span>حالت اجرا</span><select id="engineMode"><option value="auto">ترکیبی خودکار</option><option value="gpu">فقط اولویت GPU</option><option value="cpu">CPU / WASM</option></select></label>
+            <button id="loadModelBtn" class="load-model-btn"><span>↗</span> بارگذاری مدل</button>
+          </div>
+          <div class="runtime-meta"><span id="modelDescription">مدل سبک برای شروع گفتگو</span><span id="deviceStatus">در حال بررسی سخت‌افزار…</span></div>
+          <div class="load-progress hidden" id="progressWrap"><div class="progress-caption"><span id="progressText">آماده‌سازی مدل</span><b id="progressPercent">۰٪</b></div><div class="progress-rail"><i id="progressBar"></i></div></div>
+        </section>
+        <section class="chat-section">
+          <div class="chat-heading"><div><span class="section-kicker">YOUR CONVERSATION</span><h2 id="chatHeading">گفت‌وگوی تازه</h2></div><div class="chat-tools"><button id="renameChatBtn" class="tool-btn" title="تغییر نام">✎</button><button id="clearChatBtn" class="tool-btn" title="گفت‌وگوی تازه">＋</button></div></div>
+          <div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-empty"><span class="empty-star">✳</span><b>از کجا شروع کنیم؟</b><p>یک پرسش بنویس یا فایل PDF و تصویر اضافه کن.</p></div></div>
+          <div id="attachmentTray" class="attachment-tray hidden"></div>
+          <form id="chatForm" class="composer">
+            <textarea id="promptInput" rows="2" maxlength="5000" placeholder="پیامت را اینجا بنویس…" disabled></textarea>
+            <div class="composer-footer"><div class="composer-left"><label class="attach-btn" for="fileInput" title="افزودن PDF یا تصویر">＋<span>افزودن فایل</span></label><input id="fileInput" type="file" accept=".pdf,image/png,image/jpeg,image/webp,image/bmp" multiple hidden/><span id="chatHint">برای شروع، یک مدل بارگذاری کن</span></div><div class="composer-right"><label class="token-control">پاسخ<select id="tokenLimit"><option value="96">۹۶</option><option value="160" selected>۱۶۰</option><option value="256">۲۵۶</option></select></label><button id="sendBtn" class="send-btn" type="submit" disabled>ارسال <span>↑</span></button></div></div>
+          </form>
+          <div class="privacy-footnote"><span>⌑</span> متن گفتگو و حافظه در حافظه محلی مرورگر ذخیره می‌شوند. فایل‌ها پس از استخراج متن نگهداری نمی‌شوند.</div>
+        </section>
+        <footer class="app-footer"><span>WONNX CHAT <i>V3.0 · NEON GLASS</i></span><span>ONNX Runtime · Transformers.js · <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noreferrer">مستندات</a></span></footer>
+      </div>
+    </main>
+  </div>
+  <section class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card"><div class="modal-heading"><div><span class="section-kicker">ENGINE CONFIGURATION</span><h2 id="settingsTitle">تنظیمات موتور</h2></div><button class="icon-btn" data-close-modal>×</button></div>
+      <label class="modal-field"><span>روش اجرای پیش‌فرض</span><select id="settingsEngine"><option value="auto">ترکیبی خودکار: GPU سپس CPU</option><option value="gpu">اولویت WebGPU با بازگشت ایمن</option><option value="cpu">CPU / WASM</option></select></label>
+      <label class="modal-field"><span>حداکثر طول پاسخ</span><select id="settingsTokens"><option value="96">۹۶ توکن · سبک</option><option value="160">۱۶۰ توکن · متعادل</option><option value="256">۲۵۶ توکن · طولانی‌تر</option></select></label>
+      <div class="device-report"><div><span>WebGPU</span><b id="settingsGpuStatus">در حال بررسی</b></div><div><span>حافظه ذخیره گفتگو</span><b>مرورگر / LocalStorage</b></div><div><span>پردازش فایل</span><b>استخراج متن محلی</b></div></div>
+      <p class="modal-note">در حالت ترکیبی، اگر GPU یا تولید پاسخ با آن شکست بخورد، موتور CPU/WASM امتحان می‌شود. در حالت CPU، بارگذاری مستقیماً با WASM انجام می‌شود.</p>
+      <button id="saveSettingsBtn" class="modal-save">ذخیره تنظیمات</button>
+    </div>
+  </section>
+  <section class="modal-backdrop hidden" id="memoryModal" role="dialog" aria-modal="true" aria-labelledby="memoryTitle">
+    <div class="modal-card"><div class="modal-heading"><div><span class="section-kicker">LOCAL MEMORY</span><h2 id="memoryTitle">حافظه گفتگو</h2></div><button class="icon-btn" data-close-modal>×</button></div>
+      <p class="modal-note">نکته‌ها و ترجیحاتی بنویس که دستیار در گفتگوهای بعدی هم در نظر بگیرد. این متن فقط در مرورگر همین دستگاه ذخیره می‌شود.</p>
+      <textarea id="memoryInput" class="memory-input" rows="6" maxlength="5000" placeholder="مثلاً: پاسخ‌ها را فارسی و خلاصه بنویس…"></textarea>
+      <div class="memory-actions"><button id="clearMemoryBtn" class="tool-btn">پاک کردن حافظه</button><button id="saveMemoryBtn" class="modal-save">ذخیره حافظه</button></div>
+    </div>
+  </section>
+  <section class="log-drawer" id="logDrawer"><button id="logToggle" class="log-toggle">گزارش فنی <span>⌃</span></button><div id="logs" class="log-content" role="log" aria-live="polite"><p class="log-info">بررسی اولیه دستگاه انجام می‌شود…</p></div></section>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
