@@ -1,4 +1,4 @@
-name: 🌐 انتشار صفحات Aghil.Echresh و پنل مدیریت Mihomo
+name: 🌐 انتشار صفحات و پلتفرم چت WONNX
 
 on:
   push:
@@ -12,8 +12,7 @@ on:
       - "status.json"
       - "server-status.json"
       - "server-status.md"
-      - "public-share/1Configuration-public-redacted.yaml"
-      - "public-share/tcp-reachable-servers.txt"
+      - "public-share/**"
       - "Simple_URL_List.txt"
       - "Complex_URL_list.txt"
       - "Sublist/**"
@@ -51,7 +50,6 @@ jobs:
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             echo "GitHub Pages هنوز در تنظیمات مخزن فعال نشده است (HTTP $code)."
-            echo "کد صفحه و گزارش سرورها در مخزن ثبت هستند؛ پس از فعال‌سازی Pages، انتشار خودکار انجام می‌شود."
           fi
 
   deploy:
@@ -64,29 +62,16 @@ jobs:
     steps:
       - name: دریافت مخزن
         uses: actions/checkout@v4
-      - name: دریافت سورس موتور WONNX
-        uses: actions/checkout@v4
+      - name: نصب Node.js
+        uses: actions/setup-node@v4
         with:
-          repository: webonnx/wonnx
-          ref: master
-          path: wonnx-source
-      - name: نصب Rust و هدف WebAssembly
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-      - name: ساخت موتور WONNX برای مرورگر
-        run: |
-          cargo install wasm-pack --locked
-          cd wonnx-source
-          RUSTFLAGS=--cfg=web_sys_unstable_apis wasm-pack build --target web -d "$GITHUB_WORKSPACE/wonnx-platform/src/public/wonnx" --out-name wonnx --scope webonnx ./wonnx-wasm
-      - name: ساخت و آزمون پلتفرم WONNX
+          node-version: 20
+      - name: ساخت و آزمون پلتفرم چت
         run: |
           cd wonnx-platform
           npm install --no-audit --no-fund
           npm run build
           npm test
-          cd "$GITHUB_WORKSPACE"
-          rm -rf "$GITHUB_WORKSPACE/wonnx-source" "$GITHUB_WORKSPACE/wonnx-platform/src/public/wonnx"
       - name: آماده‌سازی Pages
         uses: actions/configure-pages@v5
       - name: بسته‌بندی سایت
