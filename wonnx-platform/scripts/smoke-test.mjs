@@ -14,7 +14,7 @@ for (const path of ["manifest.webmanifest", "sw.js", "icons/wonnx.svg"]) {
   if (!existsSync(resolve(root, path))) throw new Error("Required PWA asset is missing: " + path);
 }
 const source = readFileSync(resolve("src/main.js"), "utf8");
-if (!source.includes("Qwen3-0.6B-Instruct-ONNX") || !source.includes('device: "webgpu"') || !source.includes('device: "wasm"')) {
+if (!html.includes("Qwen3-0.6B-Instruct-ONNX") || !source.includes('device: "webgpu"') || !source.includes('device: "wasm"')) {
   throw new Error("Hybrid ONNX chat runtime configuration is missing");
 }
 console.log("WONNX Chat build and hybrid-runtime smoke test passed.");
