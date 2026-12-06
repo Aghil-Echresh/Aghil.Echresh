@@ -14,9 +14,12 @@ const KEYS = {
 };
 const PRESETS = [
   { id: "onnx-community/Qwen3-0.6B-Instruct-ONNX", name: "Qwen3 0.6B Instruct", note: "چندزبانه · پیشنهاد اصلی برای فارسی" },
-  { id: "onnx-community/Qwen2.5-0.5B-Instruct", name: "Qwen2.5 0.5B Instruct", note: "کم‌حجم · چندزبانه · مناسب فارسی" },
-  { id: "onnx-community/SmolLM2-360M-Instruct-ONNX", name: "SmolLM2 360M Instruct", note: "سبک · پیروی از دستور · عمدتاً انگلیسی" },
-  { id: "onnx-community/SmolLM2-135M-Instruct-ONNX-MHA", name: "SmolLM2 135M Instruct", note: "فوق‌سبک · مناسب آزمون روی CPU · عمدتاً انگلیسی" },
+  { id: "onnx-community/Qwen2.5-0.5B-Instruct-ONNX-MHA", name: "Qwen2.5 0.5B Instruct", note: "کم‌حجم · چندزبانه · مناسب فارسی" },
+  { id: "onnx-community/Qwen2-0.5B-Instruct-ONNX", name: "Qwen2 0.5B Instruct", note: "چندزبانه · چت · مدل قدیمی‌تر" },
+  { id: "onnx-community/SmolLM2-360M-Instruct-ONNX", name: "SmolLM2 360M Instruct", note: "سبک و دستورپذیر · عمدتاً انگلیسی" },
+  { id: "onnx-community/SmolLM2-135M-Instruct-ONNX", name: "SmolLM2 135M Instruct", note: "فوق‌سبک · عمدتاً انگلیسی" },
+  { id: "onnx-community/Supra-50M-Instruct-ONNX", name: "Supra 50M Instruct", note: "بسیار کوچک · آزمایشی · انگلیسی" },
+  { id: "onnx-community/Qwen2.5-Coder-0.5B-ONNX", name: "Qwen2.5 Coder 0.5B", note: "کم‌حجم · تخصصی کدنویسی" },
   { id: "onnx-community/Qwen3-0.6B-ONNX", name: "Qwen3 0.6B", note: "چندزبانه · نسخه پایه" },
   { id: "onnx-community/SmolLM2-360M-ONNX", name: "SmolLM2 360M", note: "سبک · نسخه پایه · عمدتاً انگلیسی" }
 ];
