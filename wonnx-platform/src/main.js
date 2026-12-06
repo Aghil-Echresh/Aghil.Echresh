@@ -283,10 +283,28 @@ function renderModels() {
   }
   if (state.models.some((model) => model.id === current)) select.value = current;
   updateModelDescription();
+  $("removeModelBtn").disabled = !state.models.find((model) => model.id === select.value)?.custom;
 }
 function updateModelDescription() {
   const model = state.models.find((item) => item.id === $("modelSelect").value);
   $("modelDescription").textContent = model?.note || "مدل ONNX انتخاب‌شده";
+}
+function removeSelectedModel() {
+  const id = $("modelSelect").value;
+  const selected = state.models.find((model) => model.id === id);
+  if (!selected?.custom) return;
+  state.models = state.models.filter((model) => model.id !== id);
+  persist(KEYS.models, state.models.filter((model) => model.custom));
+  if (state.pipelineModel === id) {
+    state.pipeline = null;
+    state.pipelineModel = "";
+    state.engine = "";
+    $("promptInput").disabled = true;
+    setStatus("مدل حذف شد", false);
+    syncComposer();
+  }
+  renderModels();
+  log("مدل سفارشی از فهرست حذف شد: " + id, "success");
 }
 function addCustomModel() {
   const id = $("customModelId").value.trim();
@@ -326,7 +344,9 @@ function pickDtype(dtypes, device) {
 async function loadSelectedModel() {
   const modelId = $("modelSelect").value;
   if (!modelId || state.busy) return;
-  if (state.pipeline && state.pipelineModel === modelId && state.engine === ($("engineMode").value === "cpu" ? "wasm" : state.engine)) {
+  const selectedMode = $("engineMode").value;
+  const engineAlreadyMatches = selectedMode === "cpu" ? state.engine === "wasm" : selectedMode === "gpu" ? state.engine === "webgpu" : !!state.engine;
+  if (state.pipeline && state.pipelineModel === modelId && engineAlreadyMatches) {
     log("این مدل از قبل آماده است.", "info");
     return;
   }
@@ -606,6 +626,7 @@ $("historyList").addEventListener("click", (event) => {
   if (row) loadSession(row.dataset.sessionId);
 });
 $("addModelBtn").addEventListener("click", addCustomModel);
+$("removeModelBtn").addEventListener("click", removeSelectedModel);
 $("customModelId").addEventListener("keydown", (event) => { if (event.key === "Enter") addCustomModel(); });
 $("modelSelect").addEventListener("change", updateModelDescription);
 $("loadModelBtn").addEventListener("click", loadSelectedModel);
