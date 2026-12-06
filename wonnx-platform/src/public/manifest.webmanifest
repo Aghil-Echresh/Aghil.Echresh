@@ -1,14 +1,14 @@
 {
-  "name": "WONNX AI Model Studio",
-  "short_name": "WONNX",
+  "name": "WONNX Chat - دستیار هوش مصنوعی محلی",
+  "short_name": "WONNX Chat",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "description": "اجرای محلی مدل‌های ONNX با WebGPU و WebAssembly",
+  "theme_color": "#0b1220",
+  "description": "گفت‌وگوی محلی با مدل‌های ONNX و موتور ترکیبی GPU و CPU",
   "icons": [
     {
       "src": "./icons/wonnx.svg",
