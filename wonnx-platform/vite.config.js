@@ -5,8 +5,8 @@ export default defineConfig({
   base: "./",
   publicDir: "public",
   build: {
-    outDir: "..",
-    emptyOutDir: false,
+    outDir: "../dist",
+    emptyOutDir: true,
     sourcemap: false,
     target: "es2020"
   }
