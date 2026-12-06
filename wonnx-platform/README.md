@@ -20,9 +20,14 @@
 
 | مدل | توضیح |
 | --- | --- |
-| `onnx-community/Qwen3-0.6B-Instruct-ONNX` | انتخاب پیش‌فرض، چندزبانه و مناسب‌تر برای چت |
+| `onnx-community/Qwen3-0.6B-Instruct-ONNX` | انتخاب پیش‌فرض، چندزبانه و مناسب‌تر برای فارسی |
+| `onnx-community/Qwen2.5-0.5B-Instruct` | گزینه کم‌حجم چندزبانه و مناسب‌تر برای فارسی |
+| `onnx-community/SmolLM2-360M-Instruct-ONNX` | سبک و دستورپذیر؛ عمدتاً انگلیسی |
+| `onnx-community/SmolLM2-135M-Instruct-ONNX-MHA` | فوق‌سبک برای آزمون روی CPU؛ عمدتاً انگلیسی |
 | `onnx-community/Qwen3-0.6B-ONNX` | نسخه پایه Qwen3 |
-| `onnx-community/SmolLM2-360M-ONNX` | سبک‌تر و عمدتاً انگلیسی |
+| `onnx-community/SmolLM2-360M-ONNX` | نسخه پایه سبک SmolLM2؛ عمدتاً انگلیسی |
+
+**پیشنهاد انتخاب:** برای مکالمه فارسی از Qwen3 Instruct یا Qwen2.5 0.5B Instruct شروع کن. برای کمترین فشار روی حافظه، SmolLM2 135M را امتحان کن؛ اما کیفیت فارسی آن محدود است. حجم دانلود واقعی به dtype/وزن ONNX انتخاب‌شده و کش مرورگر بستگی دارد.
 
 شناسه سفارشی نیز قابل افزودن است. پیش از اجرا، پلتفرم با `ModelRegistry.get_available_dtypes()` وجود فایل‌های ONNX را بررسی می‌کند. این آزمون، وجود وزن‌ها را می‌سنجد و تضمین سازگاری همه اپراتورها یا عملکرد مناسب روی هر دستگاه نیست.
 
