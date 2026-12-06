@@ -1,8 +1,9 @@
 import "./style.css";
 
 const $ = (id) => document.getElementById(id);
-const state = { session: null, runtime: null, modelName: "", modelBytes: 0, busy: false, installPrompt: null };
-const DEMO_URL = "https://raw.githubusercontent.com/webonnx/wonnx/master/data/models/single_relu.onnx";
+const state = { pipeline: null, pipelineModel: "", engine: "", busy: false, messages: [], installPrompt: null, checkedModel: "", generationId: 0 };
+const SYSTEM_PROMPT = "تو یک دستیار هوش مصنوعی دقیق و مفید هستی. به زبان فارسی روان پاسخ بده، مگر اینکه کاربر زبان دیگری بخواهد. اگر چیزی را نمی‌دانی صادقانه بگو. پاسخ‌ها را روشن و کاربردی نگه دار.";
+const MAX_HISTORY = 8;
 
 function log(message, type = "info") {
   const row = document.createElement("p");
@@ -14,149 +15,233 @@ function setStatus(id, dotId, text, good = false, neutral = false) {
   $(id).textContent = text;
   $(dotId).className = "status-dot" + (neutral ? " muted" : good ? " good" : " bad");
 }
-function setBusy(value) {
-  state.busy = value;
-  $("runBtn").disabled = value || !state.session;
-  $("demoBtn").disabled = value;
-  $("modelFile").disabled = value;
-  $("runBtn").innerHTML = value ? "<span>در حال اجرا…</span><span>◌</span>" : "<span>اجرای استنتاج</span><span>↗</span>";
-}
-function bytesLabel(n) {
-  if (n < 1024) return n + " B";
-  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
-  return (n / 1024 / 1024).toFixed(2) + " MB";
-}
-function releaseSession() {
-  if (state.session) {
-    try { state.session.free(); } catch {}
-    state.session = null;
+function setProgress(text, value = null) {
+  $("progressWrap").classList.remove("hidden");
+  $("progressText").textContent = text;
+  if (Number.isFinite(value)) {
+    const n = Math.max(0, Math.min(100, value));
+    $("progressBar").style.width = n + "%";
+    $("progressPercent").textContent = Math.round(n).toLocaleString("fa-IR") + "٪";
   }
 }
-async function ensureEngine() {
-  if (state.runtime) return;
-  const moduleUrl = new URL("../wonnx/wonnx.js", import.meta.url);
-  state.runtime = await import(/* @vite-ignore */ moduleUrl.href);
-  await state.runtime.default();
+function setBusy(value) {
+  state.busy = value;
+  $("checkModelBtn").disabled = value;
+  $("loadModelBtn").disabled = value;
+  $("sendBtn").disabled = value || !state.pipeline || !$("promptInput").value.trim();
+  $("promptInput").disabled = value || !state.pipeline;
+  $("modelSelect").disabled = value;
+  $("loadModelBtn").textContent = value ? "در حال آماده‌سازی…" : "بارگذاری مدل";
 }
-async function loadModel(bytes, name) {
-  if (!bytes?.byteLength) throw new Error("فایل مدل خالی است یا قابل خواندن نیست.");
-  if (bytes.byteLength > 100 * 1024 * 1024) throw new Error("حجم مدل بیش از ۱۰۰ مگابایت است؛ برای جلوگیری از فشار حافظه، فایل کوچک‌تری انتخاب کن.");
+function appendMessage(role, content) {
+  const empty = $("chatMessages").querySelector(".welcome-message");
+  if (empty) empty.remove();
+  const article = document.createElement("article");
+  article.className = "message " + (role === "user" ? "user-message" : "assistant-message");
+  const label = document.createElement("div");
+  label.className = "message-label";
+  label.textContent = role === "user" ? "شما" : "دستیار محلی";
+  const body = document.createElement("div");
+  body.className = "message-body";
+  body.textContent = content;
+  article.append(label, body);
+  $("chatMessages").append(article);
+  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+  return body;
+}
+function showWelcome() {
+  $("chatMessages").replaceChildren();
+  const box = document.createElement("div");
+  box.className = "welcome-message";
+  const icon = document.createElement("span");
+  icon.className = "welcome-icon";
+  icon.textContent = "✳";
+  const title = document.createElement("b");
+  title.textContent = "گفت‌وگوی تازه";
+  const p = document.createElement("p");
+  p.textContent = "مدل روی دستگاه شما اجرا می‌شود. برای شروع، پیام بفرست.";
+  box.append(icon, title, p);
+  $("chatMessages").append(box);
+}
+function syncComposer() {
+  $("sendBtn").disabled = state.busy || !state.pipeline || !$("promptInput").value.trim();
+  $("promptInput").disabled = state.busy || !state.pipeline;
+  $("chatHint").textContent = state.pipeline ? "پردازش محلی فعال · " + (state.engine === "webgpu" ? "GPU" : "CPU/WASM") : "ابتدا مدل را بارگذاری کن";
+}
+function formatError(error) {
+  return error && (error.message || error.toString()) || "خطای ناشناخته";
+}
+async function getTransformers() {
+  return await import("@huggingface/transformers");
+}
+async function checkCompatibility(modelId) {
   setBusy(true);
+  setProgress("در حال بررسی فایل‌های ONNX مدل…", 10);
   try {
-    await ensureEngine();
-    releaseSession();
-    const session = await state.runtime.Session.fromBytes(new Uint8Array(bytes));
-    state.session = session;
-    state.modelName = name;
-    state.modelBytes = bytes.byteLength;
-    $("activeModel").textContent = name;
-    $("modelStatus").textContent = name;
-    $("modelSize").textContent = bytesLabel(bytes.byteLength);
-    setStatus("engineStatus", "engineDot", "آماده", true);
-    setStatus("modelStatus", "modelDot", "بارگذاری شد", true);
-    $("runBtn").disabled = false;
-    log("مدل با موفقیت در موتور WONNX بارگذاری شد: " + name, "success");
+    const { ModelRegistry } = await getTransformers();
+    const dtypes = await ModelRegistry.get_available_dtypes(modelId);
+    if (!Array.isArray(dtypes) || dtypes.length === 0) throw new Error("برای این شناسه، وزن ONNX قابل استفاده پیدا نشد.");
+    state.checkedModel = modelId;
+    setProgress("مدل دارای وزن ONNX است · دقت‌های موجود: " + dtypes.join("، "), 100);
+    log("سازگاری اولیه تأیید شد: " + modelId + " · " + dtypes.join(", "), "success");
+    setStatus("modelStatus", "modelDot", "ONNX تأیید شد", true);
+    return dtypes;
   } catch (error) {
-    releaseSession();
-    setStatus("engineStatus", "engineDot", "خطا در آماده‌سازی", false);
+    setProgress("بررسی سازگاری ناموفق بود.", 0);
+    log("بررسی مدل: " + formatError(error), "error");
+    setStatus("modelStatus", "modelDot", "نیازمند بررسی", false);
     throw error;
   } finally {
     setBusy(false);
+    syncComposer();
   }
 }
-function parseValues(raw) {
-  const tokens = raw.trim().split(/[\s,،;]+/).filter(Boolean);
-  if (!tokens.length) throw new Error("حداقل یک مقدار عددی وارد کن.");
-  const values = tokens.map((v) => Number(v));
-  if (values.some((v) => !Number.isFinite(v))) throw new Error("ورودی شامل مقدار غیرعددی یا نامعتبر است.");
-  return new Float32Array(values);
-}
-async function runInference() {
-  if (!state.session || state.busy) return;
+async function loadSelectedModel() {
+  const modelId = $("modelSelect").value;
+  if (state.pipeline && state.pipelineModel === modelId) {
+    log("این مدل از قبل بارگذاری شده است.", "info");
+    return;
+  }
   setBusy(true);
-  let input;
+  setProgress("در حال آماده‌سازی کتابخانه و بررسی مدل…", 3);
+  setStatus("engineStatus", "engineDot", "در حال آماده‌سازی", false, true);
   try {
-    const name = $("inputName").value.trim();
-    if (!name) throw new Error("نام ورودی مدل را وارد کن.");
-    const values = parseValues($("inputValues").value);
-    input = new state.runtime.Input();
-    input.insert(name, values);
-    const start = performance.now();
-    const result = await state.session.run(input);
-    const elapsed = performance.now() - start;
-    const entries = result instanceof Map ? [...result.entries()] : Object.entries(result ?? {});
-    const printable = Object.fromEntries(entries.map(([key, value]) => [key, Array.from(value ?? [])]));
-    $("resultOutput").textContent = JSON.stringify(printable, null, 2);
-    $("resultOutput").classList.remove("hidden");
-    $("resultEmpty").classList.add("hidden");
-    $("runTime").textContent = elapsed.toFixed(2) + " ms";
-    $("outputCount").textContent = String(entries.length);
-    $("copyBtn").disabled = false;
-    log("استنتاج موفق بود؛ " + entries.length + " خروجی در " + elapsed.toFixed(2) + " میلی‌ثانیه.", "success");
+    const { pipeline, env, ModelRegistry } = await getTransformers();
+    env.allowRemoteModels = true;
+    env.useBrowserCache = true;
+    const dtypes = await ModelRegistry.get_available_dtypes(modelId);
+    if (!Array.isArray(dtypes) || dtypes.length === 0) throw new Error("این مدل وزن ONNX ندارد یا در دسترس نیست.");
+    setProgress("فایل‌های مدل شناسایی شدند؛ آماده‌سازی موتور…", 8);
+    const progress = (item) => {
+      if (!item || !item.status) return;
+      if (item.status === "progress") {
+        const pct = Number.isFinite(item.progress) ? item.progress : null;
+        setProgress("دریافت " + (item.file || "فایل مدل") + (pct === null ? "…" : " · " + Math.round(pct) + "٪"), pct === null ? 12 : Math.max(8, pct));
+      } else if (item.status === "done") setProgress("فایل دریافت شد: " + (item.file || "مدل"), 85);
+      else if (item.status === "ready") setProgress("موتور در حال نهایی‌سازی…", 94);
+    };
+    let generator;
+    let engine = "wasm";
+    if (navigator.gpu) {
+      try {
+        log("تلاش برای اجرای مدل با WebGPU و وزن q4f16…", "info");
+        generator = await pipeline("text-generation", modelId, {
+          device: "webgpu",
+          dtype: dtypes.includes("q4f16") ? "q4f16" : "q4",
+          progress_callback: progress
+        });
+        engine = "webgpu";
+      } catch (gpuError) {
+        log("WebGPU روی این دستگاه/مدل آماده نشد؛ انتقال به CPU/WASM: " + formatError(gpuError), "warn");
+      }
+    } else log("WebGPU در دسترس نیست؛ موتور CPU/WASM انتخاب شد.", "warn");
+    if (!generator) {
+      setProgress("در حال آماده‌سازی موتور CPU/WASM…", 14);
+      generator = await pipeline("text-generation", modelId, {
+        device: "wasm",
+        dtype: dtypes.includes("q4") ? "q4" : "q8",
+        progress_callback: progress
+      });
+      engine = "wasm";
+    }
+    state.pipeline = generator;
+    state.pipelineModel = modelId;
+    state.engine = engine;
+    state.messages = [];
+    $("activeModel").textContent = modelId;
+    setProgress("مدل آمادهٔ گفت‌وگو است.", 100);
+    setStatus("engineStatus", "engineDot", engine === "webgpu" ? "WebGPU · GPU" : "WASM · CPU", true);
+    setStatus("modelStatus", "modelDot", "بارگذاری شد", true);
+    syncComposer();
+    log("مدل آماده شد. موتور فعال: " + engine + " · " + modelId, "success");
+    $("promptInput").focus();
   } catch (error) {
-    log(error?.toString?.() || String(error), "error");
+    state.pipeline = null;
+    state.pipelineModel = "";
+    state.engine = "";
+    setStatus("engineStatus", "engineDot", "بارگذاری ناموفق", false);
+    setStatus("modelStatus", "modelDot", "مدل آماده نیست", false);
+    setProgress("بارگذاری مدل ناموفق بود: " + formatError(error), 0);
+    log("بارگذاری مدل ناموفق بود: " + formatError(error), "error");
   } finally {
-    try { input?.free(); } catch {}
     setBusy(false);
+    syncComposer();
   }
 }
-async function checkDevice() {
-  const supported = !!navigator.gpu;
-  setStatus("gpuStatus", "gpuDot", supported ? "WebGPU در دسترس است" : "WebGPU در دسترس نیست", supported);
-  if (supported) {
-    log("مرورگر API مربوط به WebGPU را ارائه می‌کند.", "success");
-  } else {
-    log("WebGPU در این مرورگر یا دستگاه فعال نیست. اجرای WONNX ممکن است با شکست مواجه شود.", "warn");
-  }
-  if (!window.isSecureContext) log("برای WebGPU به HTTPS یا localhost نیاز است.", "warn");
-  if ("serviceWorker" in navigator && window.isSecureContext) {
-    try { await navigator.serviceWorker.register("./sw.js"); } catch (e) { log("ثبت حالت آفلاین انجام نشد: " + e.message, "warn"); }
-  }
-}
-$("modelFile").addEventListener("change", async (event) => {
-  const file = event.target.files?.[0];
-  if (!file) return;
-  $("fileMeta").textContent = file.name + " · " + bytesLabel(file.size);
-  try { await loadModel(await file.arrayBuffer(), file.name); }
-  catch (error) { log("بارگذاری مدل ناموفق بود: " + (error?.toString?.() || error), "error"); }
-});
-$("demoBtn").addEventListener("click", async () => {
+async function sendMessage(event) {
+  event.preventDefault();
+  const prompt = $("promptInput").value.trim();
+  if (!prompt || !state.pipeline || state.busy) return;
+  $("promptInput").value = "";
+  syncComposer();
+  state.messages.push({ role: "user", content: prompt });
+  appendMessage("user", prompt);
+  const responseBody = appendMessage("assistant", "در حال تولید پاسخ…");
+  responseBody.classList.add("typing");
+  const generationId = ++state.generationId;
+  setBusy(true);
   try {
-    log("دریافت مدل آزمایشی ReLU از مخزن اصلی…");
-    const response = await fetch(DEMO_URL);
-    if (!response.ok) throw new Error("دریافت مدل آزمایشی ناموفق بود (HTTP " + response.status + ").");
-    await loadModel(await response.arrayBuffer(), "single_relu.onnx · نمونه رسمی");
-    $("inputName").value = "x";
-    $("inputValues").value = "13, -37";
-    await runInference();
+    const messages = [{ role: "system", content: SYSTEM_PROMPT }, ...state.messages.slice(-MAX_HISTORY)];
+    const output = await state.pipeline(messages, {
+      max_new_tokens: Number($("tokenLimit").value) || 160,
+      do_sample: true,
+      temperature: 0.7,
+      top_p: 0.9,
+      repetition_penalty: 1.08
+    });
+    if (generationId !== state.generationId) return;
+    const generated = output && output[0] && output[0].generated_text;
+    let answer = "";
+    if (Array.isArray(generated)) {
+      const last = generated[generated.length - 1];
+      answer = typeof last === "string" ? last : last && last.content || "";
+    } else if (typeof generated === "string") answer = generated;
+    answer = String(answer).replace(/<\|im_start\|>assistant/g, "").replace(/<\|im_end\|>/g, "").trim();
+    if (!answer) answer = "مدل پاسخی تولید نکرد. پیام را کوتاه‌تر کن یا مدل دیگری را امتحان کن.";
+    responseBody.classList.remove("typing");
+    responseBody.textContent = answer;
+    state.messages.push({ role: "assistant", content: answer });
+    log("پاسخ تولید شد · " + answer.length.toLocaleString("fa-IR") + " نویسه", "success");
   } catch (error) {
-    log("اجرای نمونه ناموفق بود: " + (error?.toString?.() || error), "error");
+    responseBody.classList.remove("typing");
+    responseBody.textContent = "تولید پاسخ با خطا روبه‌رو شد: " + formatError(error);
+    log("خطای تولید پاسخ: " + formatError(error), "error");
+  } finally {
+    setBusy(false);
+    syncComposer();
+    $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
   }
-});
-$("runBtn").addEventListener("click", runInference);
-$("copyBtn").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText($("resultOutput").textContent); log("خروجی کپی شد.", "success"); }
-  catch { log("دسترسی کپی در این مرورگر ممکن نیست.", "warn"); }
-});
-$("clearLog").addEventListener("click", () => { $("logs").replaceChildren(); });
-$("dropzone").addEventListener("dragover", (e) => { e.preventDefault(); $("dropzone").classList.add("dragover"); });
-$("dropzone").addEventListener("dragleave", () => $("dropzone").classList.remove("dragover"));
-$("dropzone").addEventListener("drop", async (e) => {
-  e.preventDefault(); $("dropzone").classList.remove("dragover");
-  const file = e.dataTransfer.files?.[0];
-  if (!file) return;
-  if (!file.name.toLowerCase().endsWith(".onnx")) return log("فقط فایل با پسوند ONNX پذیرفته می‌شود.", "error");
-  $("fileMeta").textContent = file.name + " · " + bytesLabel(file.size);
-  try { await loadModel(await file.arrayBuffer(), file.name); }
-  catch (error) { log("بارگذاری مدل ناموفق بود: " + (error?.toString?.() || error), "error"); }
+}
+function checkDevice() {
+  const supported = !!navigator.gpu;
+  setStatus("gpuStatus", "gpuDot", supported ? "WebGPU در دسترس" : "فقط CPU/WASM", supported, !supported);
+  log(supported ? "مرورگر WebGPU را شناسایی کرد؛ در صورت شکست راه‌اندازی، CPU/WASM فعال می‌شود." : "WebGPU در دسترس نیست؛ اجرای مدل با CPU/WASM انجام می‌شود.", supported ? "success" : "warn");
+  if (!window.isSecureContext) log("برای دسترسی به WebGPU باید سایت روی HTTPS یا localhost اجرا شود.", "warn");
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register("./sw.js").catch((error) => log("ثبت حالت PWA انجام نشد: " + formatError(error), "warn"));
+  }
+}
+$("checkModelBtn").addEventListener("click", async () => { try { await checkCompatibility($("modelSelect").value); } catch {} });
+$("loadModelBtn").addEventListener("click", loadSelectedModel);
+$("chatForm").addEventListener("submit", sendMessage);
+$("promptInput").addEventListener("input", syncComposer);
+$("clearChatBtn").addEventListener("click", () => { state.messages = []; showWelcome(); log("گفت‌وگوی جاری پاک شد.", "info"); });
+$("clearLog").addEventListener("click", () => $("logs").replaceChildren());
+$("modelSelect").addEventListener("change", () => {
+  state.checkedModel = "";
+  setStatus("modelStatus", "modelDot", "آماده بررسی", false, true);
 });
 window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault(); state.installPrompt = event; $("installBtn").classList.remove("hidden");
+  event.preventDefault();
+  state.installPrompt = event;
+  $("installBtn").classList.remove("hidden");
 });
 $("installBtn").addEventListener("click", async () => {
   if (!state.installPrompt) return;
-  state.installPrompt.prompt(); await state.installPrompt.userChoice;
-  state.installPrompt = null; $("installBtn").classList.add("hidden");
+  state.installPrompt.prompt();
+  await state.installPrompt.userChoice;
+  state.installPrompt = null;
+  $("installBtn").classList.add("hidden");
 });
-window.addEventListener("beforeunload", releaseSession);
 checkDevice();
+syncComposer();
