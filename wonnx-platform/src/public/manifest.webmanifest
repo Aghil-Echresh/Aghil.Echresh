@@ -6,7 +6,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
+  "background_color": "#090d1c",
   "theme_color": "#0b1220",
   "description": "گفت‌وگوی محلی با مدل‌های ONNX و موتور ترکیبی GPU و CPU",
   "icons": [
