@@ -278,3 +278,15 @@ Traceback (most recent call last):
     with open(self.aggregate_path, "w", encoding="utf-8") as f:
               ^^^^^^^^^^^^^^^^^^^
 AttributeError: 'ConfigProcessor' object has no attribute 'aggregate_path'
+2026-12-11 18:19:14,731 - CRITICAL - ❌ خطا: 'ConfigProcessor' object has no attribute 'aggregate_path'
+Traceback (most recent call last):
+  File "/home/runner/work/Aghil.Echresh/Aghil.Echresh/update_sublist.py", line 194, in <module>
+    processor.generate_configs()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/Aghil.Echresh/Aghil.Echresh/update_sublist.py", line 187, in generate_configs
+    self._generate_aggregate(merged_items, original_template)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Aghil.Echresh/Aghil.Echresh/update_sublist.py", line 95, in _generate_aggregate
+    with open(self.aggregate_path, "w", encoding="utf-8") as f:
+              ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ConfigProcessor' object has no attribute 'aggregate_path'
