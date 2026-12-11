@@ -301,7 +301,8 @@ async function checkAllCI(){
  info.textContent="در حال دریافت آخرین اجرای واقعی GitHub Actions برای مخازن عمومی؛ برخی مخازن ممکن است workflow نداشته باشند.";
  let cursor=0;
  let rateLimited=false;
- const workers=Array.from({length:3},async()=>{
+ // GitHub recommends serial REST requests to reduce secondary-rate-limit risk.
+ const workers=Array.from({length:1},async()=>{
   while(cursor<repositories.length){
    const position=cursor++;
    const repository= repositories[position];
