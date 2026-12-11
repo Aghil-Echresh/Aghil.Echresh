@@ -36,6 +36,18 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
 @media(max-width:640px){.shell{width:min(100% - 22px,1240px);padding-top:14px}.hero{grid-template-columns:1fr;padding:36px 0 24px;gap:0}.core-wrap{height:165px;grid-row:1}.orbit{width:145px;height:145px}.orbit.inner{width:112px;height:112px}.core{width:80px;height:80px;border-radius:25px;font-size:25px}.hero h1{font-size:34px}.hero p{font-size:12px}.metrics{grid-template-columns:repeat(2,1fr)}.metric{padding:13px}.metric strong{font-size:24px}.quick{grid-template-columns:repeat(2,1fr)}.repo-grid{grid-template-columns:1fr}.statusboard{grid-template-columns:1fr}.filters{width:100%}.resultsline{font-size:10px;align-items:flex-start;flex-direction:column}.repo-tools{width:100%;justify-content:flex-start}.repo-tools .btn{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 .install-hint{display:block;flex-basis:100%;font-size:10px;color:var(--muted);padding:3px 4px;line-height:1.8}.btn[hidden]{display:none!important}
+
+/* Operations and device diagnostics upgrade */
+.ops-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:12px 0 24px}
+.ops-card{background:linear-gradient(145deg,#12243aee,#0c1929ee);border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0}
+.ops-card h3{margin:0 0 8px;font-size:14px}.ops-card p{color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 12px}
+.ops-value{font-size:20px;font-weight:900;color:var(--cyan);display:block;margin:7px 0}
+.ops-actions{display:flex;gap:8px;flex-wrap:wrap}.ops-actions .btn{font-size:11px;padding:9px 12px}
+.health-list{display:grid;gap:8px}.health-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #263b5755;font-size:12px}.health-row:last-child{border:0}
+.health-state{font-size:10px;border-radius:20px;padding:4px 9px;background:#ffffff0b;color:var(--amber);white-space:nowrap}.health-state.good{color:var(--mint);background:#6ce7b714}.health-state.bad{color:var(--rose);background:#ff8da714}
+.ops-note{font-size:11px!important;color:var(--muted)!important;margin-top:10px!important}
+@media(max-width:850px){.ops-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ops-grid{grid-template-columns:1fr}.ops-card{padding:15px}}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/app-192.png">
@@ -109,6 +121,64 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}.ambient{position
 <section class="statusboard">
  <article class="statusbox"><h3>معنای برچسب‌های بررسی</h3><p><b style="color:var(--mint)">سابقهٔ بررسی موفق</b>: در آخرین بازبینی ثبت‌شده نتیجه موفق بوده است، نه الزاماً همین لحظه. <b style="color:var(--rose)">نیازمند پیگیری</b>: بررسی قبلی خطا داشته است. <b style="color:var(--amber)">بازبینی امنیتی</b>: کد عمداً اجرا نشده است. <b>بدون CI</b>: سابقهٔ اجرای خودکار در snapshot موجود نیست.</p></article>
  <article class="statusbox"><h3>دامنه و تازگی داده‌ها</h3><p>فهرست و تعداد مخازن عمومی به‌صورت زنده از GitHub دریافت می‌شود و در دستگاه برای حالت آفلاین ذخیره می‌گردد. برچسب‌های کیفیت، snapshot بررسی قبلی هستند؛ برای وضعیت زنده و گزارش آخرین اجرا، پیوند GitHub Actions هر مخزن را باز کن. «بدون CI» تضمین سلامت کد نیست.</p></article>
+</section>
+
+<div class="section-head"><h2>عملیات، کیفیت خدمات و تجهیزات</h2><span>OPERATIONS & DEVICE HEALTH</span></div>
+<section class="ops-grid" aria-label="ابزارهای عملیاتی و پایش دستگاه">
+ <article class="ops-card">
+  <h3>پایش سلامت پنل</h3>
+  <p>بررسی قابلیت‌های مرورگر، اتصال، فضای ذخیره‌سازی و سرویس آفلاین همین دستگاه.</p>
+  <div class="health-list" id="deviceHealth" aria-live="polite">
+   <div class="health-row"><span>وضعیت بررسی</span><span class="health-state">در انتظار اجرا</span></div>
+  </div>
+  <div class="ops-actions"><button class="btn primary" id="runDiagnostics" type="button">اجرای عیب‌یابی</button></div>
+  <p class="ops-note" id="diagnosticSummary">نتیجه پس از اجرای بررسی در همین دستگاه نمایش داده می‌شود.</p>
+ </article>
+ <article class="ops-card">
+  <h3>پشتیبان‌گیری و بازیابی</h3>
+  <p>خروجی تنظیمات محلی و وضعیت نصب را به‌صورت فایل JSON ذخیره کن. اطلاعات حساب و گذرواژه در خروجی قرار نمی‌گیرد.</p>
+  <span class="ops-value">Local backup</span>
+  <div class="ops-actions"><button class="btn primary" id="exportBackup" type="button">تهیهٔ نسخهٔ پشتیبان</button></div>
+  <p class="ops-note" id="backupState">فایل پشتیبان فقط داده‌های غیرحساس محلی را شامل می‌شود.</p>
+ </article>
+ <article class="ops-card">
+  <h3>ابزار و تجهیزات متصل</h3>
+  <p>میان‌بر مدیریت پروژه‌های زیرساختی و سرویس‌های اصلی. اتصال واقعی هر سرویس باید جداگانه بررسی شود.</p>
+  <div class="health-list">
+   <div class="health-row"><span>GitHub و مخازن</span><a href="https://github.com/Aghil-Echresh?tab=repositories" target="_blank" rel="noreferrer">مدیریت ↗</a></div>
+   <div class="health-row"><span>Cloudflare Workers</span><a href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">داشبورد ↗</a></div>
+   <div class="health-row"><span>Render و سرویس‌ها</span><a href="https://dashboard.render.com/" target="_blank" rel="noreferrer">داشبورد ↗</a></div>
+   <div class="health-row"><span>Supabase و پایگاه داده</span><a href="https://supabase.com/dashboard" target="_blank" rel="noreferrer">داشبورد ↗</a></div>
+  </div>
+  <p class="ops-note">این میان‌برها وضعیت اتصال یا سلامت حساب‌های خارجی را تأیید نمی‌کنند.</p>
+ </article>
+ <article class="ops-card">
+  <h3>مرکز کیفیت پروژه‌ها</h3>
+  <p>کنترل نسخه، اجرای تست‌ها و بازبینی تغییرات در مخازن.</p>
+  <span class="ops-value">CI / QA</span>
+  <div class="ops-actions">
+   <button class="btn primary" id="opsCheckCI" type="button">بررسی اجرای CI</button>
+   <a class="btn" href="https://github.com/Aghil-Echresh?tab=repositories" target="_blank" rel="noreferrer">مخازن ↗</a>
+  </div>
+  <p class="ops-note">نتیجهٔ تست فقط پس از دریافت گزارش GitHub Actions معتبر است.</p>
+ </article>
+ <article class="ops-card">
+  <h3>بهبود دسترس‌پذیری</h3>
+  <p>امکان نصب روی صفحهٔ اصلی، نمایش واکنش‌گرا و استفادهٔ آفلاین از پوستهٔ ذخیره‌شده.</p>
+  <span class="ops-value">PWA · Android</span>
+  <div class="ops-actions"><button class="btn" id="refreshApp" type="button">بررسی نسخهٔ تازه</button></div>
+  <p class="ops-note" id="appUpdateState">نسخهٔ پوسته پس از انتشار و دریافت Service Worker جدید به‌روزرسانی می‌شود.</p>
+ </article>
+ <article class="ops-card">
+  <h3>پیشنهادهای نگهداری</h3>
+  <p>برای پایداری بیشتر، این کنترل‌ها را به‌صورت دوره‌ای انجام بده.</p>
+  <div class="health-list">
+   <div class="health-row"><span>بازبینی دسترسی مخازن</span><span class="health-state">دوره‌ای</span></div>
+   <div class="health-row"><span>بررسی خطاهای CI</span><span class="health-state">پس از هر انتشار</span></div>
+   <div class="health-row"><span>نسخهٔ پشتیبان</span><span class="health-state">هفتگی</span></div>
+   <div class="health-row"><span>بازبینی کلیدهای API</span><span class="health-state">امنیتی</span></div>
+  </div>
+ </article>
 </section>
 <footer class="foot"><span>ساخته‌شده برای مدیریت پروژه‌های <strong>Aghil-Echresh</strong></span><span id="footerStamp">آخرین همگام‌سازی: —</span><a href="https://github.com/Aghil-Echresh" target="_blank" rel="noreferrer">نمایهٔ سازنده ↗</a></footer>
 </main>
@@ -374,6 +444,44 @@ document.getElementById("filters").addEventListener("click",e=>{
  document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));
  render();
 });
+
+function setHealthRow(label,value,state){
+ const row=document.createElement("div");row.className="health-row";
+ const name=document.createElement("span");name.textContent=label;
+ const badge=document.createElement("span");badge.className="health-state "+(state||"");badge.textContent=value;
+ row.append(name,badge);return row;
+}
+async function runDeviceDiagnostics(){
+ const list=document.getElementById("deviceHealth");list.replaceChildren();
+ const checks=[];
+ checks.push(["اتصال اینترنت",navigator.onLine?"متصل":"آفلاین",navigator.onLine?"good":"bad"]);
+ checks.push(["Service Worker","serviceWorker"in navigator?"پشتیبانی می‌شود":"پشتیبانی نمی‌شود","serviceWorker"in navigator?"good":"bad"]);
+ checks.push(["ذخیره‌سازی محلی",(()=>{try{localStorage.setItem("__cc_test","1");localStorage.removeItem("__cc_test");return "قابل استفاده"}catch{return "مسدود یا پر"}})(),(()=>{try{localStorage.setItem("__cc_test","1");localStorage.removeItem("__cc_test");return "good"}catch{return "bad"}})()]);
+ checks.push(["اعلان‌ها","Notification"in window?Notification.permission:"پشتیبانی نمی‌شود","Notification"in window&&Notification.permission==="granted"?"good":""]);
+ checks.push(["حافظهٔ دستگاه",navigator.deviceMemory?navigator.deviceMemory+" GB تقریبی":"اطلاعات ارائه نشده",""]);
+ checks.push(["وضعیت صفحه",document.visibilityState==="visible"?"قابل مشاهده":"پس‌زمینه",""]);
+ if(navigator.storage?.estimate){
+  try{const e=await navigator.storage.estimate();checks.push(["فضای ذخیره‌سازی",e.quota?Math.round((e.usage||0)/e.quota*100)+"٪ استفاده":"نامشخص",""])}catch{}
+ }
+ for(const item of checks)list.append(setHealthRow(...item));
+ document.getElementById("diagnosticSummary").textContent=checks.filter(x=>x[2]==="bad").length? "برخی قابلیت‌ها نیازمند بررسی‌اند؛ جزئیات بالا را ببین.":"بررسی اولیه کامل شد؛ این نتیجه فقط قابلیت‌های مرورگر را می‌سنجد، نه سلامت سرورهای بیرونی.";
+}
+document.getElementById("runDiagnostics").addEventListener("click",runDeviceDiagnostics);
+document.getElementById("exportBackup").addEventListener("click",()=>{
+ const safe={product:"Aghil Command Center",exportedAt:new Date().toISOString(),preferences:{keepScreenAwake:localStorage.getItem("aghil_keep_screen_awake")==="1"},publicRepositoryCache:(()=>{try{return JSON.parse(localStorage.getItem(REPOSITORY_CACHE_KEY)||"[]")}catch{return []}})(),note:"No passwords, tokens, private repository data, or API keys are included."};
+ const blob=new Blob([JSON.stringify(safe,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="aghil-command-center-backup.json";a.click();URL.revokeObjectURL(url);
+ document.getElementById("backupState").textContent="فایل پشتیبان ساخته شد؛ آن را در محل امن نگهداری کن.";
+});
+document.getElementById("opsCheckCI").addEventListener("click",()=>document.getElementById("checkCIButton").click());
+document.getElementById("refreshApp").addEventListener("click",async()=>{
+ const state=document.getElementById("appUpdateState");
+ if(!("serviceWorker"in navigator)){state.textContent="این مرورگر Service Worker را پشتیبانی نمی‌کند.";return;}
+ try{const reg=await navigator.serviceWorker.getRegistration("./");if(!reg){state.textContent="Service Worker هنوز ثبت نشده است.";return;}await reg.update();state.textContent=reg.waiting?"نسخهٔ تازه آمادهٔ فعال‌سازی است؛ صفحه را دوباره بارگذاری کن.":"درخواست بررسی نسخهٔ تازه ارسال شد.";}catch(e){state.textContent="بررسی نسخهٔ تازه انجام نشد؛ اتصال اینترنت را بررسی کن.";}
+});
+window.addEventListener("online",()=>{const el=document.getElementById("diagnosticSummary");if(el)el.textContent="اتصال اینترنت برقرار شد؛ برای به‌روزرسانی داده‌ها همگام‌سازی را اجرا کن."});
+window.addEventListener("offline",()=>{const el=document.getElementById("diagnosticSummary");if(el)el.textContent="اتصال اینترنت قطع شد؛ فقط داده‌های ذخیره‌شده و پوستهٔ آفلاین در دسترس‌اند."});
+
 loadRepos();
 
 let deferredInstallPrompt=null;
