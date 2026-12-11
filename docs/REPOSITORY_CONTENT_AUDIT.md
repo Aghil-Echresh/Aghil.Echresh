@@ -117,3 +117,22 @@ Commit: `42e4aa9c5110a3563b8a29411a27b924e7a8e792`
 ### اعتبارسنجی
 
 ثبت Commit به معنی اجرای موفق workflow نیست. گردش‌کار جدید `Termux-commands` باید در Actions تکمیل شود. پس از آن نیز تست‌های runtime هر پروژه جداگانه بررسی خواهند شد.
+
+
+### ۳. مخزن `ai_voice_app`
+
+برای نسخهٔ موبایلی دستیار فارسی، فایل‌های لازم برای نصب وب‌اپ اضافه شد:
+- `manifest.webmanifest`: نام، زبان فارسی، حالت standalone و مسیر شروع برنامه.
+- `sw.js`: کش محدود پوستهٔ برنامه برای بارگذاری آفلاین صفحه؛ APIهای خارجی عمداً از کش مستثنا هستند.
+- `assets/app-icon.svg`: آیکون برنامه.
+- `index.html`: پیوند manifest، آیکون و ثبت Service Worker.
+- `README.md`: راهنمای نصب روی Android و توضیح اینکه گفت‌وگو و حافظه همچنان اینترنت لازم دارند.
+
+Commitهای ثبت‌شده:
+- `index.html`: `e67f5574920fdc8c87ee0e9d1716c865d50feed7`
+- `manifest.webmanifest`: `ee191d2cf6275a307bde40250309222f621b1ba8`
+- `sw.js`: `36d8bf6fe66e06dc1e1826c6e242f16eaa4b3297`
+- `assets/app-icon.svg`: `e92319e9ef330b47fa8091077032cc8ea65f09df`
+- `README.md`: `83b11f7ae5190f23c444f55e0dc674e6ee723c4e`
+
+این تغییر قابلیت نصب PWA و کش پوسته را فراهم می‌کند؛ هنوز تست نصب روی دستگاه واقعی Android انجام نشده است.
