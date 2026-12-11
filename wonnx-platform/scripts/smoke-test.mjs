@@ -29,7 +29,5 @@ for (const modelId of [
   "onnx-community/Qwen2.5-Coder-0.5B-ONNX"
 ]) {
   if (!source.includes(modelId)) throw new Error("Lightweight model preset is missing: " + modelId);
-} {
-  if (!source.includes(modelId)) throw new Error("Lightweight model preset is missing: " + modelId);
 }
 console.log("WONNX Chat v3 build and feature smoke tests passed.");
