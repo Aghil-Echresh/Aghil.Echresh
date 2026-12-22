@@ -299,6 +299,7 @@ function render(){
    const actions='<a href="'+esc(repoUrl)+'" target="_blank" rel="noreferrer">مخزن ↗</a>'+
     (m.state!=="review"?'<a class="subtle" href="'+esc(readme)+'" target="_blank" rel="noreferrer">README</a>':'')+
     (m.state!=="review"?'<a class="subtle" href="'+esc(actionsUrl)+'" target="_blank" rel="noreferrer">'+(r.ciRunUrl?"آخرین اجرای CI":"صفحهٔ Actions")+'</a>':'')+
+    '<a class="subtle" href="https://github.com/Aghil-Echresh/'+encodeURIComponent(r.name)+'/blob/'+encodeURIComponent(r.default_branch||"main")+'/aghil-project.html" target="_blank" rel="noreferrer">صفحه اختصاصی HTML ↗</a>'+
     (m.project?'<a class="subtle" href="'+esc(m.project)+'" target="_blank" rel="noreferrer">HTML معرفی ↗</a>':'')+(m.site?'<a class="subtle" href="'+esc(m.site)+'" target="_blank" rel="noreferrer">نسخهٔ وب ↗</a>':'');
    const tags=(m.tags||[]).slice(0,3).map(t=>'<span class="tag">'+esc(t)+'</span>').join("");
    const updated=r.updated_at?'<span class="tag">به‌روزرسانی: '+esc(new Date(r.updated_at).toLocaleDateString("fa-IR"))+'</span>':"";
